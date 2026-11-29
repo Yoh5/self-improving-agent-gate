@@ -69,3 +69,9 @@ def test_une_ligne_ambigue_ne_compte_ni_pour_ni_contre():
     q = Q["S01-pivot"]
     v = juger(q, rendu(True, [vraie_preuve("S01"), amb]), O.existe)
     assert v["juste"] and v["precision"] == 1.0
+
+
+def test_un_outil_mal_appele_renvoie_une_erreur_a_l_agent_sans_planter():
+    assert O.appeler("count", {"query": "sudo", "by": "source"}).startswith("Error")
+    assert O.appeler("inexistant", {}).startswith("Error")
+    assert O.appeler("read", {"key": "pas-une-cle"}).startswith("Error")

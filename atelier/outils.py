@@ -69,7 +69,7 @@ class Outils:
     def appeler(self, nom: str, a: dict) -> str:
         try:
             r = getattr(self, "_" + nom)(**a)
-        except (TypeError, ValueError, sqlite3.Error) as e:
+        except (TypeError, ValueError, KeyError, AttributeError, sqlite3.Error) as e:   # une erreur d'outil revient à l'agent
             r = f"Error: {e}"
         return r[:SORTIE_MAX] + ("\n[output truncated]" if len(r) > SORTIE_MAX else "")
 
@@ -99,8 +99,10 @@ class Outils:
         return f"{n} matching lines" + (f" (first {len(rows)} shown)" if n > len(rows) else "") + "\n" + lignes
 
     def _count(self, query, by, host=None):
-        col = {"host": "l.hote", "file": "l.fichier",
-               "hour": "strftime('%Y-%m-%d %H:00', l.ts, 'unixepoch')"}[by]
+        colonnes = {"host": "l.hote", "file": "l.fichier", "hour": "strftime('%Y-%m-%d %H:00', l.ts, 'unixepoch')"}
+        if by not in colonnes:          # vu le 29/11 : by="source" faisait planter toute la campagne
+            return f"Error: `by` must be one of host, file, hour (got {by!r})"
+        col = colonnes[by]
         w, p = self._filtres(host, None, None)
         rows = self.c.execute(f"SELECT {col} g, COUNT(*) n FROM plein_texte f JOIN lignes l ON l.rid = f.rowid "
                               f"WHERE plein_texte MATCH ?{w} GROUP BY g ORDER BY n DESC LIMIT 40", [query, *p]).fetchall()
