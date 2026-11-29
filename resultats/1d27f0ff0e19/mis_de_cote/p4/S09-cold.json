@@ -1,0 +1,139 @@
+{
+ "question": "S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "limit": 5
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 593
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pct\":1.0",
+    "host": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":1",
+    "host": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct 1",
+    "host": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct 0.9",
+    "host": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct",
+    "host": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 808
+  },
+  {
+   "outil": "list_sources",
+   "args": {
+    "host": "monitoring"
+   },
+   "taille_sortie": 71
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  }
+ ],
+ "jetons_entree": 65101,
+ "jetons_sortie": 1139,
+ "secondes": 25.1,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

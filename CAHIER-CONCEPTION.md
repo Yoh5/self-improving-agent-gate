@@ -164,3 +164,15 @@ passages 4 à 6 ; pour chaque côté, 10 000 partages aléatoires des 6 passages
 → distribution de l'écart de total quand RIEN ne change ; nouveaux seuils : GAIN_MIN = PERTE_MAX = 95ᵉ centile de
 |écart| (arrondi au supérieur), quel que soit leur effet sur le candidat 2. Puis la barrière recalibrée est appliquée
 aux mesures DÉJÀ enregistrées (aucune nouvelle dépense) ; le registre garde les deux décisions.
+
+**Test A/A (0,32 $)** : la v0 rejouée sur les passages 4-6 ; écarts réels entre les deux moitiés : visible +2,
+mis de côté −2 ; **95ᵉ centile de |écart| = 6 sur 72 sur chaque côté** (10 000 partages). Seuils appliqués comme
+fixé d'avance : GAIN_MIN = PERTE_MAX = 6 (avant : 5 et 2). Rejugement des mesures DÉJÀ enregistrées (0 $) :
+- consignes de méthode : toujours **rejetée** (pas mieux : −6 / −6, jetons +58 %) ;
+- etapes_max 25 : **adoptée** (mis de côté +8, visible −3 dans le bruit) → **v1** ; le rejet antérieur reste au
+  registre, l'adoption porte le motif du rejugement. Registre : sain.
+Leçons : (1) un seuil se calibre sur l'écart entre DEUX mesures du même type que celles que la barrière compare,
+pas sur le bruit d'un passage ; (2) changer une règle après avoir vu un résultat n'est honnête que si la méthode de
+changement est écrite avant la nouvelle mesure. Dépense de la séance ≈ 0,92 $ ; projet ≈ 1,3 $.
+Attention pour H1 : les choix successifs de la barrière se font sur le côté mis de côté → le verdict final se fera
+sur un jeu JAMAIS utilisé (santos, séance 6).

@@ -1,0 +1,152 @@
+{
+ "question": "S09-pivot",
+ "famille": "pivot",
+ "etape": "S09",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any indication that intranet-server reached a sustained maximum CPU usage on January 24.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU intranet-server",
+    "limit": 20
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "host"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet-server CPU",
+    "host": "monitoring",
+    "limit": 20
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" CPU",
+    "host": "monitoring",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 593
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":0.9",
+    "host": "monitoring",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\\\":0.9",
+    "host": "monitoring",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":",
+    "host": "monitoring",
+    "since": "2022-01-24 23:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct",
+    "host": "monitoring",
+    "since": "2022-01-24 23:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1845",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 596
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pct\":0.9",
+    "host": "monitoring",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct",
+    "host": "monitoring",
+    "since": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any indication that intranet-server reached a sustained maximum CPU usage on January 24.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 65292,
+ "jetons_sortie": 1222,
+ "secondes": 13.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

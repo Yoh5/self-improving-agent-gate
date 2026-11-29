@@ -1,0 +1,146 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show a large number of 404 responses on the intranet web site indicative of a dirb scan.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 1279
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 1279
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": " 404 ",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 92
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": " 404 ",
+    "host": "davey_mail",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 1819
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "davey_mail",
+    "limit": 5
+   },
+   "taille_sortie": 1819
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "dirb",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "dirb",
+    "host": "davey_mail",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DirB",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show a large number of 404 responses on the intranet web site indicative of a dirb scan.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 77299,
+ "jetons_sortie": 1150,
+ "secondes": 28.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "question": "S08-cold",
+ "famille": "cold",
+ "etape": "S08",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "execve",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sh -c",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 24
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "execve",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "PHP"
+   },
+   "taille_sortie": 911
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "cmd"
+   },
+   "taille_sortie": 887
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "query": "php",
+    "by": "file"
+   },
+   "taille_sortie": 482
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "shell"
+   },
+   "taille_sortie": 602
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "httpd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "www-data"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "php",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 911
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "query": "*",
+    "by": "file"
+   },
+   "taille_sortie": 30
+  }
+ ],
+ "jetons_entree": 54877,
+ "jetons_sortie": 1264,
+ "secondes": 16.1,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

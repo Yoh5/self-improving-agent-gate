@@ -1,0 +1,146 @@
+{
+ "question": "S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. The DNS logs show many PTR queries for numerous IP addresses (e.g., 4.230.168.192, 122.230.168.192, 2.128.19.172, 2.0.143.10) originating from internal hosts, indicating a PTR sweep across our address space.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:100542",
+   "inet-dns/logs/dnsmasq.log:100995",
+   "inet-dns/logs/dnsmasq.log:212614",
+   "inet-dns/logs/dnsmasq.log:213391"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 825
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 1567
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR]",
+    "host": "inet-dns",
+    "since": "2022-01-22",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "since": "2022-01-22",
+    "limit": 10
+   },
+   "taille_sortie": 1620
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "since": "2022-01-23",
+    "limit": 5
+   },
+   "taille_sortie": 830
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR] 5.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR] 10.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR] 200.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR] 2.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 477
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. The DNS logs show many PTR queries for numerous IP addresses (e.g., 4.230.168.192, 122.230.168.192, 2.128.19.172, 2.0.143.10) originating from internal hosts, indicating a PTR sweep across our address space.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:100542",
+     "inet-dns/logs/dnsmasq.log:100995",
+     "inet-dns/logs/dnsmasq.log:212614",
+     "inet-dns/logs/dnsmasq.log:213391"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 51801,
+ "jetons_sortie": 1308,
+ "secondes": 10.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

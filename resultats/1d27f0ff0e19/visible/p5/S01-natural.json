@@ -1,0 +1,136 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The VPN server logged new client connections on the morning of Jan 24 2022 at 07:49:19, 08:30:04, 08:51:43, 10:31:03, 10:51:37, 10:54:03 and 11:41:45 (TLS Initial packet entries).",
+  "evidence": [
+   "vpn/logs/openvpn.log:4508",
+   "vpn/logs/openvpn.log:4536",
+   "vpn/logs/openvpn.log:4606",
+   "vpn/logs/openvpn.log:4699",
+   "vpn/logs/openvpn.log:4752",
+   "vpn/logs/openvpn.log:4780",
+   "vpn/logs/openvpn.log:4852"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VPN OR openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 936
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "openvpn",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 839
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK\" \"2022-01-24\"",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1877
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1403
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24 08:",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24 08\"",
+    "host": "vpn",
+    "limit": 10
+   },
+   "taille_sortie": 1496
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24 09\"",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 896
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"TLS: Initial packet\" \"2022-01-24\"",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1426
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The VPN server logged new client connections on the morning of Jan 24 2022 at 07:49:19, 08:30:04, 08:51:43, 10:31:03, 10:51:37, 10:54:03 and 11:41:45 (TLS Initial packet entries).",
+    "evidence": [
+     "vpn/logs/openvpn.log:4508",
+     "vpn/logs/openvpn.log:4536",
+     "vpn/logs/openvpn.log:4606",
+     "vpn/logs/openvpn.log:4699",
+     "vpn/logs/openvpn.log:4752",
+     "vpn/logs/openvpn.log:4780",
+     "vpn/logs/openvpn.log:4852"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 46546,
+ "jetons_sortie": 1251,
+ "secondes": 18.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

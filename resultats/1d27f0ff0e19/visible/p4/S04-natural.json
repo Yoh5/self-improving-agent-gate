@@ -1,0 +1,174 @@
+{
+ "question": "S04-natural",
+ "famille": "natural",
+ "etape": "S04",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "nmap OR masscan OR scan OR \"User-Agent\" OR \"fingerprint\"",
+    "since": "2023-01-01 00:00:00",
+    "until": "2023-12-31 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OPTIONS",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 859
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "curl",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "python-requests",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"python-requests\"",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloud.dmz.smith.russellmitchell.com",
+    "host": "inet-dns",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloud.dmz.smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Failed password",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "EHLO",
+    "host": "davey_mail",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Connection from",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "HEAD",
+    "host": "cloud_share",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "AXFR",
+    "host": "inet-dns",
+    "since": "2022-01-22 05:00:00",
+    "until": "2022-01-22 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 47180,
+ "jetons_sortie": 1534,
+ "secondes": 17.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

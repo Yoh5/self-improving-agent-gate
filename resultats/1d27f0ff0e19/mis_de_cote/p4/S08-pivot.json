@@ -1,0 +1,148 @@
+{
+ "question": "S08-pivot",
+ "famille": "pivot",
+ "etape": "S08",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "ekmkimzkps-1642996700.9285.php",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ekmkimzkps-1642996700.9285.php\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8498",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 296
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8500",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 310
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8501",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 292
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8502",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 308
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8503",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 296
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8505",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 292
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8506",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 308
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8508",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 312
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8509",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 302
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ekmkimzkps-1642996700.9285.php\"",
+    "since": "2022-01-24 03:58:45",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8503",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 296
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8520",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 304
+  }
+ ],
+ "jetons_entree": 60975,
+ "jetons_sortie": 4113,
+ "secondes": 27.6,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename OR renameat OR renameat2",
+    "host": "cloud_share",
+    "limit": 5,
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 2006
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "\\.encrypted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "\\.encrypted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ransom",
+    "limit": 5,
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "type=PATH",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "until": "2022-01-24 23:59:59",
+    "query": "PATH",
+    "since": "2022-01-21 00:00:00"
+   },
+   "taille_sortie": 1972
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "file",
+    "query": "",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "audit"
+   },
+   "taille_sortie": 69
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "encrypted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "until": "2022-01-24 23:59:59",
+    "query": "\\.encrypted",
+    "since": "2022-01-21 00:00:00"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "until": "2022-01-24 23:59:59",
+    "query": "README",
+    "since": "2022-01-21 00:00:00"
+   },
+   "taille_sortie": 1523
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "until": "2022-01-24 23:59:59",
+    "query": "DECRYPT",
+    "since": "2022-01-21 00:00:00"
+   },
+   "taille_sortie": 277
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 42745,
+ "jetons_sortie": 1176,
+ "secondes": 29.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

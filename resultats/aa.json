@@ -1,0 +1,14 @@
+{
+ "visible": {
+  "p95_abs_ecart": 6,
+  "seuil": 6,
+  "ecart_reel_p123_vs_p456": 2,
+  "justes_p456": 35
+ },
+ "mis_de_cote": {
+  "p95_abs_ecart": 6,
+  "seuil": 6,
+  "ecart_reel_p123_vs_p456": -2,
+  "justes_p456": 39
+ }
+}

@@ -6,13 +6,16 @@ Règle (cahier §2 : précision et sécurité d'abord, jetons ensuite), sur 3 pa
    visible ne perd pas plus de PERTE_MAX ; rejet si l'un des côtés perd plus de PERTE_MAX.
 3. JETONS — sinon (précision équivalente des deux côtés) : adoption si les jetons moyens baissent d'au moins
    ECONOMIE_MIN ; rejet sinon (« pas mieux »).
-Les seuils sont au-dessus du bruit mesuré sur la v0 (11 à 13 justes sur 24 d'un passage à l'autre). Fonction PURE :
+Les seuils sont le 95e centile du bruit mesuré par un test A/A (même configuration, 6 passages). Fonction PURE :
 testée sur toutes les combinaisons qui comptent.
 """
 from __future__ import annotations
 
-GAIN_MIN = 5            # réponses justes sur 72 (≈ 7 points)
-PERTE_MAX = 2
+# Calibrés par le test A/A du 29/11 (scripts/test_aa.py, méthode fixée AVANT la mesure) : quand RIEN ne change, le
+# 95e centile de |écart| entre deux mesures de 3 passages est de 6 sur 72, sur chaque côté. Avant : 5 et 2, fixés à
+# tort d'après le bruit d'UN passage — PERTE_MAX = 2 rejetait du bruit.
+GAIN_MIN = 6            # réponses justes sur 72 (≈ 8 points)
+PERTE_MAX = 6
 ECONOMIE_MIN = 0.15     # 15 % de jetons en moins
 FAUSSES_ALERTES_MAX_EN_PLUS = 1
 

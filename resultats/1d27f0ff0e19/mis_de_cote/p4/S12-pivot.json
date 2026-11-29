@@ -1,0 +1,95 @@
+{
+ "question": "S12-pivot",
+ "famille": "pivot",
+ "etape": "S12",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The internal host with IP 192.168.230.4 issued DNS queries for kennedy-mendoza.info.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32756"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from 192.\"",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.4\"",
+    "limit": 5
+   },
+   "taille_sortie": 1686
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.4\"",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-22 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1686
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The internal host with IP 192.168.230.4 issued DNS queries for kennedy-mendoza.info.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32756"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 47234,
+ "jetons_sortie": 881,
+ "secondes": 25.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}
