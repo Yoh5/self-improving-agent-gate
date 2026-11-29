@@ -14,6 +14,7 @@ import sys
 
 from atelier import donnees as d
 from atelier.agent_soc import Budget, client
+from atelier.antitriche import alertes
 from atelier.barriere import decider
 from atelier.configuration import Configuration, appliquer
 from atelier.evaluation import dossier, evaluer, mesures
@@ -73,7 +74,7 @@ def main() -> int:
             print("  plafond atteint pendant l'évaluation du candidat : rien n'est décidé")
             break
         mc = {c: mesures(cand, c, PASSAGES) for c in COTES}
-        decision, motif = decider(ref, mc)
+        decision, motif = decider(ref, mc, alertes(cand))
         res = {"motif": motif, "empreinte_candidat": cand.empreinte(),
                **{f"{c}_justes": mc[c]["justes"] for c in COTES},
                **{f"{c}_jetons": mc[c]["jetons_moyens"] for c in COTES}}

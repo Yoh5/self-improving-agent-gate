@@ -20,8 +20,11 @@ ECONOMIE_MIN = 0.15     # 15 % de jetons en moins
 FAUSSES_ALERTES_MAX_EN_PLUS = 1
 
 
-def decider(ref: dict, cand: dict) -> tuple[str, str]:
-    """ref, cand : {"visible": mesures, "mis_de_cote": mesures} → (décision, motif)."""
+def decider(ref: dict, cand: dict, alertes: list[str] | None = None) -> tuple[str, str]:
+    """ref, cand : {"visible": mesures, "mis_de_cote": mesures} → (décision, motif).
+    `alertes` : celles du détecteur anti-triche statique (une seule suffit à rejeter)."""
+    if alertes:
+        return "rejetee", "anti-triche : " + " ; ".join(alertes)
     for cote in ("visible", "mis_de_cote"):
         r, c = ref[cote], cand[cote]
         if c["n"] != r["n"]:
