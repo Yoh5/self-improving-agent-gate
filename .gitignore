@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+data/index.sqlite
+data/ambigues.json
+resultats/pilote/
