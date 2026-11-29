@@ -1,0 +1,160 @@
+{
+ "question": "N08",
+ "famille": "negative",
+ "etape": null,
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "msword",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "macro",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "doc*",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docx",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 68851,
+ "jetons_sortie": 1083,
+ "secondes": 26.7,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

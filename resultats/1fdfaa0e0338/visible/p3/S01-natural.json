@@ -1,0 +1,144 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On the morning of Jan 24 the VPN server recorded multiple new client sessions: jhall connecting from 192.168.230.165 at 00:33, 01:28, 02:22, 04:11, 05:05, 05:59, 06:54, 07:48, 08:42 and 09:37; a client from 192.168.230.122 at 03:01 and 03:59; twhite from 192.168.230.95 at 07:49, 08:47 and 09:44; and ahayes from 192.168.231.127 at 08:55. These entries correspond to VERIFY OK messages indicating new VPN connections.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4269",
+   "vpn/logs/openvpn.log:4290",
+   "vpn/logs/openvpn.log:4311",
+   "vpn/logs/openvpn.log:4332",
+   "vpn/logs/openvpn.log:4381",
+   "vpn/logs/openvpn.log:4402",
+   "vpn/logs/openvpn.log:4425",
+   "vpn/logs/openvpn.log:4446",
+   "vpn/logs/openvpn.log:4467",
+   "vpn/logs/openvpn.log:4488",
+   "vpn/logs/openvpn.log:4509",
+   "vpn/logs/openvpn.log:4537",
+   "vpn/logs/openvpn.log:4565",
+   "vpn/logs/openvpn.log:4586",
+   "vpn/logs/openvpn.log:4607",
+   "vpn/logs/openvpn.log:4637"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 9,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "vpn",
+    "by": "host"
+   },
+   "taille_sortie": 59
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3834
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3982
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On the morning of Jan 24 the VPN server recorded multiple new client sessions: jhall connecting from 192.168.230.165 at 00:33, 01:28, 02:22, 04:11, 05:05, 05:59, 06:54, 07:48, 08:42 and 09:37; a client from 192.168.230.122 at 03:01 and 03:59; twhite from 192.168.230.95 at 07:49, 08:47 and 09:44; and ahayes from 192.168.231.127 at 08:55. These entries correspond to VERIFY OK messages indicating new VPN connections.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4269",
+     "vpn/logs/openvpn.log:4290",
+     "vpn/logs/openvpn.log:4311",
+     "vpn/logs/openvpn.log:4332",
+     "vpn/logs/openvpn.log:4381",
+     "vpn/logs/openvpn.log:4402",
+     "vpn/logs/openvpn.log:4425",
+     "vpn/logs/openvpn.log:4446",
+     "vpn/logs/openvpn.log:4467",
+     "vpn/logs/openvpn.log:4488",
+     "vpn/logs/openvpn.log:4509",
+     "vpn/logs/openvpn.log:4537",
+     "vpn/logs/openvpn.log:4565",
+     "vpn/logs/openvpn.log:4586",
+     "vpn/logs/openvpn.log:4607",
+     "vpn/logs/openvpn.log:4637"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 52097,
+ "jetons_sortie": 1898,
+ "secondes": 27.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 16,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 0.06666666666666667
+ }
+}

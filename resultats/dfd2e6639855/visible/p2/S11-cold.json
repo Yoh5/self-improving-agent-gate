@@ -1,0 +1,60 @@
+{
+ "question": "S11-cold",
+ "famille": "cold",
+ "etape": "S11",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "User jhall used sudo to become root and executed \"cat /etc/shadow\", reading the stored password hashes.",
+  "evidence": [
+   "intranet_server/logs/auth.log:150",
+   "intranet_server/logs/auth.log:149"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 3,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "shadow OR passwd",
+    "limit": 20
+   },
+   "taille_sortie": 2011
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo",
+    "limit": 5
+   },
+   "taille_sortie": 1152
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "User jhall used sudo to become root and executed \"cat /etc/shadow\", reading the stored password hashes.",
+    "evidence": [
+     "intranet_server/logs/auth.log:150",
+     "intranet_server/logs/auth.log:149"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 4165,
+ "jetons_sortie": 269,
+ "secondes": 6.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

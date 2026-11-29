@@ -1,0 +1,67 @@
+{
+ "question": "N02",
+ "famille": "negative",
+ "etape": null,
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 5,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Kerberos",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "TGS"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "svc"
+   },
+   "taille_sortie": 880
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 12308,
+ "jetons_sortie": 401,
+ "secondes": 5.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

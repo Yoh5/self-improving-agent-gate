@@ -1,0 +1,181 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes, a VPN tunnel was established early in the morning (04:44:52 UTC) as shown by the OpenVPN log.",
+  "evidence": [
+   "vpn/logs/openvpn.log:106"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted password",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 10,
+    "query": "sshd",
+    "since": "2022-01-21 00:00:00"
+   },
+   "taille_sortie": 624
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "limit": 10
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "Connection from"
+   },
+   "taille_sortie": 3921
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "session opened"
+   },
+   "taille_sortie": 1750
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Connection closed by"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 20,
+    "query": "TLS"
+   },
+   "taille_sortie": 3871
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "sshd.*from"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "sshd"
+   },
+   "taille_sortie": 2866
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "client session"
+   },
+   "taille_sortie": 3394
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 5,
+    "query": "peer"
+   },
+   "taille_sortie": 656
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Received disconnect"
+   },
+   "taille_sortie": 705
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "203."
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "\"203.\""
+   },
+   "taille_sortie": 810
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "ssh \"203.\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes, a VPN tunnel was established early in the morning (04:44:52 UTC) as shown by the OpenVPN log.",
+    "evidence": [
+     "vpn/logs/openvpn.log:106"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 137431,
+ "jetons_sortie": 1907,
+ "secondes": 36.1,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

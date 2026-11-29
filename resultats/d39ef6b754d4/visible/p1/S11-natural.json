@@ -1,0 +1,49 @@
+{
+ "question": "S11-natural",
+ "famille": "natural",
+ "etape": "S11",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "User jhall executed \"cat /etc/shadow\" as root via sudo.",
+  "evidence": [
+   "intranet_server/logs/auth.log:150"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 2,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cat /etc/shadow\"",
+    "limit": 20
+   },
+   "taille_sortie": 271
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "User jhall executed \"cat /etc/shadow\" as root via sudo.",
+    "evidence": [
+     "intranet_server/logs/auth.log:150"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 1418,
+ "jetons_sortie": 213,
+ "secondes": 2.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "question": "S12-natural",
+ "famille": "natural",
+ "etape": "S12",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "limit": 20
+   },
+   "taille_sortie": 3364
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*.intranet.smith.russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query.*russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\"",
+    "limit": 20
+   },
+   "taille_sortie": 3133
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*intranet.smith.russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 64
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "by": "file"
+   },
+   "taille_sortie": 686
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "limit": 100,
+    "since": "2022-01-21 06:00:00"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] .*intranet.smith.russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[A]\" \"intranet.smith.russellmitchell.com\"",
+    "limit": 20
+   },
+   "taille_sortie": 3416
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] russellmitchell.com",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "limit": 20,
+    "since": "2022-01-21 06:00:00"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "by": "file"
+   },
+   "taille_sortie": 686
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[A]\" \"russellmitchell.com\"",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-firewall/logs/dnsmasq.log:11781",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 897
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\"",
+    "since": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\\.intranet.smith.russellmitchell.com",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "since": "2022-01-21 07:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 118296,
+ "jetons_sortie": 5532,
+ "secondes": 35.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

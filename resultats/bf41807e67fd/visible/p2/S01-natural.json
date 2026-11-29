@@ -1,0 +1,100 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were observed on the morning of Jan 24 2022 (06:00-12:00) with peer connections initiated by users twhite and ahayes from various internal IPs.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4526",
+   "vpn/logs/openvpn.log:4554",
+   "vpn/logs/openvpn.log:4624",
+   "vpn/logs/openvpn.log:4717",
+   "vpn/logs/openvpn.log:4770",
+   "vpn/logs/openvpn.log:4798",
+   "vpn/logs/openvpn.log:4870"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2923
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3903
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Peer Connection Initiated\"",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 1193
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were observed on the morning of Jan 24 2022 (06:00-12:00) with peer connections initiated by users twhite and ahayes from various internal IPs.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4526",
+     "vpn/logs/openvpn.log:4554",
+     "vpn/logs/openvpn.log:4624",
+     "vpn/logs/openvpn.log:4717",
+     "vpn/logs/openvpn.log:4770",
+     "vpn/logs/openvpn.log:4798",
+     "vpn/logs/openvpn.log:4870"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 35770,
+ "jetons_sortie": 1101,
+ "secondes": 10.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

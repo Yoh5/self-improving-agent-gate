@@ -1,0 +1,224 @@
+{
+ "question": "N11",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "User Account Created",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "new user",
+    "limit": 20
+   },
+   "taille_sortie": 1037
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"added user\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4720",
+    "limit": 20
+   },
+   "taille_sortie": 2363
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Account Name\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"New user\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "adduser",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "adduser",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "USER_ADD",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"new user\"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "server",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"new user\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "EventID",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "davey_mail/logs/user.log.1:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 43
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "added",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "op=add",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"op=add\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 147380,
+ "jetons_sortie": 1618,
+ "secondes": 42.4,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

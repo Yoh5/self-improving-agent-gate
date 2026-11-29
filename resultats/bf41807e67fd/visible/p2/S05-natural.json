@@ -1,0 +1,187 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "A massive 404 storm hit the intranet web site on 24 Jan 2022 around 03:00 UTC (peaking at 03:57 UTC), generating thousands of 404 responses – typical of an automated dirb/Nmap scan.",
+  "evidence": [
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:836",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:838",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:839",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 03:10:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "limit": 1
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet",
+    "limit": 5
+   },
+   "taille_sortie": 938
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:55:00",
+    "until": "2022-01-24 03:05:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "24/Jan/2022",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"24/Jan/2022\"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1508
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "A massive 404 storm hit the intranet web site on 24 Jan 2022 around 03:00 UTC (peaking at 03:57 UTC), generating thousands of 404 responses – typical of an automated dirb/Nmap scan.",
+    "evidence": [
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:836",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:838",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:839",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 156688,
+ "jetons_sortie": 1586,
+ "secondes": 22.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

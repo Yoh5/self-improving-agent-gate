@@ -1,0 +1,92 @@
+{
+ "question": "S12-pivot",
+ "famille": "pivot",
+ "etape": "S12",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "All DNS queries for kennedy-mendoza.info originated from host 192.168.230.4.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32756",
+   "inet-dns/logs/dnsmasq.log:32759",
+   "inet-dns/logs/dnsmasq.log:32762",
+   "inet-dns/logs/dnsmasq.log:32765"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kennedy-mendoza.info",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1685
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 20,
+    "since": "2022-01-22"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "All DNS queries for kennedy-mendoza.info originated from host 192.168.230.4.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32756",
+     "inet-dns/logs/dnsmasq.log:32759",
+     "inet-dns/logs/dnsmasq.log:32762",
+     "inet-dns/logs/dnsmasq.log:32765"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 24029,
+ "jetons_sortie": 614,
+ "secondes": 14.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

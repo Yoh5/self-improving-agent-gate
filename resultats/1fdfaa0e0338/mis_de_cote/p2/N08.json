@@ -1,0 +1,231 @@
+{
+ "question": "N08",
+ "famille": "negative",
+ "etape": null,
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any evidence of a phishing email with a macro‑enabled Word attachment.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment macro Word phishing",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "macro Word attachment",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Word attachment",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm",
+    "host": "davey_mail",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 2141
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "macro",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename=",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "application",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "macroEnabled",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm*",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docx",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any evidence of a phishing email with a macro‑enabled Word attachment.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 132639,
+ "jetons_sortie": 2991,
+ "secondes": 73.2,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

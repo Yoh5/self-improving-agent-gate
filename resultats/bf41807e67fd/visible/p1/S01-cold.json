@@ -1,0 +1,172 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show any connection from an outside machine establishing a remote access tunnel into the network in the early morning.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh|openvpn|tunnel|remote|connect",
+    "since": "2023-01-01 00:00:00",
+    "until": "2023-12-31 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh OR openvpn OR tunnel OR remote OR connect",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd Accepted",
+    "limit": 20
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey for",
+    "limit": 20
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "limit": 20
+   },
+   "taille_sortie": 3021
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Connection from",
+    "limit": 20
+   },
+   "taille_sortie": 3921
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "from 203.",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"203.\"",
+    "limit": 20
+   },
+   "taille_sortie": 3152
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Accepted publickey",
+    "by": "host"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pptp",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd.*from",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd from",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ngrok",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3439
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show any connection from an outside machine establishing a remote access tunnel into the network in the early morning.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 130413,
+ "jetons_sortie": 1476,
+ "secondes": 19.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

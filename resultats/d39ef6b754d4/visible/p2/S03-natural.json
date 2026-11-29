@@ -1,0 +1,153 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The DNS logs show a high volume of queries for many random-looking sub‑domains of the company domain kennedy-mendoza.info, with hundreds of such queries per hour.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32754",
+   "inet-dns/logs/dnsmasq.log:32755",
+   "inet-dns/logs/dnsmasq.log:32756",
+   "inet-dns/logs/dnsmasq.log:32757"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"example.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".local\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 743
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"example\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 708
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".example.org\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 1435
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] example.org",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[A]\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1686
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "kennedy-mendoza.info",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1685
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The DNS logs show a high volume of queries for many random-looking sub‑domains of the company domain kennedy-mendoza.info, with hundreds of such queries per hour.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32754",
+     "inet-dns/logs/dnsmasq.log:32755",
+     "inet-dns/logs/dnsmasq.log:32756",
+     "inet-dns/logs/dnsmasq.log:32757"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 60382,
+ "jetons_sortie": 1587,
+ "secondes": 31.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

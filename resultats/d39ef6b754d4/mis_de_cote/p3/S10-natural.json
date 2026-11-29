@@ -1,0 +1,230 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-24 at 04:37:40, the www-data user (uid 33) successfully used su to become the real user jhall on the intranet_server host.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146",
+   "intranet_server/logs/auth.log:147"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "su www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su AND www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"session opened\"",
+    "limit": 20
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su:\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "su",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "su",
+    "by": "file"
+   },
+   "taille_sortie": 237
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su ",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pam_unix(su",
+    "limit": 20
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pam_unix(su\"",
+    "limit": 20
+   },
+   "taille_sortie": 199
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:147",
+    "before": 2,
+    "after": 2
+   },
+   "taille_sortie": 792
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\" \"su\"",
+    "limit": 20
+   },
+   "taille_sortie": 318
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-24 at 04:37:40, the www-data user (uid 33) successfully used su to become the real user jhall on the intranet_server host.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146",
+     "intranet_server/logs/auth.log:147"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 224803,
+ "jetons_sortie": 1935,
+ "secondes": 29.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

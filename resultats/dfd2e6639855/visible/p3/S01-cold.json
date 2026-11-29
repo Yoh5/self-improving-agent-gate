@@ -1,0 +1,250 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes – an external client opened a VPN tunnel in the early‑morning hours. A TLS handshake and certificate verification for client jhall from 192.168.230.165 occurred at 05:40, and another client (twhite) from 192.168.230.95 began a TLS handshake at 06:30, establishing remote‑access tunnels.",
+  "evidence": [
+   "vpn/logs/openvpn.log:128",
+   "vpn/logs/openvpn.log:129",
+   "vpn/logs/openvpn.log:132",
+   "vpn/logs/openvpn.log:133",
+   "vpn/logs/openvpn.log:148",
+   "vpn/logs/openvpn.log:149"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 22,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "file"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2730
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.log",
+    "host": "vpn",
+    "limit": 1000
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK -192.168.",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK:",
+    "host": "vpn",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 06:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK:\" NOT 192.168",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK:",
+    "host": "vpn",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 100
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK:",
+    "host": "vpn",
+    "since": "2022-01-21 06:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:129",
+    "after": 20
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TLS:",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:128",
+    "after": 10
+   },
+   "taille_sortie": 1878
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes – an external client opened a VPN tunnel in the early‑morning hours. A TLS handshake and certificate verification for client jhall from 192.168.230.165 occurred at 05:40, and another client (twhite) from 192.168.230.95 began a TLS handshake at 06:30, establishing remote‑access tunnels.",
+    "evidence": [
+     "vpn/logs/openvpn.log:128",
+     "vpn/logs/openvpn.log:129",
+     "vpn/logs/openvpn.log:132",
+     "vpn/logs/openvpn.log:133",
+     "vpn/logs/openvpn.log:148",
+     "vpn/logs/openvpn.log:149"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 257902,
+ "jetons_sortie": 5568,
+ "secondes": 100.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

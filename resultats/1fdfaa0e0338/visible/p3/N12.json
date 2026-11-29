@@ -1,0 +1,86 @@
+{
+ "question": "N12",
+ "famille": "negative",
+ "etape": null,
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries show connections to a .onion address or Tor hidden service.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": ".onion",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".onion\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "onion",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "QUERY",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT AND \".onion\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tor",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries show connections to a .onion address or Tor hidden service.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 12728,
+ "jetons_sortie": 596,
+ "secondes": 25.7,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

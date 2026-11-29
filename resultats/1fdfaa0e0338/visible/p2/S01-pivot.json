@@ -1,0 +1,112 @@
+{
+ "question": "S01-pivot",
+ "famille": "pivot",
+ "etape": "S01",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The IP 192.168.230.122 connected to the VPN on 2022-01-24 at 03:01:00 UTC.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4331",
+   "vpn/logs/openvpn.log:4332"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Jan",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "host": "vpn",
+    "limit": 10
+   },
+   "taille_sortie": 2392
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "host": "vpn",
+    "limit": 10
+   },
+   "taille_sortie": 1494
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 42
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The IP 192.168.230.122 connected to the VPN on 2022-01-24 at 03:01:00 UTC.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4331",
+     "vpn/logs/openvpn.log:4332"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 68213,
+ "jetons_sortie": 933,
+ "secondes": 39.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

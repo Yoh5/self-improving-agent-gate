@@ -1,0 +1,224 @@
+{
+ "question": "N05",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence of a Shellshock payload in a User-Agent header against a CGI script was found in the available logs.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "User-Agent \"(){\"",
+    "limit": 20
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"(){\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"() { :; }\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "User-Agent"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"User-Agent\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"user-agent\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": null,
+   "taille_sortie": 35
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "(){"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "bash"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 20,
+    "query": "bash"
+   },
+   "taille_sortie": 1164
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 100,
+    "query": "bash"
+   },
+   "taille_sortie": 1164
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "shell"
+   },
+   "taille_sortie": 107
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "webserver",
+    "limit": 20,
+    "query": "shell"
+   },
+   "taille_sortie": 574
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "(){",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "cloud_share",
+    "query": "\"() {\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "cloud_share",
+    "query": "%28%29%20%7B"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "cloud_share",
+    "query": "\"bash -c\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "cloud_share",
+    "query": "cgi-bin"
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "cloud_share",
+    "query": "\"cgi-bin\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "\"User-Agent\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "\"() { :;};\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence of a Shellshock payload in a User-Agent header against a CGI script was found in the available logs.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 68189,
+ "jetons_sortie": 1787,
+ "secondes": 23.7,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

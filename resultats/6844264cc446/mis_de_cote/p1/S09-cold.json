@@ -1,0 +1,214 @@
+{
+ "question": "S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show any period of maximum processor usage that would indicate a password‑cracking program was run.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU usage",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load average",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 5
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "hashcat",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "crack",
+    "limit": 5
+   },
+   "taille_sortie": 275
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "100%",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"100%\"",
+    "limit": 5
+   },
+   "taille_sortie": 899
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 593
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pct\":0.9\"",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\\\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":1",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "pct",
+    "by": "file"
+   },
+   "taille_sortie": 73
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:200",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 595
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "0.9,",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "0.99",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1900",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 596
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "pct",
+    "by": "host"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show any period of maximum processor usage that would indicate a password‑cracking program was run.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 113844,
+ "jetons_sortie": 1466,
+ "secondes": 23.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

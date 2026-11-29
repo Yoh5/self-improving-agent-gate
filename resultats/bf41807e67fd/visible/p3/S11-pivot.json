@@ -1,0 +1,52 @@
+{
+ "question": "S11-pivot",
+ "famille": "pivot",
+ "etape": "S11",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "jhall used sudo to run the command \"list\" and then \" /bin/cat /etc/shadow\".",
+  "evidence": [
+   "intranet_server/logs/auth.log:149",
+   "intranet_server/logs/auth.log:150"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 2,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall sudo",
+    "limit": 20
+   },
+   "taille_sortie": 510
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "jhall used sudo to run the command \"list\" and then \" /bin/cat /etc/shadow\".",
+    "evidence": [
+     "intranet_server/logs/auth.log:149",
+     "intranet_server/logs/auth.log:150"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 1502,
+ "jetons_sortie": 204,
+ "secondes": 2.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 19,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": ".example.",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".local",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1686
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".cloud",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloud",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3388
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".info",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare.com",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare.com\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[A]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A]",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 117037,
+ "jetons_sortie": 4581,
+ "secondes": 100.2,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

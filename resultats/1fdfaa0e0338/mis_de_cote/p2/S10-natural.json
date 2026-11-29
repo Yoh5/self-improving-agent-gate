@@ -1,0 +1,59 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "At 2022-01-24 04:37:40, www-data successfully used su to become user jhall.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 3,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "su www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su\" \"www-data\"",
+    "limit": 20
+   },
+   "taille_sortie": 318
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "At 2022-01-24 04:37:40, www-data successfully used su to become user jhall.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 2225,
+ "jetons_sortie": 317,
+ "secondes": 5.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

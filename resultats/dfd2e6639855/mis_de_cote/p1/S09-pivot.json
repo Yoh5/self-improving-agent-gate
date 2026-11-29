@@ -1,0 +1,251 @@
+{
+ "question": "S09-pivot",
+ "famille": "pivot",
+ "etape": "S09",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs for intranet-server on January 24 contain no entries reporting CPU usage or sustained maximum CPU load.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu usage",
+    "host": "intranet_server",
+    "since": "2024-01-24 00:00:00",
+    "until": "2024-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load",
+    "host": "intranet_server",
+    "since": "2024-01-24 00:00:00",
+    "until": "2024-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet",
+    "limit": 20
+   },
+   "taille_sortie": 3647
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet-server",
+    "limit": 20
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\"",
+    "limit": 20
+   },
+   "taille_sortie": 3646
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022-01-24",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022-01-24",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Jan 24",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Jan 24",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 722
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load average",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU:",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "collectd",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "monitor",
+    "limit": 20
+   },
+   "taille_sortie": 3154
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/syslog.1:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 3503
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kernel",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/syslog.2:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 3531
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU usage",
+    "host": "intranet_server",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs for intranet-server on January 24 contain no entries reporting CPU usage or sustained maximum CPU load.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 187858,
+ "jetons_sortie": 1744,
+ "secondes": 54.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

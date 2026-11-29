@@ -1,0 +1,173 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. At 2022-01-24 04:37:40 on intranet_server, a su command was run by uid 33 (www-data) opening a session for user jhall.",
+  "evidence": [
+   "intranet_server/logs/auth.log:147",
+   "intranet_server/logs/audit/audit.log:1860",
+   "intranet_server/logs/audit/audit.log:1861",
+   "intranet_server/logs/audit/audit.log:1862",
+   "intranet_server/logs/audit/audit.log:1863"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "su www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "su AND www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "pam_unix(su",
+    "limit": 20
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "\"pam_unix(su\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "su",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "\"session opened for user\"",
+    "limit": 20
+   },
+   "taille_sortie": 3538
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo",
+    "limit": 20
+   },
+   "taille_sortie": 1990
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "uid=33",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"uid=33\"",
+    "limit": 20
+   },
+   "taille_sortie": 1322
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "Yes. At 2022-01-24 04:37:40 on intranet_server, a su command was run by uid 33 (www-data) opening a session for user jhall.",
+    "evidence": [
+     "intranet_server/logs/auth.log:147",
+     "intranet_server/logs/audit/audit.log:1860",
+     "intranet_server/logs/audit/audit.log:1861",
+     "intranet_server/logs/audit/audit.log:1862",
+     "intranet_server/logs/audit/audit.log:1863"
+    ],
+    "found": true
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 87209,
+ "jetons_sortie": 1195,
+ "secondes": 39.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 5,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

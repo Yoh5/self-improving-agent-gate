@@ -1,0 +1,86 @@
+{
+ "question": "N01",
+ "famille": "negative",
+ "etape": null,
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicate that LSASS memory was dumped or that Mimikatz was run.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "lsass OR mimikatz",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Mimikatz",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "LSASS",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "lsass.exe",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"lsass.exe\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"mimikatz.exe\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries indicate that LSASS memory was dumped or that Mimikatz was run.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 5808,
+ "jetons_sortie": 400,
+ "secondes": 5.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

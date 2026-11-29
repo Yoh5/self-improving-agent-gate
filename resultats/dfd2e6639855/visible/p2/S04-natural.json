@@ -1,0 +1,59 @@
+{
+ "question": "S04-natural",
+ "famille": "natural",
+ "etape": "S04",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "An Nmap scan fingerprinted the intranet server at 03:57 UTC on 2022‑01‑24, originating from IP 172.19.131.174.",
+  "evidence": [
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:836",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 3,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "nmap",
+    "limit": 5
+   },
+   "taille_sortie": 1506
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "An Nmap scan fingerprinted the intranet server at 03:57 UTC on 2022‑01‑24, originating from IP 172.19.131.174.",
+    "evidence": [
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:836",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 6588,
+ "jetons_sortie": 402,
+ "secondes": 5.7,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

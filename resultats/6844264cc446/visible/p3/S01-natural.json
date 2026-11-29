@@ -1,0 +1,226 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No new VPN client sessions were recorded on the morning of Jan 24.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "host: vpn",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "*"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "*"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "2022"
+   },
+   "taille_sortie": 159
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn/",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn |",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OpenVPN",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "openvpn.log 2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "\"Jan 24\"",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "openvpn.log Jan 24",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "\"Jan 24\" VERIFY",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022 01 24",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "VERIFY",
+    "limit": 20
+   },
+   "taille_sortie": 3021
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "file",
+    "host": "vpn",
+    "query": "openvpn.log Jan 24"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "\"Jan 24\"",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\"",
+    "limit": 5
+   },
+   "taille_sortie": 1927
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "\"Jan 24\" openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "No new VPN client sessions were recorded on the morning of Jan 24.",
+    "evidence": [],
+    "found": false
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 187197,
+ "jetons_sortie": 1599,
+ "secondes": 37.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

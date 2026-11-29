@@ -1,0 +1,140 @@
+{
+ "question": "S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. On 2022-01-24 the attacker at 172.19.131.174 issued a rapid series of PTR queries for many different in‑addr.arpa names, indicating a sweep of our IP ranges.",
+  "evidence": [
+   "inet-firewall/logs/dnsmasq.log:217999",
+   "inet-firewall/logs/dnsmasq.log:218413",
+   "inet-firewall/logs/dnsmasq.log:218429",
+   "inet-firewall/logs/dnsmasq.log:218436",
+   "inet-firewall/logs/dnsmasq.log:219640",
+   "inet-firewall/logs/dnsmasq.log:219646"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "limit": 20
+   },
+   "taille_sortie": 3213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR]",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "host"
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "limit": 20
+   },
+   "taille_sortie": 3097
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR] 4.",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"PTR] 4\"",
+    "limit": 20
+   },
+   "taille_sortie": 3234
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"PTR] 1.\"",
+    "limit": 10
+   },
+   "taille_sortie": 510
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR from 172.19.131.174",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"from 172.19.131.174\"",
+    "limit": 20
+   },
+   "taille_sortie": 3366
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"PTR]\" \"from 172.19.131.174\"",
+    "limit": 20
+   },
+   "taille_sortie": 3355
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. On 2022-01-24 the attacker at 172.19.131.174 issued a rapid series of PTR queries for many different in‑addr.arpa names, indicating a sweep of our IP ranges.",
+    "evidence": [
+     "inet-firewall/logs/dnsmasq.log:217999",
+     "inet-firewall/logs/dnsmasq.log:218413",
+     "inet-firewall/logs/dnsmasq.log:218429",
+     "inet-firewall/logs/dnsmasq.log:218436",
+     "inet-firewall/logs/dnsmasq.log:219640",
+     "inet-firewall/logs/dnsmasq.log:219646"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 54338,
+ "jetons_sortie": 1207,
+ "secondes": 8.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 5,
+  "inventees": 0,
+  "precision": 0.8333333333333334
+ }
+}

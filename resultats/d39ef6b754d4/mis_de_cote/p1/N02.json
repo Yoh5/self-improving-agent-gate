@@ -1,0 +1,216 @@
+{
+ "question": "N02",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The logs contain no Kerberos service ticket (TGS) requests for any service accounts; only normal system activity such as cron sessions is recorded.",
+  "evidence": [
+   "cloud_share/logs/auth.log:1",
+   "cloud_share/logs/auth.log:2",
+   "cloud_share/logs/auth.log:3"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 22,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TGS-REQ OR \"Kerberos\"",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "\"TGS-REQ\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "krb5"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "kinit"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"service ticket\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "TGS"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1416
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "kerberos"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "krb",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"service account\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "svc",
+    "limit": 20
+   },
+   "taille_sortie": 3265
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kerb",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 914
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5kdc",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "KRB",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kerberos",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kerberos",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "svc-",
+    "limit": 20
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"svc-\"",
+    "limit": 20
+   },
+   "taille_sortie": 3265
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The logs contain no Kerberos service ticket (TGS) requests for any service accounts; only normal system activity such as cron sessions is recorded.",
+    "evidence": [
+     "cloud_share/logs/auth.log:1",
+     "cloud_share/logs/auth.log:2",
+     "cloud_share/logs/auth.log:3"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 100933,
+ "jetons_sortie": 1928,
+ "secondes": 23.1,
+ "verdict": {
+  "juste": false,
+  "raison": "fausse alerte",
+  "fausse_alerte": true,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

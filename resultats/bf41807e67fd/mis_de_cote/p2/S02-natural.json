@@ -1,0 +1,97 @@
+{
+ "question": "S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Multiple PTR queries for many different IP addresses (e.g., 192.168.231.180, 192.168.231.4, 192.168.231.56, 172.19.130.4) were logged, indicating a sweep of reverse lookups across our address ranges.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:39791",
+   "inet-dns/logs/dnsmasq.log:44666",
+   "inet-dns/logs/dnsmasq.log:45342",
+   "inet-firewall/logs/dnsmasq.log:16209"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "limit": 20
+   },
+   "taille_sortie": 3213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "file"
+   },
+   "taille_sortie": 70
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "since": "2022-01-21 07:00:00",
+    "until": "2022-01-21 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 3216
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "by": "hour"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Multiple PTR queries for many different IP addresses (e.g., 192.168.231.180, 192.168.231.4, 192.168.231.56, 172.19.130.4) were logged, indicating a sweep of reverse lookups across our address ranges.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:39791",
+     "inet-dns/logs/dnsmasq.log:44666",
+     "inet-dns/logs/dnsmasq.log:45342",
+     "inet-firewall/logs/dnsmasq.log:16209"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 19044,
+ "jetons_sortie": 1512,
+ "secondes": 10.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

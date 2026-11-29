@@ -1,0 +1,216 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries directly show a cryptominer connecting to a mining pool over the Stratum protocol.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 20
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "limit": 20
+   },
+   "taille_sortie": 3244
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pool-eu.visualiq.iponweb.net\"",
+    "limit": 20
+   },
+   "taille_sortie": 1813
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "visualiq.iponweb",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"visualiq.iponweb\"",
+    "limit": 20
+   },
+   "taille_sortie": 1813
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "inet-firewall",
+    "limit": 1
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*",
+    "host": "inet-firewall",
+    "limit": 5
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "inet-firewall",
+    "limit": 5
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DROP",
+    "host": "inet-firewall",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pool-eu.visualiq.iponweb.net\"",
+    "limit": 20
+   },
+   "taille_sortie": 1813
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "iponweb",
+    "limit": 20
+   },
+   "taille_sortie": 3125
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"35.211.168.6\"",
+    "limit": 20
+   },
+   "taille_sortie": 314
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "35.211.168.6",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"35.211.168.6\"",
+    "limit": 20
+   },
+   "taille_sortie": 314
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"35.213.109.249\"",
+    "limit": 20
+   },
+   "taille_sortie": 988
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "35.211",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "iponweb",
+    "limit": 20
+   },
+   "taille_sortie": 3125
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "mining",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries directly show a cryptominer connecting to a mining pool over the Stratum protocol.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 240996,
+ "jetons_sortie": 1775,
+ "secondes": 32.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

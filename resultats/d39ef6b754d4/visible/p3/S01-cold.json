@@ -1,0 +1,227 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. An OpenVPN client (jhall) established a VPN tunnel at 00:09 on 2022‑01‑21, connecting from 192.168.230.165.",
+  "evidence": [
+   "vpn/logs/openvpn.log:2"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "ssh",
+    "by": "file"
+   },
+   "taille_sortie": 482
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "Accepted"
+   },
+   "taille_sortie": 1145
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "sshd"
+   },
+   "taille_sortie": 2866
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "tunnel"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "from 203."
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "from 203"
+   },
+   "taille_sortie": 3378
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "peer"
+   },
+   "taille_sortie": 656
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "session opened"
+   },
+   "taille_sortie": 890
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Connection from"
+   },
+   "taille_sortie": 1979
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "session opened for user"
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Connection closed by"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "CLIENT CONNECT"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "TLS"
+   },
+   "taille_sortie": 971
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Invalid user"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "disconnect"
+   },
+   "taille_sortie": 705
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "client"
+   },
+   "taille_sortie": 1034
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Accepted"
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "incoming"
+   },
+   "taille_sortie": 925
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "from 45"
+   },
+   "taille_sortie": 755
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "openvpn.log"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "CONNECT"
+   },
+   "taille_sortie": 1977
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:2",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 228
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. An OpenVPN client (jhall) established a VPN tunnel at 00:09 on 2022‑01‑21, connecting from 192.168.230.165.",
+    "evidence": [
+     "vpn/logs/openvpn.log:2"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 178716,
+ "jetons_sortie": 2511,
+ "secondes": 22.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

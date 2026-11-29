@@ -1,0 +1,79 @@
+{
+ "question": "S01-pivot",
+ "famille": "pivot",
+ "etape": "S01",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. The host 192.168.230.122 initiated a VPN connection on 2022-01-24 at 03:01:00 UTC (TLS handshake and peer connection).",
+  "evidence": [
+   "vpn/logs/openvpn.log:4331",
+   "vpn/logs/openvpn.log:4339",
+   "vpn/logs/openvpn.log:4349"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 5,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\" AND vpn",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\" AND openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 486
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2887
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. The host 192.168.230.122 initiated a VPN connection on 2022-01-24 at 03:01:00 UTC (TLS handshake and peer connection).",
+    "evidence": [
+     "vpn/logs/openvpn.log:4331",
+     "vpn/logs/openvpn.log:4339",
+     "vpn/logs/openvpn.log:4349"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 13978,
+ "jetons_sortie": 615,
+ "secondes": 15.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

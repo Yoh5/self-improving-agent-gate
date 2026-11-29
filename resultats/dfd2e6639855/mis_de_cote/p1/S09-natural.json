@@ -1,0 +1,190 @@
+{
+ "question": "S09-natural",
+ "famille": "natural",
+ "etape": "S09",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs contain no evidence that John the Ripper was running on the intranet server, nor any CPU usage metrics indicating such activity.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john the ripper",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load average",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 50
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-20",
+    "until": "2022-01-25",
+    "limit": 100
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "intranet_server",
+    "limit": 100
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "intranet_server",
+    "limit": 100
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "file": "syslog",
+    "limit": 20
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-20",
+    "until": "2022-01-25",
+    "limit": 200
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "list_sources",
+   "args": {
+    "host": "intranet_server"
+   },
+   "taille_sortie": 71
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 891
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "file": "syslog",
+    "limit": 20
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-01",
+    "until": "2022-02-01",
+    "limit": 100
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "list_sources",
+   "args": {
+    "host": "intranet_server"
+   },
+   "taille_sortie": 71
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs contain no evidence that John the Ripper was running on the intranet server, nor any CPU usage metrics indicating such activity.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 64238,
+ "jetons_sortie": 2713,
+ "secondes": 41.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

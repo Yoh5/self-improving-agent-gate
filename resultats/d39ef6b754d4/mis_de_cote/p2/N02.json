@@ -1,0 +1,235 @@
+{
+ "question": "N02",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TGS-REQ OR Kerberos",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "\"TGS-REQ\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "krb5"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "service ticket"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Kerberos"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 3191
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kdc",
+    "limit": 10
+   },
+   "taille_sortie": 3356
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5kdc",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kerberos",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "svc_",
+    "limit": 10
+   },
+   "taille_sortie": 1682
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/syslog.4:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 3105
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "host": "davey_mail",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Kerberos",
+    "host": "davey_mail",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kdc",
+    "host": "cloud_share",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kerberos",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log.1:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 3267
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smbd",
+    "limit": 10
+   },
+   "taille_sortie": 428
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb",
+    "host": "internal_share",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb",
+    "host": "cloud_share",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 180177,
+ "jetons_sortie": 1804,
+ "secondes": 25.2,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

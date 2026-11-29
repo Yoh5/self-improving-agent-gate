@@ -1,0 +1,100 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were logged on the morning of Jan 24, with successful connections starting at 00:33 (jhall/192.168.230.165), 03:01 (192.168.230.122) and 08:47 (twhite/192.168.230.95) among others.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4269",
+   "vpn/logs/openvpn.log:4332",
+   "vpn/logs/openvpn.log:4586"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "openvpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "CONNECT",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "client",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3982
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "New VPN client sessions were logged on the morning of Jan 24, with successful connections starting at 00:33 (jhall/192.168.230.165), 03:01 (192.168.230.122) and 08:47 (twhite/192.168.230.95) among others.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4269",
+     "vpn/logs/openvpn.log:4332",
+     "vpn/logs/openvpn.log:4586"
+    ],
+    "found": true
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 27673,
+ "jetons_sortie": 868,
+ "secondes": 13.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 0.3333333333333333
+ }
+}

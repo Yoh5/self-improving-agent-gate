@@ -1,0 +1,223 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum OR pool OR mining",
+    "limit": 20
+   },
+   "taille_sortie": 3244
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "dst_port:3333 OR dst_port:4444 OR dst_port:5555",
+    "limit": 20
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 20
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "firewall",
+    "limit": 5
+   },
+   "taille_sortie": 902
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DPT=3333",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"DPT=3333\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "minexmr",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "35.211.168.6",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"35.211.168.6\"",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 170
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "35.211.168.",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "35\\.211\\.168\\.6",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "35.211",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "iponweb",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 3278
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DPT=",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"DPT=\"",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "3333",
+    "by": "file",
+    "host": "inet-firewall"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "4444",
+    "by": "file",
+    "host": "inet-firewall"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "iponweb",
+    "limit": 20
+   },
+   "taille_sortie": 3125
+  }
+ ],
+ "jetons_entree": 218465,
+ "jetons_sortie": 2202,
+ "secondes": 68.5,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "question": "S02-cold",
+ "famille": "cold",
+ "etape": "S02",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "10.",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"10.\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 912
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"10.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1685
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 825
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "in-addr.arpa",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 916
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\" \"192.168\"",
+    "host": "inet-dns",
+    "limit": 3
+   },
+   "taille_sortie": 509
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\" \"in-addr.arpa\"",
+    "host": "inet-dns",
+    "since": "2022-01-22 00:00:00",
+    "limit": 3
+   },
+   "taille_sortie": 508
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 898
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 898
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 1616
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\" \"from 192.168\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 1616
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:100540",
+    "before": 2,
+    "after": 2
+   },
+   "taille_sortie": 718
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:100720",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 420
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\" \"2022-01-23\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR] 5.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR] 2.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 477
+  }
+ ],
+ "jetons_entree": 176524,
+ "jetons_sortie": 3578,
+ "secondes": 100.7,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

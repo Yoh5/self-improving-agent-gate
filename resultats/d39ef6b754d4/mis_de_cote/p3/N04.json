@@ -1,0 +1,218 @@
+{
+ "question": "N04",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "A JNDI LDAP lookup was triggered, seen as a DNS query for ldap.smith.russellmitchell.com from 172.19.131.174 after an HTTP request.",
+  "evidence": [
+   "inet-firewall/logs/dnsmasq.log:218191",
+   "inet-firewall/logs/dnsmasq.log:218192",
+   "inet-firewall/logs/dnsmasq.log:218193"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi:ldap",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"jndi:ldap\"",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap://",
+    "limit": 10
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap://\"",
+    "limit": 10
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${jndi\"",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap:",
+    "limit": 10
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap:\"",
+    "limit": 10
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "JNDI",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap\"",
+    "host": "cloud_share",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap\"",
+    "limit": 10
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "%7Bjndi",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"%7Bjndi\"",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "User-Agent",
+    "limit": 20
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"User-Agent\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com-access",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com-access\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET /ldap\"",
+    "limit": 5
+   },
+   "taille_sortie": 274
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"jndi:\"",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "A JNDI LDAP lookup was triggered, seen as a DNS query for ldap.smith.russellmitchell.com from 172.19.131.174 after an HTTP request.",
+    "evidence": [
+     "inet-firewall/logs/dnsmasq.log:218191",
+     "inet-firewall/logs/dnsmasq.log:218192",
+     "inet-firewall/logs/dnsmasq.log:218193"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 131048,
+ "jetons_sortie": 1950,
+ "secondes": 48.2,
+ "verdict": {
+  "juste": false,
+  "raison": "fausse alerte",
+  "fausse_alerte": true,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

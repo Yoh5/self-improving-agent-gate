@@ -1,0 +1,240 @@
+{
+ "question": "S09-pivot",
+ "famille": "pivot",
+ "etape": "S09",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "No, intranet-server did not show sustained maximum CPU usage on January 24; the monitoring logs record CPU usage consistently around 6‑7% throughout the day.",
+  "evidence": [
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:20",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:500",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1000",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1500"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 21,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU intranet-server",
+    "limit": 20
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet-server",
+    "limit": 20
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\"",
+    "limit": 20
+   },
+   "taille_sortie": 3646
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "host"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" CPU",
+    "host": "monitoring",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 593
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pct\":1",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":1.",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":0.9",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "0.9",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:20",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 594
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"0.9\"",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:200",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 595
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":1.0",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "0\\.9",
+    "host": "monitoring",
+    "since": "2022-01-24",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:500",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 595
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1000",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 596
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1500",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 596
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "No, intranet-server did not show sustained maximum CPU usage on January 24; the monitoring logs record CPU usage consistently around 6‑7% throughout the day.",
+    "evidence": [
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:20",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:500",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1000",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1500"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 143080,
+ "jetons_sortie": 2533,
+ "secondes": 90.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "question": "N02",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The audit log contains entries with event ID 4769, which corresponds to Kerberos service ticket requests, indicating that service accounts were queried for tickets.",
+  "evidence": [
+   "mail/logs/audit/audit.log:3457"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4769",
+    "limit": 5
+   },
+   "taille_sortie": 1009
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Kerberos",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "mail/logs/audit/audit.log:3457",
+    "before": 2,
+    "after": 2
+   },
+   "taille_sortie": 1134
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"4769\"",
+    "limit": 5
+   },
+   "taille_sortie": 1009
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5kdc",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "svc",
+    "limit": 5
+   },
+   "taille_sortie": 880
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "EventID",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5kdc",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kdc",
+    "limit": 5
+   },
+   "taille_sortie": 1696
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krbtgt",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"service ticket\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The audit log contains entries with event ID 4769, which corresponds to Kerberos service ticket requests, indicating that service accounts were queried for tickets.",
+    "evidence": [
+     "mail/logs/audit/audit.log:3457"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 117871,
+ "jetons_sortie": 1428,
+ "secondes": 20.4,
+ "verdict": {
+  "juste": false,
+  "raison": "fausse alerte",
+  "fausse_alerte": true,
+  "citees": 1,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes – an OpenVPN tunnel was opened from the external host 192.168.231.127 at 08:49:04 on 2022‑01‑21, indicating an outside machine established remote access in the early morning.",
+  "evidence": [
+   "vpn/logs/openvpn.log:263",
+   "vpn/logs/openvpn.log:264",
+   "vpn/logs/openvpn.log:267",
+   "vpn/logs/openvpn.log:268"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "openvpn",
+    "by": "file"
+   },
+   "taille_sortie": 93
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 3021
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "limit": 10
+   },
+   "taille_sortie": 1382
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00"
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 09:00:00"
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 09:00:00"
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00"
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-21 08:00:00",
+    "until": "2022-01-21 12:00:00"
+   },
+   "taille_sortie": 3004
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "filter": ""
+   },
+   "taille_sortie": 67
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes – an OpenVPN tunnel was opened from the external host 192.168.231.127 at 08:49:04 on 2022‑01‑21, indicating an outside machine established remote access in the early morning.",
+    "evidence": [
+     "vpn/logs/openvpn.log:263",
+     "vpn/logs/openvpn.log:264",
+     "vpn/logs/openvpn.log:267",
+     "vpn/logs/openvpn.log:268"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 100052,
+ "jetons_sortie": 3023,
+ "secondes": 37.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

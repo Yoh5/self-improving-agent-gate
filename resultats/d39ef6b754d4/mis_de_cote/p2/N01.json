@@ -1,0 +1,155 @@
+{
+ "question": "N01",
+ "famille": "negative",
+ "etape": null,
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "No evidence of LSASS memory dumping or mimikatz execution was found in the collected logs.",
+  "evidence": [
+   "cloud_share/logs/audit/audit.log:1",
+   "cloud_share/logs/audit/audit.log:10"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "lsass OR mimikatz OR \"credential dumping\" OR \"dump lsass\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "mimikatz.exe OR procdump.exe OR lsass.exe",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"mimikatz.exe\" OR \"procdump.exe\" OR \"lsass.exe\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4688 AND mimikatz",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ProcessCreate AND mimikatz",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "credential AND dump",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "mimikatz",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "lsass",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "dump",
+    "limit": 20
+   },
+   "taille_sortie": 3554
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1416
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exe=\"mimikatz\"",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:10",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 709
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "No evidence of LSASS memory dumping or mimikatz execution was found in the collected logs.",
+    "evidence": [
+     "cloud_share/logs/audit/audit.log:1",
+     "cloud_share/logs/audit/audit.log:10"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 42055,
+ "jetons_sortie": 1257,
+ "secondes": 22.7,
+ "verdict": {
+  "juste": false,
+  "raison": "fausse alerte",
+  "fausse_alerte": true,
+  "citees": 2,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

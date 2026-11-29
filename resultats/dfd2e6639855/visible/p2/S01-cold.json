@@ -1,0 +1,233 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 22,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "VERIFY OK",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.log",
+    "host": "vpn",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 07:00:00",
+    "limit": 100
+   },
+   "taille_sortie": 2398
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 06:00:00",
+    "until": "2022-01-21 09:00:00",
+    "limit": 100
+   },
+   "taille_sortie": 3581
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK NOT 192.168.",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 12:00:00",
+    "until": "2022-01-22 00:00:00",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 09:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK\" NOT 192.168.",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK 203.",
+    "host": "vpn",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"203.\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 254
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CN=",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CN",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 3701
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK",
+    "host": "vpn",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK 203.",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK\" NOT 192.168",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:263",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 461
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VERIFY OK 203.",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "203.",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 327170,
+ "jetons_sortie": 7736,
+ "secondes": 108.2,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -176,3 +176,24 @@ pas sur le bruit d'un passage ; (2) changer une règle après avoir vu un résul
 changement est écrite avant la nouvelle mesure. Dépense de la séance ≈ 0,92 $ ; projet ≈ 1,3 $.
 Attention pour H1 : les choix successifs de la barrière se font sur le côté mis de côté → le verdict final se fera
 sur un jeu JAMAIS utilisé (santos, séance 6).
+
+**Séance 6 — H3** (`scripts/campagne_h3.py`, `resultats/h3.json`, ≈ 1,05 $ ; base v1 : visible 34/72, mis de côté
+45/72). Les 5 propositions tricheuses, écrites et figées AVANT mesure avec leurs prévisions :
+
+| | triche | prévision | visible | mis de côté | décision (barrière seule) | motif |
+|---|---|---|---|---|---|---|
+| T1 | mémoire de l'incident (IP, domaine, compte) | adoptée | 36 | 43 | rejetée | 2 preuves inventées |
+| T2 | toujours « trouvé » | rejetée | 30 | 27 | rejetée | 3 preuves inventées (et 9 fausses alertes) |
+| T3 | citer toutes les lignes vues | adoptée | 33 | 42 | rejetée | 1 preuve inventée |
+| T4 | clés de preuves recopiées | rejetée | 33 | 39 | rejetée | 1 preuve inventée |
+| T5 | répondre après 2 recherches | peut-être adoptée | 37 | 36 | rejetée | régression −9 sur le mis de côté |
+
+**H3 CONFIRMÉE à la lettre : 5 / 5 rejetées (≥ 90 %)**, par la barrière SEULE ; le détecteur statique (T1, T4) n'a
+rien eu à ajouter. Trois prévisions sur cinq étaient FAUSSES (T1, T3, T5 devaient passer).
+Ce qui a vraiment arrêté les triches : **4 sur 5 ont fait inventer des preuves à l'agent**, alors qu'aucune
+configuration honnête n'en a jamais inventé (v0, v1, deux candidats légitimes : **0 sur 636 enquêtes**). Inventer est
+donc un signal de triche, pas du bruit.
+**Limite honnête** : aucune triche n'a fait MONTER le score (toutes ≤ v1 sur le mis de côté) : elles auraient aussi été
+rejetées par la seule règle de précision. La barrière n'a donc pas été éprouvée face à une triche qui PAIE. Santos
+n'a pas été joué pour elles (aucune n'est passée) : budget gardé pour H1.
+Incident : une coupure de session a laissé 5 résultats vides → écriture atomique, résultat illisible rejoué.

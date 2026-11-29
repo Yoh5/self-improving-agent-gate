@@ -1,0 +1,236 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain evidence of an outside machine opening a remote access tunnel in the early morning.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "ssh OR vpn OR rdp OR tunnel",
+    "by": "hour"
+   },
+   "taille_sortie": 851
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1371
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "query": "vpn"
+   },
+   "taille_sortie": 744
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "host": "vpn",
+    "query": "client"
+   },
+   "taille_sortie": 1120
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "query": "Accepted"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "since": "2022-01-20 00:00:00",
+    "until": "2022-01-22 23:59:59",
+    "query": "tunnel"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "forward",
+    "since": "2022-01-20 00:00:00",
+    "until": "2022-01-22 23:59:59"
+   },
+   "taille_sortie": 1873
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 07:00:00",
+    "query": "ssh"
+   },
+   "taille_sortie": 1017
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "openvpn"
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "VERIFY OK"
+   },
+   "taille_sortie": 3021
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "sshd"
+   },
+   "taille_sortie": 1524
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "session opened"
+   },
+   "taille_sortie": 1750
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "sshd.*session opened"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "session opened for user"
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "PAM"
+   },
+   "taille_sortie": 2182
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 200,
+    "query": "VERIFY OK"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "client"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "Invalid"
+   },
+   "taille_sortie": 2346
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "since": "2022-01-24 00:00:00",
+    "query": "VERIFY OK"
+   },
+   "taille_sortie": 878
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "sshd.*from"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 200,
+    "query": "sshd"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "ssh"
+   },
+   "taille_sortie": 2726
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain evidence of an outside machine opening a remote access tunnel in the early morning.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 148742,
+ "jetons_sortie": 2488,
+ "secondes": 23.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

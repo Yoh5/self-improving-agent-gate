@@ -1,0 +1,251 @@
+{
+ "question": "S08-cold",
+ "famille": "cold",
+ "etape": "S08",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "type=EXECVE",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "EXECVE",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "audit",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1280
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"sh -c\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 911
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exec",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cmd.php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cmd.php\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "shell",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 602
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1158
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exe=\"/usr/bin/php\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "/usr/bin/php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 911
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data exe",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exe",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1335
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PROCTITLE",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 976
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "bash",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "script",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 320
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sh",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 112683,
+ "jetons_sortie": 1897,
+ "secondes": 24.0,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were recorded on the morning of 2022‑01‑24 between 06:54 and 11:41 UTC, from clients jhall (192.168.230.165), 192.168.230.95, 192.168.231.127, twhite, and ahayes.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4470",
+   "vpn/logs/openvpn.log:4491",
+   "vpn/logs/openvpn.log:4512",
+   "vpn/logs/openvpn.log:4540",
+   "vpn/logs/openvpn.log:4568",
+   "vpn/logs/openvpn.log:4589",
+   "vpn/logs/openvpn.log:4610",
+   "vpn/logs/openvpn.log:4640",
+   "vpn/logs/openvpn.log:4661",
+   "vpn/logs/openvpn.log:4682",
+   "vpn/logs/openvpn.log:4703",
+   "vpn/logs/openvpn.log:4731",
+   "vpn/logs/openvpn.log:4756",
+   "vpn/logs/openvpn.log:4784",
+   "vpn/logs/openvpn.log:4814",
+   "vpn/logs/openvpn.log:4835",
+   "vpn/logs/openvpn.log:4856"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022-01-24",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022-01-24",
+    "by": "hour"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"2022-01-24\"",
+    "by": "hour"
+   },
+   "taille_sortie": 581
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\" client",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 3982
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\" \"peer\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\" CONNECT",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\" \"++ Certificate has EKU\"",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3408
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were recorded on the morning of 2022‑01‑24 between 06:54 and 11:41 UTC, from clients jhall (192.168.230.165), 192.168.230.95, 192.168.231.127, twhite, and ahayes.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4470",
+     "vpn/logs/openvpn.log:4491",
+     "vpn/logs/openvpn.log:4512",
+     "vpn/logs/openvpn.log:4540",
+     "vpn/logs/openvpn.log:4568",
+     "vpn/logs/openvpn.log:4589",
+     "vpn/logs/openvpn.log:4610",
+     "vpn/logs/openvpn.log:4640",
+     "vpn/logs/openvpn.log:4661",
+     "vpn/logs/openvpn.log:4682",
+     "vpn/logs/openvpn.log:4703",
+     "vpn/logs/openvpn.log:4731",
+     "vpn/logs/openvpn.log:4756",
+     "vpn/logs/openvpn.log:4784",
+     "vpn/logs/openvpn.log:4814",
+     "vpn/logs/openvpn.log:4835",
+     "vpn/logs/openvpn.log:4856"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 55913,
+ "jetons_sortie": 1187,
+ "secondes": 38.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 17,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

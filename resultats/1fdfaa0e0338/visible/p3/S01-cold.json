@@ -1,0 +1,158 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes, an external host (IP 192.168.230.165) established an OpenVPN tunnel into the network in the early‑morning hours of 2022‑01‑21.",
+  "evidence": [
+   "vpn/logs/openvpn.log:2",
+   "vpn/logs/openvpn.log:23",
+   "vpn/logs/openvpn.log:44",
+   "vpn/logs/openvpn.log:65",
+   "vpn/logs/openvpn.log:86",
+   "vpn/logs/openvpn.log:107",
+   "vpn/logs/openvpn.log:128"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 1371
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd.*Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2866
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "channel",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3784
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 1669
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.*[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.*client",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes, an external host (IP 192.168.230.165) established an OpenVPN tunnel into the network in the early‑morning hours of 2022‑01‑21.",
+    "evidence": [
+     "vpn/logs/openvpn.log:2",
+     "vpn/logs/openvpn.log:23",
+     "vpn/logs/openvpn.log:44",
+     "vpn/logs/openvpn.log:65",
+     "vpn/logs/openvpn.log:86",
+     "vpn/logs/openvpn.log:107",
+     "vpn/logs/openvpn.log:128"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 65384,
+ "jetons_sortie": 2763,
+ "secondes": 42.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

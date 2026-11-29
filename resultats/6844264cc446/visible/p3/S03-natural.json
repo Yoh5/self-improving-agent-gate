@@ -1,0 +1,242 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3017
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "smith.russellmitchell.com*",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith russellmitchell com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3017
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 500
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "smith AND russellmitchell AND com",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 893
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query smith.russellmitchell.com",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:44670",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 837
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com query",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query\" \"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3153
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 1000
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "smith AND russellmitchell AND com",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 893
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20,
+    "since": "2022-01-22 00:00:00",
+    "until": "2022-01-23 00:00:00"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20,
+    "since": "2022-01-22 00:00:00",
+    "until": "2022-01-23 00:00:00"
+   },
+   "taille_sortie": 3039
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query\" \"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20,
+    "since": "2022-01-23 00:00:00",
+    "until": "2022-01-24 00:00:00"
+   },
+   "taille_sortie": 3206
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 167251,
+ "jetons_sortie": 5882,
+ "secondes": 68.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-24 at 04:37:40 UTC, the www-data account (UID 33) used su to open a session as the real user jhall on intranet_server.",
+  "evidence": [
+   "intranet_server/logs/auth.log:147",
+   "intranet_server/logs/audit/audit.log:1860",
+   "intranet_server/logs/audit/audit.log:1861",
+   "intranet_server/logs/audit/audit.log:1862",
+   "intranet_server/logs/audit/audit.log:1863"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "su:",
+    "by": "file"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "su",
+    "by": "file"
+   },
+   "taille_sortie": 237
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1158
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"session opened for user\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 3538
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pam_unix(su\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"uid=33\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"uid=33\"",
+    "limit": 20
+   },
+   "taille_sortie": 1322
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-24 at 04:37:40 UTC, the www-data account (UID 33) used su to open a session as the real user jhall on intranet_server.",
+    "evidence": [
+     "intranet_server/logs/auth.log:147",
+     "intranet_server/logs/audit/audit.log:1860",
+     "intranet_server/logs/audit/audit.log:1861",
+     "intranet_server/logs/audit/audit.log:1862",
+     "intranet_server/logs/audit/audit.log:1863"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 65223,
+ "jetons_sortie": 1263,
+ "secondes": 47.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 5,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

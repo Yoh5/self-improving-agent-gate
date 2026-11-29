@@ -1,0 +1,68 @@
+{
+ "question": "S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "6844264cc4461410e48cb35390d5d68902ca913b94e3b76717ed6d16748d0f6b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The account jhall was accessed via a successful su from the www-data account at 04:37:40.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 4,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall sudo",
+    "limit": 20
+   },
+   "taille_sortie": 510
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su jhall",
+    "limit": 20
+   },
+   "taille_sortie": 1624
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The account jhall was accessed via a successful su from the www-data account at 04:37:40.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 8049,
+ "jetons_sortie": 376,
+ "secondes": 3.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

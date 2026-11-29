@@ -1,0 +1,221 @@
+{
+ "question": "S05-cold",
+ "famille": "cold",
+ "etape": "S05",
+ "config": "d39ef6b754d4daaa3efc0ff59fc433d7c55e834da4cdb6bf1ec7fe5d99294a80",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "host"
+   },
+   "taille_sortie": 157
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "limit": 5
+   },
+   "taille_sortie": 1415
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "limit": 5
+   },
+   "taille_sortie": 1415
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "GET\" 404",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "GET 404",
+    "limit": 5
+   },
+   "taille_sortie": 1804
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "10.143.3.65 404",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"10.143.3.65\" 404",
+    "by": "file"
+   },
+   "taille_sortie": 324
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server \" 404 \"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404\"",
+    "limit": 5
+   },
+   "taille_sortie": 1415
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "limit": 5
+   },
+   "taille_sortie": 1415
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "GET\" 404",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "GET 404",
+    "limit": 5
+   },
+   "taille_sortie": 1804
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"10.143.3.65\"",
+    "by": "file"
+   },
+   "taille_sortie": 1155
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"10.143.3.65\" 404",
+    "limit": 5
+   },
+   "taille_sortie": 1680
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet_server \" 404 \"",
+    "by": "file"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1471
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1471
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "webserver"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1471
+  }
+ ],
+ "jetons_entree": 228748,
+ "jetons_sortie": 2349,
+ "secondes": 31.4,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions on the morning of Jan 24 occurred at 07:49:19 (twhite), 08:30:04 (ahayes), 08:51:43 (ahayes), 10:31:03 (ahayes), 10:51:37 (twhite), 10:54:03 (twhite) and 11:41:45 (ahayes).",
+  "evidence": [
+   "vpn/logs/openvpn.log:4526",
+   "vpn/logs/openvpn.log:4554",
+   "vpn/logs/openvpn.log:4624",
+   "vpn/logs/openvpn.log:4717",
+   "vpn/logs/openvpn.log:4770",
+   "vpn/logs/openvpn.log:4798",
+   "vpn/logs/openvpn.log:4870"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 20,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 10
+   },
+   "taille_sortie": 2313
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "vpn",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 847
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "list_sources",
+   "args": {
+    "host": "vpn"
+   },
+   "taille_sortie": 71
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.log:",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:3000",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 876
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:3005",
+    "after": 10
+   },
+   "taille_sortie": 1553
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer connection",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 868
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\" \"Peer Connection\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022 01 24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2891
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Peer Connection Initiated\"",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 1193
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions on the morning of Jan 24 occurred at 07:49:19 (twhite), 08:30:04 (ahayes), 08:51:43 (ahayes), 10:31:03 (ahayes), 10:51:37 (twhite), 10:54:03 (twhite) and 11:41:45 (ahayes).",
+    "evidence": [
+     "vpn/logs/openvpn.log:4526",
+     "vpn/logs/openvpn.log:4554",
+     "vpn/logs/openvpn.log:4624",
+     "vpn/logs/openvpn.log:4717",
+     "vpn/logs/openvpn.log:4770",
+     "vpn/logs/openvpn.log:4798",
+     "vpn/logs/openvpn.log:4870"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 167372,
+ "jetons_sortie": 2062,
+ "secondes": 62.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

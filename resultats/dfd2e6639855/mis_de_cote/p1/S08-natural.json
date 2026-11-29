@@ -1,0 +1,137 @@
+{
+ "question": "S08-natural",
+ "famille": "natural",
+ "etape": "S08",
+ "config": "dfd2e66398556fa2c251e43b450bd3ad8f0c87d2fa18e3031f1e0bb9db8a1be3",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"wp-content/uploads\"",
+    "by": "file"
+   },
+   "taille_sortie": 396
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-content/uploads\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1897
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-content/uploads\" \"%\"",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 3554
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8498",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 296
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8499",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 296
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp-content/uploads \"?\" \"wp_meta\"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp_meta",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8500",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 310
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp_meta",
+    "host": "intranet_server",
+    "since": "2022-01-24 03:58:40",
+    "limit": 5
+   },
+   "taille_sortie": 1638
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp_meta",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 81
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".php?wp_meta\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1630
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:8503",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 296
+  }
+ ],
+ "jetons_entree": 187018,
+ "jetons_sortie": 4922,
+ "secondes": 72.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

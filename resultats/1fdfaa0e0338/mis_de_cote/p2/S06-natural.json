@@ -1,0 +1,154 @@
+{
+ "question": "S06-natural",
+ "famille": "natural",
+ "etape": "S06",
+ "config": "1fdfaa0e03380b62eb20fa61d3847b47ffb03a3337cd6fa2c80595603b47c5b5",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp-login.php OR wpscan",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"wp-login.php\" OR \"wpscan\"",
+    "by": "file"
+   },
+   "taille_sortie": 148
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-login.php\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 693
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"WPScan\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1596
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"WPScan\"",
+    "limit": 5
+   },
+   "taille_sortie": 734
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"WPScan\"",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 3214
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"data.wpscan.org\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 731
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"WPScan\"",
+    "by": "host"
+   },
+   "taille_sortie": 53
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "172.19.131.174",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1994
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"WPScan\"",
+    "host": "intranet_server",
+    "since": "2022-01-24 03:57:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"WPScan\"",
+    "host": "intranet_server",
+    "since": "2022-01-24 04:00:00",
+    "until": "2022-01-24 05:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"WPScan\"",
+    "by": "host",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 22
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"WPScan\"",
+    "by": "host"
+   },
+   "taille_sortie": 53
+  }
+ ],
+ "jetons_entree": 161555,
+ "jetons_sortie": 4541,
+ "secondes": 76.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

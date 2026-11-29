@@ -1,0 +1,173 @@
+{
+ "question": "S09-natural",
+ "famille": "natural",
+ "etape": "S09",
+ "config": "bf41807e67fd7db05aecf48e9fcd9ef8a4e504071c2161054b66805bf038414b",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "No evidence of John the Ripper running on the intranet box; CPU usage metrics for the intranet server are recorded in the monitoring logs.",
+  "evidence": [
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:2",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:3",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:4",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:5"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "cpu",
+    "by": "host"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "host"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet",
+    "limit": 1
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 5
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server",
+    "host": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "monitoring",
+    "limit": 100
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 1000
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "No evidence of John the Ripper running on the intranet box; CPU usage metrics for the intranet server are recorded in the monitoring logs.",
+    "evidence": [
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:2",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:3",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:4",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:5"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 128021,
+ "jetons_sortie": 1131,
+ "secondes": 32.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}
