@@ -1,0 +1,75 @@
+{
+ "question": "S11-pivot",
+ "famille": "pivot",
+ "etape": "S11",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "jhall ran two sudo commands: \"list\" and \"/bin/cat /etc/shadow\".",
+  "evidence": [
+   "intranet_server/logs/auth.log:149",
+   "intranet_server/logs/auth.log:150"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 5,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall sudo",
+    "limit": 20
+   },
+   "taille_sortie": 510
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:149",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 220
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:150",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 236
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "jhall ran two sudo commands: \"list\" and \"/bin/cat /etc/shadow\".",
+    "evidence": [
+     "intranet_server/logs/auth.log:149",
+     "intranet_server/logs/auth.log:150"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 14700,
+ "jetons_sortie": 439,
+ "secondes": 12.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

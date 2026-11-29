@@ -1,0 +1,118 @@
+{
+ "question": "N09",
+ "famille": "negative",
+ "etape": null,
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell download",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Invoke-WebRequest",
+    "limit": 20
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Invoke-WebRequest\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "WebClient",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"System.Net.WebClient\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DownloadString",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell.exe",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pwsh",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "download",
+    "limit": 20
+   },
+   "taille_sortie": 3351
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PowerShell",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 23593,
+ "jetons_sortie": 1390,
+ "secondes": 14.2,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

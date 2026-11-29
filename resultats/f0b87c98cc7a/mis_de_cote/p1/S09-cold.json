@@ -1,0 +1,126 @@
+{
+ "question": "S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "hashcat OR john OR \"password cracking\" OR \"cpu\" OR \"load\"",
+    "by": "host"
+   },
+   "taille_sortie": 68
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"load average\"",
+    "host": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "hashcat",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load average",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "crack",
+    "limit": 10
+   },
+   "taille_sortie": 275
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 136903,
+ "jetons_sortie": 1430,
+ "secondes": 26.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

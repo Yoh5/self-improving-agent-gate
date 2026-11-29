@@ -1,0 +1,178 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were recorded on the morning of Jan 24 (06:00‑12:00) at 07:49, 08:30, 08:51, 10:31, 10:51, 10:54 and 11:41 UTC, each showing a client IP and a TLS initial packet indicating a new connection.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4508",
+   "vpn/logs/openvpn.log:4536",
+   "vpn/logs/openvpn.log:4606",
+   "vpn/logs/openvpn.log:4699",
+   "vpn/logs/openvpn.log:4752",
+   "vpn/logs/openvpn.log:4780",
+   "vpn/logs/openvpn.log:4852"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "host": "cloud_share",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "host": "davey_mail",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "host": "inet-dns",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 796
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VPN",
+    "host": "cloud_share",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "VPN",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 778
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "host"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "session",
+    "by": "host"
+   },
+   "taille_sortie": 173
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 2002
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TLS",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1967
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"TLS: Initial packet\"",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 1249
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Peer Connection Initiated\"",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 873
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were recorded on the morning of Jan 24 (06:00‑12:00) at 07:49, 08:30, 08:51, 10:31, 10:51, 10:54 and 11:41 UTC, each showing a client IP and a TLS initial packet indicating a new connection.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4508",
+     "vpn/logs/openvpn.log:4536",
+     "vpn/logs/openvpn.log:4606",
+     "vpn/logs/openvpn.log:4699",
+     "vpn/logs/openvpn.log:4752",
+     "vpn/logs/openvpn.log:4780",
+     "vpn/logs/openvpn.log:4852"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 75082,
+ "jetons_sortie": 1418,
+ "secondes": 23.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

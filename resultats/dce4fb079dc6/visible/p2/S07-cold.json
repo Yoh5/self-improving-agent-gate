@@ -1,0 +1,150 @@
+{
+ "question": "S07-cold",
+ "famille": "cold",
+ "etape": "S07",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST comment .php",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST comment",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST /comment",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST .php",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".php\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 3457
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "multipart",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".php",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "upload",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "comment",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp-comments-post.php",
+    "limit": 20
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "comments-post",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-comments-post.php\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST /",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 85619,
+ "jetons_sortie": 1438,
+ "secondes": 13.7,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "question": "S09-natural",
+ "famille": "natural",
+ "etape": "S09",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john \"cpu\"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-24",
+    "until": "2022-01-25",
+    "limit": 20
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 100
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 100
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 30
+  }
+ ],
+ "jetons_entree": 82879,
+ "jetons_sortie": 1957,
+ "secondes": 27.5,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

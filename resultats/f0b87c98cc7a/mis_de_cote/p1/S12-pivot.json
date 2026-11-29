@@ -1,0 +1,163 @@
+{
+ "question": "S12-pivot",
+ "famille": "pivot",
+ "etape": "S12",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "All observed DNS queries for kennedy-mendoza.info originated from the client at 192.168.230.4.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32756",
+   "inet-dns/logs/dnsmasq.log:32759"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kennedy-mendoza.info",
+    "host": "inet-dns",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\" -\"192.168.230.4\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 500
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\" \"10.\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\" \"172.\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 1000
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" -\"192.168.230.4\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "since": "2022-01-21 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from\"",
+    "host": "inet-dns",
+    "limit": 1000
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "All observed DNS queries for kennedy-mendoza.info originated from the client at 192.168.230.4.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32756",
+     "inet-dns/logs/dnsmasq.log:32759"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 165107,
+ "jetons_sortie": 2682,
+ "secondes": 68.1,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

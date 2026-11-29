@@ -1,0 +1,127 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".encrypted\" rename",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "\".encrypted\""
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "encrypted"
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "README"
+   },
+   "taille_sortie": 1523
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "DECRYPT"
+   },
+   "taille_sortie": 277
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "file",
+    "query": "rename",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 220
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "rename"
+   },
+   "taille_sortie": 220
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "ransom"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "READ_ME"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "\\.txt"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 33978,
+ "jetons_sortie": 790,
+ "secondes": 10.2,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

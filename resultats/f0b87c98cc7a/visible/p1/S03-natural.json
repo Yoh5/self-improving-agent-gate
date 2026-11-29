@@ -1,0 +1,161 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The DNS logs do not show a burst of queries for random-looking names under the company’s domain.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 943
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "davey",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 715
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".local",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "local",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 743
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloud",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 873
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 708
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query",
+    "host": "inet-dns",
+    "since": "2022-01-22 09:50:00",
+    "until": "2022-01-22 10:10:00",
+    "limit": 20
+   },
+   "taille_sortie": 3164
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Host:",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A]",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[A]\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The DNS logs do not show a burst of queries for random-looking names under the company’s domain.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 84720,
+ "jetons_sortie": 1482,
+ "secondes": 18.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

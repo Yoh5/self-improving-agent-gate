@@ -1,0 +1,137 @@
+{
+ "question": "S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "CPU"
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "load"
+   },
+   "taille_sortie": 765
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu0",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "high"
+   },
+   "taille_sortie": 840
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "usage"
+   },
+   "taille_sortie": 753
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu usage",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"system.cpu\"",
+    "limit": 5
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 593
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":1",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\\\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 83616,
+ "jetons_sortie": 968,
+ "secondes": 21.1,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "question": "S05-pivot",
+ "famille": "pivot",
+ "etape": "S05",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes, the intranet site was probed with many different non‑existent paths, indicating a directory brute‑force scan.",
+  "evidence": [
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:846",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:855"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "by": "host"
+   },
+   "taille_sortie": 43
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1682
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "intranet_server",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-22 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" \"404\" -\"favicon\"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" \"404\" NOT favicon",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes, the intranet site was probed with many different non‑existent paths, indicating a directory brute‑force scan.",
+    "evidence": [
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:846",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:855"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 30576,
+ "jetons_sortie": 789,
+ "secondes": 8.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 0.6666666666666666
+ }
+}

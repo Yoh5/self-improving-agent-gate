@@ -1,0 +1,151 @@
+{
+ "question": "S04-cold",
+ "famille": "cold",
+ "etape": "S04",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "nmap",
+    "limit": 5
+   },
+   "taille_sortie": 1506
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "nmap"
+   },
+   "taille_sortie": 90
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "nmap",
+    "limit": 5
+   },
+   "taille_sortie": 1564
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Nmap",
+    "limit": 5
+   },
+   "taille_sortie": 1506
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "\"service detection\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "\"port scan\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "nmap",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 1564
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "NMAP"
+   },
+   "taille_sortie": 1506
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "nmap*"
+   },
+   "taille_sortie": 1506
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "nmap",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 1564
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "Nmap",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 1564
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "nmap",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 1564
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 42207,
+ "jetons_sortie": 1120,
+ "secondes": 20.8,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

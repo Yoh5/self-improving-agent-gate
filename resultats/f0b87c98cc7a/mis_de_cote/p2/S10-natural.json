@@ -1,0 +1,137 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su www-data",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1158
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened for user",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 906
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pam_unix(su",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pam_unix(su\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su:\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "davey_mail",
+    "limit": 5
+   },
+   "taille_sortie": 1240
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "davey_mail",
+    "limit": 5
+   },
+   "taille_sortie": 1240
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "USER_START",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1316
+  }
+ ],
+ "jetons_entree": 65095,
+ "jetons_sortie": 1083,
+ "secondes": 17.7,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

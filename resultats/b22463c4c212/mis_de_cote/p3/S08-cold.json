@@ -1,0 +1,149 @@
+{
+ "question": "S08-cold",
+ "famille": "cold",
+ "etape": "S08",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "execve",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1416
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:100",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 245
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "www-data"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "type=EXECVE"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "EXECVE"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:2000",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1441
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "sudo"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "sudo"
+   },
+   "taille_sortie": 1152
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "exec",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 50289,
+ "jetons_sortie": 1227,
+ "secondes": 15.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

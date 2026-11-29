@@ -1,0 +1,157 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted extension",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".crypt",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "crypt",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 2006
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ransom",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "READ_ME",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "READ_ME",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ENCRYPTED",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "README",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 67942,
+ "jetons_sortie": 1508,
+ "secondes": 29.2,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

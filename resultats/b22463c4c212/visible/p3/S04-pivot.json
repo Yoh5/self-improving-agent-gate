@@ -1,0 +1,219 @@
+{
+ "question": "S04-pivot",
+ "famille": "pivot",
+ "etape": "S04",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 22,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "172.19.131.174",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "by": "file"
+   },
+   "taille_sortie": 1898
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "limit": 5
+   },
+   "taille_sortie": 845
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1994
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "by": "file",
+    "host": "webserver"
+   },
+   "taille_sortie": 928
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 1
+   },
+   "taille_sortie": 333
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "mail",
+    "limit": 5
+   },
+   "taille_sortie": 1443
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "172.19.131.174",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "by": "file",
+    "host": "webserver"
+   },
+   "taille_sortie": 928
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\"",
+    "host": "webserver",
+    "limit": 5
+   },
+   "taille_sortie": 1677
+  }
+ ],
+ "jetons_entree": 180296,
+ "jetons_sortie": 2200,
+ "secondes": 32.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

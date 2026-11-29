@@ -1,0 +1,122 @@
+{
+ "question": "S05-pivot",
+ "famille": "pivot",
+ "etape": "S05",
+ "config": "5418c1a1fdf48cb78d0851749270515b6989542ae9812f4199071aa76fa0b5fa",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes, the intranet site was hit by a directory brute‑force scan, evidenced by many rapid 404 requests for varied paths from a single IP on 2022‑01‑24.",
+  "evidence": [
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:848",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:855"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "by": "host"
+   },
+   "taille_sortie": 43
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 648
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1471
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET /\" 404",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET /\" 404 NOT favicon",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1490
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:846",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1460
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes, the intranet site was hit by a directory brute‑force scan, evidenced by many rapid 404 requests for varied paths from a single IP on 2022‑01‑24.",
+    "evidence": [
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:848",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:855"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 57588,
+ "jetons_sortie": 1287,
+ "secondes": 13.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 0.5
+ }
+}

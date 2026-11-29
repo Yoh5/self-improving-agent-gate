@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\boucle.py", line 87, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\boucle.py", line 72, in main
+    if not evaluer(cand, COTES, PASSAGES, budget, cli):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\evaluation.py", line 51, in evaluer
+    list(pool.map(une, travail))
+  File "C:\Python312\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Python312\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\evaluation.py", line 41, in une
+    r = enqueter(q, cfg, budget, cli)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\agent_soc.py", line 96, in enqueter
+    res = outils.appeler(nom, a)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\outils.py", line 71, in appeler
+    r = getattr(self, "_" + nom)(**a)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Projet Persos\AI\agents-auto-ameliores\atelier\outils.py", line 102, in _count
+    col = {"host": "l.hote", "file": "l.fichier",
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'source'
+  évaluation 1d27f0ff0e19 : 0 enquêtes jouées, dépense cumulée 0.000 $
+
+Itération 1 — version v0 : visible 37/72, mis de côté 37/72
+  proposition : consignes/remplacer — Failures come from two sides: the agent declares findings without quoting real log lines (hallucinated 'found' answers with fake or unread evidence), and it wrongly concludes absence after guessing ho
+  évaluation f0b87c98cc7a : 144 enquêtes jouées, dépense cumulée 0.464 $
+  → rejetee : régression : visible -6, mis de côté -6 (visible 31/72, mis de côté 31/72)
+  évaluation 1d27f0ff0e19 : 0 enquêtes jouées, dépense cumulée 0.464 $
+
+Itération 2 — version v0 : visible 37/72, mis de côté 37/72
+  proposition : consignes/remplacer — Many failures come from guessed host names and guessed dates, which return empty results and lead to false 'not found' answers, while other runs claim 'found' without reading any line. Making the agen

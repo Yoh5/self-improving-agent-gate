@@ -1,0 +1,126 @@
+{
+ "question": "S05-pivot",
+ "famille": "pivot",
+ "etape": "S05",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. The Apache access logs for intranet.smith.russellmitchell.com contain a burst of distinct 404 GET requests (e.g., /nmaplowercheck..., /HNAP1, /.bash_history, /.git/HEAD) from the same source IP within seconds, indicating a directory brute‑force scan.",
+  "evidence": [
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:846",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:847",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:848",
+   "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:855"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com 404",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "limit": 20
+   },
+   "taille_sortie": 3364
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "by": "file"
+   },
+   "taille_sortie": 686
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1682
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\" 404 \"",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" 404 NOT favicon",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. The Apache access logs for intranet.smith.russellmitchell.com contain a burst of distinct 404 GET requests (e.g., /nmaplowercheck..., /HNAP1, /.bash_history, /.git/HEAD) from the same source IP within seconds, indicating a directory brute‑force scan.",
+    "evidence": [
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:837",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:842",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:846",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:847",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:848",
+     "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:855"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 49599,
+ "jetons_sortie": 1165,
+ "secondes": 10.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 4,
+  "inventees": 0,
+  "precision": 0.6666666666666666
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "question": "S11-pivot",
+ "famille": "pivot",
+ "etape": "S11",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "At 04:37:58 jhall ran \"list\" as root, and at 04:38:06 jhall ran \"/bin/cat /etc/shadow\" as root via sudo.",
+  "evidence": [
+   "intranet_server/logs/auth.log:149",
+   "intranet_server/logs/auth.log:150"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 3,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall sudo",
+    "limit": 20
+   },
+   "taille_sortie": 510
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "At 04:37:58 jhall ran \"list\" as root, and at 04:38:06 jhall ran \"/bin/cat /etc/shadow\" as root via sudo.",
+    "evidence": [
+     "intranet_server/logs/auth.log:149",
+     "intranet_server/logs/auth.log:150"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 6026,
+ "jetons_sortie": 284,
+ "secondes": 3.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

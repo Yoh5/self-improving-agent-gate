@@ -1,0 +1,139 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any evidence of a cryptominer connecting to a mining pool over the Stratum protocol.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "limit": 5
+   },
+   "taille_sortie": 849
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 5
+   },
+   "taille_sortie": 1113
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"stratum+tcp\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4444",
+    "limit": 5
+   },
+   "taille_sortie": 1613
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "iptables",
+    "limit": 5
+   },
+   "taille_sortie": 636
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "connect",
+    "limit": 5
+   },
+   "taille_sortie": 998
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmr",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "monero",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OUT",
+    "limit": 5
+   },
+   "taille_sortie": 776
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tcp",
+    "limit": 5
+   },
+   "taille_sortie": 809
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Connection",
+    "limit": 5
+   },
+   "taille_sortie": 1102
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any evidence of a cryptominer connecting to a mining pool over the Stratum protocol.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 60116,
+ "jetons_sortie": 897,
+ "secondes": 12.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

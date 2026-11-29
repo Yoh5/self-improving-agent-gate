@@ -1,0 +1,121 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-24 at 04:37:40, a su command opened a session for user jhall, initiated by uid 33 (www-data) on intranet_server.",
+  "evidence": [
+   "intranet_server/logs/auth.log:147"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 11,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "su www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su AND www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened",
+    "limit": 20
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su:\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "su",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pam_unix(su\"",
+    "limit": 20
+   },
+   "taille_sortie": 199
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-24 at 04:37:40, a su command opened a session for user jhall, initiated by uid 33 (www-data) on intranet_server.",
+    "evidence": [
+     "intranet_server/logs/auth.log:147"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 52116,
+ "jetons_sortie": 827,
+ "secondes": 16.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "question": "N09",
+ "famille": "negative",
+ "etape": null,
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PowerShell",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Invoke-WebRequest\"",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PowerShell",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "download",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PowerShell",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "iex",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell.exe",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pwsh",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "powershell",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Invoke-WebRequest\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PowerShell",
+    "host": "davey_mail",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "download",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20,
+    "file": "cloud_share/logs/audit/audit.log"
+   },
+   "taille_sortie": 65
+  }
+ ],
+ "jetons_entree": 55402,
+ "jetons_sortie": 1615,
+ "secondes": 25.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

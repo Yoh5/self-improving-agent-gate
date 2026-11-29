@@ -1,0 +1,122 @@
+{
+ "question": "S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The account jhall was accessed via a successful su at 04:37:40 on 2022‑01‑24, performed by the www-data account.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 11,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jhall",
+    "by": "host"
+   },
+   "taille_sortie": 73
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 883
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jhall",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall sudo",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo",
+    "limit": 5
+   },
+   "taille_sortie": 1152
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su:\" jhall",
+    "limit": 20
+   },
+   "taille_sortie": 1624
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The account jhall was accessed via a successful su at 04:37:40 on 2022‑01‑24, performed by the www-data account.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 67102,
+ "jetons_sortie": 940,
+ "secondes": 13.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

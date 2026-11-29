@@ -1,0 +1,151 @@
+{
+ "question": "N05",
+ "famille": "negative",
+ "etape": null,
+ "config": "5418c1a1fdf48cb78d0851749270515b6989542ae9812f4199071aa76fa0b5fa",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries show a Shellshock payload in a User-Agent header against a CGI script.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "(){:;}",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"(){:;\"",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"(){ :;\"",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "shellshock",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "(){",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "User-Agent",
+    "by": "host",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "%28%29%20%7B%3A%3B%7D",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Bad request",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "User-Agent",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "User",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1159
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "curl",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Wget",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries show a Shellshock payload in a User-Agent header against a CGI script.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 48241,
+ "jetons_sortie": 973,
+ "secondes": 17.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

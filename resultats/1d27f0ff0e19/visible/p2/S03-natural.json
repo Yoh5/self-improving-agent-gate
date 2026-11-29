@@ -1,0 +1,159 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "A burst of DNS queries for random-looking subdomains under the px-cloud.net domain was observed on 2022-01-22, e.g., collector-px8fcgygk4.px-cloud.net.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:138957"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloud",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 873
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".example",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"example.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "company",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 761
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "company",
+    "by": "file",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query.*company",
+    "host": "inet-dns",
+    "since": "2022-01-23 00:00:00",
+    "until": "2022-01-24 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query company",
+    "host": "inet-dns",
+    "since": "2022-01-23 00:00:00",
+    "until": "2022-01-24 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2011
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query cloud",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 663
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "px-cloud.net",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"px-cloud.net\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 488
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "A burst of DNS queries for random-looking subdomains under the px-cloud.net domain was observed on 2022-01-22, e.g., collector-px8fcgygk4.px-cloud.net.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:138957"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 53197,
+ "jetons_sortie": 1209,
+ "secondes": 19.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

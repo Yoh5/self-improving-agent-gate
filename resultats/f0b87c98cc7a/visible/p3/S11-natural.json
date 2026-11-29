@@ -1,0 +1,101 @@
+{
+ "question": "S11-natural",
+ "famille": "natural",
+ "etape": "S11",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "User jhall ran 'cat /etc/shadow' as root via sudo on 2022-01-24 at 04:38:06.",
+  "evidence": [
+   "intranet_server/logs/auth.log:150"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 9,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cat /etc/shadow\"",
+    "limit": 5
+   },
+   "taille_sortie": 271
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet",
+    "by": "host",
+    "limit": 10
+   },
+   "taille_sortie": 63
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "host"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:150",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 236
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"/etc/shadow\"",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "User jhall ran 'cat /etc/shadow' as root via sudo on 2022-01-24 at 04:38:06.",
+    "evidence": [
+     "intranet_server/logs/auth.log:150"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 46486,
+ "jetons_sortie": 827,
+ "secondes": 21.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

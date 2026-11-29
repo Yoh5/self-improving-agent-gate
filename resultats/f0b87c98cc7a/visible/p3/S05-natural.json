@@ -1,0 +1,147 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "davey_mail"
+   },
+   "taille_sortie": 146
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 3277
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 04:10:00",
+    "limit": 50
+   },
+   "taille_sortie": 1846
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-23 08:50:00",
+    "until": "2022-01-23 09:10:00",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-23 08:55:00",
+    "until": "2022-01-23 09:05:00",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share",
+    "file": "cloud_share/logs/apache2/error.log.3"
+   },
+   "taille_sortie": 64
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour"
+   },
+   "taille_sortie": 853
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 04:10:00",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "host",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 04:10:00"
+   },
+   "taille_sortie": 65
+  }
+ ],
+ "jetons_entree": 100937,
+ "jetons_sortie": 2244,
+ "secondes": 43.1,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

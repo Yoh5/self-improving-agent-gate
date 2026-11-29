@@ -1,0 +1,139 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The available logs do not contain any entries showing a connection to a mining pool over the Stratum protocol.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "stratum",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "pool.minexmr.com",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"pool.minexmr.com\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "nanopool",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "ethermine",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "3333",
+    "by": "host"
+   },
+   "taille_sortie": 53
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 10
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "4444",
+    "by": "host"
+   },
+   "taille_sortie": 39
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4444",
+    "limit": 10
+   },
+   "taille_sortie": 1854
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"stratum+tcp\"",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Stratum",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DPT=3333",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The available logs do not contain any entries showing a connection to a mining pool over the Stratum protocol.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 56025,
+ "jetons_sortie": 880,
+ "secondes": 12.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

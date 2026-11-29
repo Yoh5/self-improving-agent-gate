@@ -1,0 +1,67 @@
+{
+ "question": "S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "A successful su was performed by www-data to the real user jhall on 2022-01-24 at 04:37:40.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 4,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "su www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su AND www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su\" \"www-data\"",
+    "limit": 20
+   },
+   "taille_sortie": 318
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "A successful su was performed by www-data to the real user jhall on 2022-01-24 at 04:37:40.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 3030,
+ "jetons_sortie": 397,
+ "secondes": 4.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

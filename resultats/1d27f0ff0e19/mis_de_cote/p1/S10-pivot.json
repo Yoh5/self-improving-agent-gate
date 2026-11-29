@@ -1,0 +1,70 @@
+{
+ "question": "S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The account jhall was switched to by the www-data account at 04:37:40 on 2022-01-24.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146",
+   "intranet_server/logs/auth.log:147"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 4,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su AND jhall",
+    "limit": 20
+   },
+   "taille_sortie": 1624
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The account jhall was switched to by the www-data account at 04:37:40 on 2022-01-24.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146",
+     "intranet_server/logs/auth.log:147"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 7495,
+ "jetons_sortie": 352,
+ "secondes": 2.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

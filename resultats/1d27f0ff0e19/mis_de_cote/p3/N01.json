@@ -1,0 +1,59 @@
+{
+ "question": "N01",
+ "famille": "negative",
+ "etape": null,
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence in the available logs of any LSASS memory dump or use of mimikatz.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 4,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "lsass OR mimikatz",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"lsass\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence in the available logs of any LSASS memory dump or use of mimikatz.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 4725,
+ "jetons_sortie": 260,
+ "secondes": 6.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

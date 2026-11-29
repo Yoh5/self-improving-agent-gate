@@ -1,0 +1,102 @@
+{
+ "question": "S04-cold",
+ "famille": "cold",
+ "etape": "S04",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "nmap OR scan OR fingerprint",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "nmap"
+   },
+   "taille_sortie": 90
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "webserver",
+    "limit": 5,
+    "query": "nmap"
+   },
+   "taille_sortie": 1306
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "webserver",
+    "limit": 10,
+    "query": "Nmap"
+   },
+   "taille_sortie": 2577
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "scan"
+   },
+   "taille_sortie": 3945
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 10,
+    "query": "nmap"
+   },
+   "taille_sortie": 1846
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "nmap"
+   },
+   "taille_sortie": 90
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "webserver",
+    "limit": 5,
+    "query": "nmap"
+   },
+   "taille_sortie": 1306
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  }
+ ],
+ "jetons_entree": 32113,
+ "jetons_sortie": 882,
+ "secondes": 12.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

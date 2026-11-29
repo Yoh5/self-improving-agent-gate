@@ -1,0 +1,119 @@
+{
+ "question": "S01-pivot",
+ "famille": "pivot",
+ "etape": "S01",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. The host 192.168.230.122 initiated a VPN connection on 2022-01-24 at 03:01:00 UTC.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4331",
+   "vpn/logs/openvpn.log:4349"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "limit": 5
+   },
+   "taille_sortie": 1691
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn 192.168.230.122",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\" vpn",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2887
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "host": "vpn",
+    "since": "2022-01-20",
+    "until": "2022-01-26",
+    "limit": 5
+   },
+   "taille_sortie": 889
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4349",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 161
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. The host 192.168.230.122 initiated a VPN connection on 2022-01-24 at 03:01:00 UTC.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4331",
+     "vpn/logs/openvpn.log:4349"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 48483,
+ "jetons_sortie": 1107,
+ "secondes": 15.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

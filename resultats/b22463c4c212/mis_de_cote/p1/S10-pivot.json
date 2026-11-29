@@ -1,0 +1,70 @@
+{
+ "question": "S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The account jhall was switched to by the www-data account via a successful su command at 04:37:40 on Jan 24.",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146",
+   "intranet_server/logs/auth.log:147"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 4,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jhall",
+    "by": "hour"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su\" jhall",
+    "limit": 20
+   },
+   "taille_sortie": 1624
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The account jhall was switched to by the www-data account via a successful su command at 04:37:40 on Jan 24.",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146",
+     "intranet_server/logs/auth.log:147"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 8632,
+ "jetons_sortie": 408,
+ "secondes": 3.0,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

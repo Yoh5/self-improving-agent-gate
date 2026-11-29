@@ -1,0 +1,157 @@
+{
+ "question": "S02-cold",
+ "famille": "cold",
+ "etape": "S02",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 825
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] 10.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 1616
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "from 192.",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "192.168.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query\\[PTR\\] 10.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 825
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR]",
+    "host": "inet-dns",
+    "limit": 20,
+    "since": "2022-01-22 00:00:00",
+    "until": "2022-01-23 00:00:00"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query PTR",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3184
+  }
+ ],
+ "jetons_entree": 62834,
+ "jetons_sortie": 2542,
+ "secondes": 20.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "question": "S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 825
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 898
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR]",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query PTR",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3184
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "in-addr.arpa",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "addr",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 916
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 1567
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-dns",
+    "since": "2022-01-22 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1568
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] 10.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR 10.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] 1.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 85658,
+ "jetons_sortie": 1591,
+ "secondes": 46.4,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

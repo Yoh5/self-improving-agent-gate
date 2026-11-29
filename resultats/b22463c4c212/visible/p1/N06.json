@@ -1,0 +1,157 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "DNS logs show the host resolving the mining pool domain pool‑eu.visualiq.iponweb.net (a Stratum mining pool), indicating a cryptominer attempting to connect to the pool.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:77891",
+   "inet-firewall/logs/dnsmasq.log:54506"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmr",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 20
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "limit": 20
+   },
+   "taille_sortie": 3244
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "visualiq",
+    "limit": 20
+   },
+   "taille_sortie": 3656
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "18.158.152.105",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"18.158.152.105\"",
+    "limit": 20
+   },
+   "taille_sortie": 1154
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"18.158.152.105\" connect",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"18.158.152.105\"",
+    "limit": 20
+   },
+   "taille_sortie": 1154
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"18.158.152.105:3333\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333 \"connect\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "DNS logs show the host resolving the mining pool domain pool‑eu.visualiq.iponweb.net (a Stratum mining pool), indicating a cryptominer attempting to connect to the pool.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:77891",
+     "inet-firewall/logs/dnsmasq.log:54506"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 146935,
+ "jetons_sortie": 1653,
+ "secondes": 24.7,
+ "verdict": {
+  "juste": false,
+  "raison": "fausse alerte",
+  "fausse_alerte": true,
+  "citees": 2,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

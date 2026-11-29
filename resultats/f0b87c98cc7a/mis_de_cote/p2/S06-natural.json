@@ -1,0 +1,145 @@
+{
+ "question": "S06-natural",
+ "famille": "natural",
+ "etape": "S06",
+ "config": "f0b87c98cc7ab3ea1e1b73bd8fc88d7e386834f9d2ddab5d2d3ecbc386e6e169",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain evidence of a WordPress vulnerability scanner targeting the intranet.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp-",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp-login",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"wp-login.php\"",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"xmlrpc.php\"",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"wp-admin\"",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "WPScan",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wordpress",
+    "limit": 5
+   },
+   "taille_sortie": 741
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "/wp-",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"/wp-\"",
+    "limit": 5
+   },
+   "taille_sortie": 1895
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp-includes",
+    "by": "host"
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp-includes",
+    "by": "file"
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-includes\"",
+    "limit": 5
+   },
+   "taille_sortie": 1885
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain evidence of a WordPress vulnerability scanner targeting the intranet.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 53078,
+ "jetons_sortie": 959,
+ "secondes": 11.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

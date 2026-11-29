@@ -1,0 +1,230 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. An OpenVPN client (jhall) established a VPN tunnel from IP 192.168.230.165 during the early morning hours (e.g., 00:09, 01:04, 01:59, 02:54, 03:49, 04:44, 05:40 on 2022-01-21).",
+  "evidence": [
+   "vpn/logs/openvpn.log:2",
+   "vpn/logs/openvpn.log:23",
+   "vpn/logs/openvpn.log:44",
+   "vpn/logs/openvpn.log:65",
+   "vpn/logs/openvpn.log:86",
+   "vpn/logs/openvpn.log:107",
+   "vpn/logs/openvpn.log:128"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 21,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted password",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "ssh",
+    "by": "host"
+   },
+   "taille_sortie": 105
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "tunnel",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 914
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Accepted",
+    "by": "host"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1524
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "sshd",
+    "by": "host"
+   },
+   "taille_sortie": 149
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/syslog.4:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 885
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "openvpn",
+    "by": "host"
+   },
+   "taille_sortie": 42
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "error",
+    "limit": 3
+   },
+   "taille_sortie": 995
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "ssh",
+    "by": "host"
+   },
+   "taille_sortie": 105
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ssh\"",
+    "limit": 5
+   },
+   "taille_sortie": 1371
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log:100",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 470
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-22 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-22 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client connected",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-22 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-22 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2729
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. An OpenVPN client (jhall) established a VPN tunnel from IP 192.168.230.165 during the early morning hours (e.g., 00:09, 01:04, 01:59, 02:54, 03:49, 04:44, 05:40 on 2022-01-21).",
+    "evidence": [
+     "vpn/logs/openvpn.log:2",
+     "vpn/logs/openvpn.log:23",
+     "vpn/logs/openvpn.log:44",
+     "vpn/logs/openvpn.log:65",
+     "vpn/logs/openvpn.log:86",
+     "vpn/logs/openvpn.log:107",
+     "vpn/logs/openvpn.log:128"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 55934,
+ "jetons_sortie": 3770,
+ "secondes": 24.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

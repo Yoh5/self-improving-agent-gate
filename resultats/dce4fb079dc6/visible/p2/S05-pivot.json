@@ -1,0 +1,86 @@
+{
+ "question": "S05-pivot",
+ "famille": "pivot",
+ "etape": "S05",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show evidence of a directory brute‑force attack against intranet.smith.russellmitchell.com.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com 404",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404 \"GET\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404 -favicon",
+    "limit": 20
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404 NOT favicon.ico",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\" 404",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show evidence of a directory brute‑force attack against intranet.smith.russellmitchell.com.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 23134,
+ "jetons_sortie": 626,
+ "secondes": 4.8,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

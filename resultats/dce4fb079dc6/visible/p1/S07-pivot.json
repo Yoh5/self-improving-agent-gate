@@ -1,0 +1,144 @@
+{
+ "question": "S07-pivot",
+ "famille": "pivot",
+ "etape": "S07",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "172.19.131.174 wordpress upload",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\" wordpress",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet.smith.russellmitchell.com-access.log",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet.smith.russellmitchell.com\"",
+    "limit": 5
+   },
+   "taille_sortie": 869
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "access.log",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "GET",
+    "by": "host"
+   },
+   "taille_sortie": 141
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\" POST",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.19.131.174\" \"upload\"",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 1439
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"async-upload.php\" \"172.19.131.174\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"media-new.php\" \"172.19.131.174\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 90015,
+ "jetons_sortie": 1111,
+ "secondes": 23.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

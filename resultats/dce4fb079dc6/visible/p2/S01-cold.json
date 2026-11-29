@@ -1,0 +1,135 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "dce4fb079dc68eeffbbcb18cc897e4a3cd1035da5ca9ebfa39b6f101001db9ae",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1371
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "ssh",
+    "by": "host"
+   },
+   "taille_sortie": 105
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 813
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "error",
+    "by": "host"
+   },
+   "taille_sortie": 141
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "login",
+    "limit": 5
+   },
+   "taille_sortie": 1029
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 145
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "systemd",
+    "limit": 5
+   },
+   "taille_sortie": 1073
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "error",
+    "by": "file"
+   },
+   "taille_sortie": 1253
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Jan",
+    "limit": 5
+   },
+   "taille_sortie": 1018
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/syslog.4:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 885
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 3327,
+ "jetons_sortie": 1912,
+ "secondes": 19.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

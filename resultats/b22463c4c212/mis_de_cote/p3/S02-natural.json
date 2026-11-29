@@ -1,0 +1,110 @@
+{
+ "question": "S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The DNS logs show a high volume of PTR (reverse‑DNS) queries for many different IP addresses, indicating a sweep of reverse lookups across the internal address space.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:212598",
+   "inet-dns/logs/dnsmasq.log:212614",
+   "inet-dns/logs/dnsmasq.log:213391",
+   "inet-dns/logs/dnsmasq.log:213778"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR OR \"in-addr.arpa\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 916
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3184
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "host": "inet-dns",
+    "since": "2022-01-23",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "since": "2022-01-23",
+    "limit": 20
+   },
+   "taille_sortie": 3213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "host": "inet-dns",
+    "since": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-dns",
+    "since": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 3082
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The DNS logs show a high volume of PTR (reverse‑DNS) queries for many different IP addresses, indicating a sweep of reverse lookups across the internal address space.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:212598",
+     "inet-dns/logs/dnsmasq.log:212614",
+     "inet-dns/logs/dnsmasq.log:213391",
+     "inet-dns/logs/dnsmasq.log:213778"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 46095,
+ "jetons_sortie": 1322,
+ "secondes": 10.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

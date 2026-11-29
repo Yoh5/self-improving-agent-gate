@@ -1,0 +1,166 @@
+{
+ "question": "S04-natural",
+ "famille": "natural",
+ "etape": "S04",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "nmap OR scan OR fingerprint",
+    "since": "2023-10-01 05:00:00",
+    "until": "2023-10-01 09:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "curl OR wget OR python-requests",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "curl OR wget OR \"python-requests\"",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Nmap",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "AXFR",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "GET",
+    "by": "host",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp-login.php",
+    "host": "cloud_share",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-login.php\"",
+    "host": "cloud_share",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"phpinfo\"",
+    "host": "cloud_share",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OPTIONS",
+    "host": "cloud_share",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1432
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "dig",
+    "host": "inet-dns",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 08:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 53576,
+ "jetons_sortie": 1529,
+ "secondes": 15.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

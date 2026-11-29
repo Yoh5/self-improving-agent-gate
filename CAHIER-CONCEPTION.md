@@ -145,3 +145,22 @@ Essai : 3 propositions, 0,005 $ : toutes sur les consignes, des MÉTHODES géné
 l'attaque aux journaux qui la verraient, compter avant de lister, reformuler avant de conclure « absent », lire les
 lignes avant de conclure) ; diagnostics justes (recherches trop étroites → faux négatifs ; preuves faibles → fausses
 trouvailles). 2 sur 3 écrites en français → consigne : écrire en anglais.
+
+**Séance 5 (29/11)** — `atelier/evaluation.py` (résultats rangés par empreinte de configuration : jamais repayés),
+`atelier/barriere.py` (fonction pure : sécurité > précision sur le mis de côté > jetons), `atelier/boucle.py`.
+60 puis 61 tests (un outil mal appelé — `count` par « source » — arrêtait toute la campagne : l'erreur revient
+désormais à l'agent).
+Premières itérations réelles (proposeur Haiku, cobaye gpt-oss-120b, 3 passages × 2 côtés par candidat, ≈ 0,15-0,47 $) :
+1. nouvelles consignes de méthode (list_sources d'abord, etc.) → **rejetée** : visible −6, mis de côté −6 (31/72).
+   Diagnostic : l'agent consomme plus d'étapes (11,7 contre 9,5), dit plus souvent « pas trouvé » (38 contre 30) et
+   bute plus sur sa limite. Bonne sur le papier, mauvaise à la mesure : l'argument même du projet.
+2. réglages etapes_max 15 → 25 → **rejetée** : mis de côté **+8** (45/72) mais visible −3, au-delà de PERTE_MAX = 2.
+3. une leçon en mémoire → évaluation interrompue par le plafond de la séance (reprise possible, résultats gardés).
+
+**Défaut de MA barrière** : PERTE_MAX = 2 et GAIN_MIN = 5 avaient été fixés d'après le bruit d'UN passage (11-13 sur
+24), alors que la barrière compare deux totaux sur 3 passages : −3 est très probablement du bruit.
+**Calibration fixée AVANT de mesurer** (pour ne pas ajuster la règle au candidat) : test A/A — la v0 rejouée sur les
+passages 4 à 6 ; pour chaque côté, 10 000 partages aléatoires des 6 passages de chaque question en deux groupes de 3
+→ distribution de l'écart de total quand RIEN ne change ; nouveaux seuils : GAIN_MIN = PERTE_MAX = 95ᵉ centile de
+|écart| (arrondi au supérieur), quel que soit leur effet sur le candidat 2. Puis la barrière recalibrée est appliquée
+aux mesures DÉJÀ enregistrées (aucune nouvelle dépense) ; le registre garde les deux décisions.

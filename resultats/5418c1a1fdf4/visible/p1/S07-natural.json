@@ -1,0 +1,149 @@
+{
+ "question": "S07-natural",
+ "famille": "natural",
+ "etape": "S07",
+ "config": "5418c1a1fdf48cb78d0851749270515b6989542ae9812f4199071aa76fa0b5fa",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wpdiscuz",
+    "by": "host"
+   },
+   "taille_sortie": 21
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wpdiscuz",
+    "by": "file"
+   },
+   "taille_sortie": 491
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wpdiscuz",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 2040
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "admin-ajax.php wpdiscuz",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "admin-ajax.php wpdiscuz",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"admin-ajax.php\" wpdiscuz",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST wpdiscuz",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wpdiscuz upload",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wpdiscuz",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "admin-ajax.php",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "admin-ajax",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"admin-ajax\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1762
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "action=wpdiscuz",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 92369,
+ "jetons_sortie": 1336,
+ "secondes": 15.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}
