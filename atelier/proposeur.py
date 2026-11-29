@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from atelier import donnees as d
-from atelier.agent_soc import Budget
+from atelier.agent_soc import FACTURATION, Budget, cout_reel
 from atelier.configuration import (CONSIGNES_MAX, ETAPES, LECON_MAX, MEMOIRE_MAX, MODELES, Configuration,
                                    HorsBornes, Modification, appliquer)
 
@@ -93,9 +93,10 @@ def proposer(cfg: Configuration, echecs: list[dict], historique: list[dict], bud
         if not budget.autoriser():
             journal["fin"] = "budget"
             return None, journal
-        r = cli.chat.completions.create(model=modele, messages=msgs, temperature=0.7, max_tokens=3000)
+        r = cli.chat.completions.create(model=modele, messages=msgs, temperature=0.7, max_tokens=3000,
+                                        extra_body=FACTURATION)
         if r.usage:
-            budget.ajouter(modele, r.usage.prompt_tokens or 0, r.usage.completion_tokens or 0)
+            budget.ajouter(modele, r.usage.prompt_tokens or 0, r.usage.completion_tokens or 0, cout_reel(r.usage))
         brut = r.choices[0].message.content or ""
         try:
             m = lire(brut)

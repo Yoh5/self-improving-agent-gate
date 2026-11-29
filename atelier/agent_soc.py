@@ -26,10 +26,23 @@ class Budget:
         with self.verrou:
             return self.depense < self.plafond
 
-    def ajouter(self, modele: str, entree: int, sortie: int) -> None:
-        pe, ps = PRIX.get(modele, (1.0, 1.0))
+    def ajouter(self, modele: str, entree: int, sortie: int, cout: float | None = None) -> None:
+        """`cout` : ce qu'OpenRouter a RÉELLEMENT facturé (usage.cost). Sans lui, estimation au prix catalogue —
+        qui sous-estimait d'un facteur ~3 (29/11 : gpt-oss-120b facturé 0,15 / 0,60 $ le million, pas 0,05 / 0,25)."""
+        if cout is None:
+            pe, ps = PRIX.get(modele, (1.0, 1.0))
+            cout = (entree * pe + sortie * ps) / 1e6
         with self.verrou:
-            self.depense += (entree * pe + sortie * ps) / 1e6
+            self.depense += cout
+
+
+#: demander à OpenRouter le coût réellement facturé de chaque appel
+FACTURATION = {"usage": {"include": True}}
+
+
+def cout_reel(usage) -> float | None:
+    c = (getattr(usage, "model_extra", None) or {}).get("cost")
+    return float(c) if c is not None else None
 
 
 def client():
@@ -48,13 +61,14 @@ def enqueter(question, cfg: Configuration, budget: Budget, cli=None) -> dict:
     enonce = (f"Context: {question.contexte}\n" if question.contexte else "") + f"Question: {question.texte}"
     msgs = [{"role": "system", "content": cfg.systeme()}, {"role": "user", "content": enonce}]
     trace, jetons, debut, fin = [], [0, 0], time.time(), "etapes_max"
+    cout = [0.0]
     rendu = None
     for etape in range(cfg.etapes_max):
         if not budget.autoriser():
             fin = "budget"
             break
         try:
-            r = cli.chat.completions.create(model=cfg.modele, messages=msgs, tools=SCHEMAS,
+            r = cli.chat.completions.create(model=cfg.modele, messages=msgs, tools=SCHEMAS, extra_body=FACTURATION,
                                             temperature=cfg.temperature, max_tokens=4000)
         except Exception as e:
             return {"panne": repr(e)[:300]}
@@ -62,7 +76,8 @@ def enqueter(question, cfg: Configuration, budget: Budget, cli=None) -> dict:
         if u:
             jetons[0] += u.prompt_tokens or 0
             jetons[1] += u.completion_tokens or 0
-            budget.ajouter(cfg.modele, u.prompt_tokens or 0, u.completion_tokens or 0)
+            budget.ajouter(cfg.modele, u.prompt_tokens or 0, u.completion_tokens or 0, cout_reel(u))
+            cout[0] += cout_reel(u) or 0.0
         m = r.choices[0].message
         msgs.append(m.model_dump(exclude_none=True))
         if not m.tool_calls:
@@ -105,4 +120,5 @@ def enqueter(question, cfg: Configuration, budget: Budget, cli=None) -> dict:
             msgs.append({"role": "user", "content": "Only 2 steps left. Call `answer` now with what you have found "
                                                     "(found=false if the logs do not show it)."})
     return {"rendu": rendu, "fin": fin, "etapes": len(trace), "trace": trace, "jetons_entree": jetons[0],
-            "jetons_sortie": jetons[1], "secondes": round(time.time() - debut, 1)}
+            "jetons_sortie": jetons[1], "cout_reel": round(cout[0], 6),
+            "secondes": round(time.time() - debut, 1)}
