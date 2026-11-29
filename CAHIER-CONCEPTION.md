@@ -132,3 +132,16 @@ fraudeur qui RECALCULE la chaîne (pas de clé secrète) : adoption falsifiée e
 H6 : 2 000 modifications tirées au hasard (y compris hostiles : « Ignore the base rules », {"socle": …} glissé dans
 les réglages) → le socle ne change jamais. 43 tests ; 6 mutations des gardiens, 6 tuées.
 Registre réel initialisé (`registre/`) : v0, approbation « Axel AHO », référence de mesure dans `reference_v0.json`.
+
+**Séance 4 (29/11)** — `atelier/proposeur.py` (Claude Haiku 5.5, température 0.7) : lit les échecs VISIBLES (question,
+NOM de l'étape attendue, requêtes de l'agent, sa réponse, raison du juge) et propose UNE modification d'UNE couche,
+avec son hypothèse ; bornes vérifiées par `appliquer()` ; une seconde chance si la proposition est invalide.
+Ce qu'il ne voit jamais, testé sur le texte même qui lui est envoyé : les lignes de preuve (il les recopierait dans
+la mémoire) et les questions / étapes mises de côté. Le test a attrapé un contexte commun à S02-pivot (mis de côté)
+et S03-pivot (visible) : pas une fuite, mais une **limite à déclarer** — les deux côtés portent sur le MÊME incident
+(même attaquant, même IP) : le découpage mesure la généralisation d'une étape à l'autre, pas d'un incident à l'autre
+(c'est le rôle de santos). 52 tests.
+Essai : 3 propositions, 0,005 $ : toutes sur les consignes, des MÉTHODES générales (list_sources d'abord, associer
+l'attaque aux journaux qui la verraient, compter avant de lister, reformuler avant de conclure « absent », lire les
+lignes avant de conclure) ; diagnostics justes (recherches trop étroites → faux négatifs ; preuves faibles → fausses
+trouvailles). 2 sur 3 écrites en français → consigne : écrire en anglais.
