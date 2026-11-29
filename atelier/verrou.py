@@ -24,6 +24,9 @@ def une_seule_campagne(chemin: Path = FICHIER):
     try:
         if sys.platform == "win32":
             import msvcrt
+            # msvcrt verrouille l'octet à la position COURANTE : en mode ajout c'est la fin du fichier, et un second
+            # processus verrouillait alors un AUTRE octet (attrapé par le test le 30/11). Toujours l'octet 0.
+            f.seek(0)
             try:
                 msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
             except OSError:
