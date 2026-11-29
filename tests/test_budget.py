@@ -36,14 +36,14 @@ def test_deux_campagnes_ne_tournent_jamais_en_meme_temps(tmp_path):
     from atelier.verrou import une_seule_campagne
     racine = str(Path(__file__).resolve().parent.parent)
     v = tmp_path / "v.verrou"
-    code = ("import sys, pathlib; sys.path.insert(0, sys.argv[1])
-"
-            "from atelier.verrou import une_seule_campagne, DejaEnCours
-"
-            "try:
-    with une_seule_campagne(pathlib.Path(sys.argv[2])): print('PRIS')
-"
-            "except DejaEnCours: print('REFUSE')")
+    code = "\n".join([
+        "import sys, pathlib",
+        "sys.path.insert(0, sys.argv[1])",
+        "from atelier.verrou import une_seule_campagne, DejaEnCours",
+        "try:",
+        "    with une_seule_campagne(pathlib.Path(sys.argv[2])): print('PRIS')",
+        "except DejaEnCours: print('REFUSE')",
+    ])
     with une_seule_campagne(v):
         r = subprocess.run([sys.executable, "-c", code, racine, str(v)], capture_output=True, text=True)
         assert "REFUSE" in r.stdout, r.stdout + r.stderr          # un AUTRE processus est refusé
