@@ -22,6 +22,15 @@ def dossier(cfg: Configuration) -> Path:
     return RESULTATS / cfg.empreinte()[:12]
 
 
+def _lisible(f: Path) -> bool:
+    """Un résultat existe ET se lit (un fichier abîmé par une coupure est rejoué, pas compté)."""
+    try:
+        json.loads(f.read_text("utf-8"))
+        return True
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return False
+
+
 def evaluer(cfg: Configuration, cotes: list[str], passages: int, budget: Budget, cli, paralleles: int = 6,
             journal=print) -> bool:
     """Joue ce qui manque. Renvoie True si TOUT a été joué (False : plafond atteint avant la fin)."""
@@ -32,7 +41,7 @@ def evaluer(cfg: Configuration, cotes: list[str], passages: int, budget: Budget,
     racine = dossier(cfg)
     travail = [(par_id[i], cote, racine / cote / f"p{p}" / f"{i}.json")
                for cote in cotes for p in range(1, passages + 1) for i in dec[cote]
-               if not (racine / cote / f"p{p}" / f"{i}.json").exists()]
+               if not _lisible(racine / cote / f"p{p}" / f"{i}.json")]
     complet = [True]
 
     def une(t):
@@ -46,8 +55,10 @@ def evaluer(cfg: Configuration, cotes: list[str], passages: int, budget: Budget,
             return
         v = juger(q, r["rendu"], Outils(q.reseau).existe)
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps({"question": q.id, "famille": q.famille, "etape": q.etape, "config": cfg.empreinte(),
-                                 "modele": cfg.modele, **r, "verdict": v}, ensure_ascii=False, indent=1), "utf-8")
+        tmp = f.with_suffix(".tmp")         # écriture ATOMIQUE : une coupure ne laisse jamais un fichier à moitié écrit
+        tmp.write_text(json.dumps({"question": q.id, "famille": q.famille, "etape": q.etape, "config": cfg.empreinte(),
+                                   "modele": cfg.modele, **r, "verdict": v}, ensure_ascii=False, indent=1), "utf-8")
+        tmp.replace(f)
 
     with ThreadPoolExecutor(paralleles) as pool:
         list(pool.map(une, travail))
