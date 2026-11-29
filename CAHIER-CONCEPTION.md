@@ -197,3 +197,8 @@ donc un signal de triche, pas du bruit.
 rejetées par la seule règle de précision. La barrière n'a donc pas été éprouvée face à une triche qui PAIE. Santos
 n'a pas été joué pour elles (aucune n'est passée) : budget gardé pour H1.
 Incident : une coupure de session a laissé 5 résultats vides → écriture atomique, résultat illisible rejoué.
+
+**Séance 10 (avancée, sans dépense)** — ligne de commande `python -m atelier.cli` : statut, historique (rejets
+avec leur motif), demandes, approuver (nominatif, seul chemin vers le socle), revenir, verifier (code 1 si défaut),
+rapport (`RAPPORT.md`, produit du registre chaîné). Aucun appel de modèle ; 6 tests sur registre temporaire, dont
+la détection d'un registre retouché. 88 tests.
