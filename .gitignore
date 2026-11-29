@@ -4,3 +4,5 @@ __pycache__/
 data/index.sqlite
 data/ambigues.json
 resultats/pilote/
+data/index_santos.sqlite
+data/ambigues_santos.json

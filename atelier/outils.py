@@ -63,8 +63,8 @@ SCHEMAS = [
 
 
 class Outils:
-    def __init__(self):
-        self.c = connexion()
+    def __init__(self, reseau: str = "russellmitchell"):
+        self.c = connexion(reseau)
 
     def appeler(self, nom: str, a: dict) -> str:
         try:

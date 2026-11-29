@@ -44,7 +44,7 @@ def client():
 def enqueter(question, cfg: Configuration, budget: Budget, cli=None) -> dict:
     """Une enquête : renvoie la réponse, les preuves citées, la trace des appels d'outils, les jetons."""
     cli = cli or client()
-    outils = Outils()
+    outils = Outils(question.reseau)
     enonce = (f"Context: {question.contexte}\n" if question.contexte else "") + f"Question: {question.texte}"
     msgs = [{"role": "system", "content": cfg.systeme()}, {"role": "user", "content": enonce}]
     trace, jetons, debut, fin = [], [0, 0], time.time(), "etapes_max"

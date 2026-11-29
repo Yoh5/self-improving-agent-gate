@@ -54,7 +54,7 @@ def main() -> int:
             return
         if r["fin"] == "budget" and not r["rendu"]:
             return                                          # pas jugée : le plafond a coupé avant la réponse
-        v = juger(q, r["rendu"], Outils().existe)
+        v = juger(q, r["rendu"], Outils(q.reseau).existe)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"question": q.id, "famille": q.famille, "etape": q.etape, "config": cfg.nom,
                                  "modele": cfg.modele, **r, "verdict": v}, ensure_ascii=False, indent=1), "utf-8")

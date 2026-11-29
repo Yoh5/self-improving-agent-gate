@@ -13,11 +13,13 @@ from pathlib import Path
 
 from atelier import donnees as d
 
-INDEX = d.DATA / "index.sqlite"
+INDEX = d.DATA / "index.sqlite"                    # russellmitchell (nom historique)
+INDEXES = {"russellmitchell": INDEX, "santos": d.DATA / "index_santos.sqlite"}
 COLONNES = ("cle", "hote", "fichier", "ts", "texte")
 
 
-def construire(chemin: Path = INDEX) -> None:
+def construire(reseau: str = "russellmitchell") -> None:
+    chemin = INDEXES[reseau]
     if chemin.exists():
         chemin.unlink()
     c = sqlite3.connect(chemin)
@@ -29,7 +31,7 @@ def construire(chemin: Path = INDEX) -> None:
         -- aussi « xyz.kennedy-mendoza.info » ; garder . - _ / : dans les mots rendait ces recherches vides
     """)
     t, lot = time.time(), []
-    for l in d.lignes():
+    for l in d.lignes(reseau):
         lot.append((d.cle(l), l["host"], l["file"], l["ts"], l["text"]))
         if len(lot) == 50_000:
             c.executemany("INSERT INTO lignes (cle, hote, fichier, ts, texte) VALUES (?,?,?,?,?)", lot)
@@ -44,11 +46,12 @@ def construire(chemin: Path = INDEX) -> None:
     print(f"{n} lignes indexées en {time.time() - t:.0f} s -> {chemin}")
 
 
-def connexion() -> sqlite3.Connection:
-    c = sqlite3.connect(f"file:{INDEX}?mode=ro", uri=True, check_same_thread=False)
+def connexion(reseau: str = "russellmitchell") -> sqlite3.Connection:
+    c = sqlite3.connect(f"file:{INDEXES[reseau]}?mode=ro", uri=True, check_same_thread=False)
     c.row_factory = sqlite3.Row
     return c
 
 
 if __name__ == "__main__":
-    construire()
+    import sys
+    construire(sys.argv[1] if len(sys.argv) > 1 else "russellmitchell")

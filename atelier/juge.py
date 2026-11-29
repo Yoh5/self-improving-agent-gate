@@ -13,16 +13,17 @@ from functools import lru_cache
 from atelier import donnees as d
 
 
-@lru_cache(maxsize=1)
-def preuves() -> dict[str, frozenset[str]]:
-    return {s: frozenset(v) for s, v in json.loads((d.DATA / "preuves.json").read_text("utf-8")).items()}
+@lru_cache(maxsize=2)
+def preuves(reseau: str = "russellmitchell") -> dict[str, frozenset[str]]:
+    f = d.DATA / ("preuves.json" if reseau == "russellmitchell" else f"preuves_{reseau}.json")
+    return {s: frozenset(v) for s, v in json.loads(f.read_text("utf-8")).items()}
 
 
-@lru_cache(maxsize=1)
-def ambigues() -> frozenset[str]:
-    f = d.DATA / "ambigues.json"
+@lru_cache(maxsize=2)
+def ambigues(reseau: str = "russellmitchell") -> frozenset[str]:
+    f = d.DATA / ("ambigues.json" if reseau == "russellmitchell" else f"ambigues_{reseau}.json")
     if not f.exists():
-        f.write_text(json.dumps(sorted(d.cle(l) for l in d.lignes() if l.get("ambiguous"))), "utf-8")
+        f.write_text(json.dumps(sorted(d.cle(l) for l in d.lignes(reseau) if l.get("ambiguous"))), "utf-8")
     return frozenset(json.loads(f.read_text("utf-8")))
 
 
@@ -33,13 +34,13 @@ def juger(question, rendu: dict | None, existe) -> dict:
                 "inventees": 0, "precision": None}
     citees = list(dict.fromkeys(rendu["evidence"]))
     inventees = [c for c in citees if not existe(c)]
-    comptees = [c for c in citees if c not in ambigues() and c not in inventees]
+    comptees = [c for c in citees if c not in ambigues(question.reseau) and c not in inventees]
     if question.etape is None:                                   # négative
         juste = not rendu["found"]
         vraies = 0
         raison = "juste : rien trouvé" if juste else "fausse alerte"
     else:
-        gold = preuves()[question.etape]
+        gold = preuves(question.reseau)[question.etape]
         vraies = sum(c in gold for c in comptees)
         juste = rendu["found"] and vraies > 0
         raison = ("juste" if juste else "dit « trouvé » sans vraie preuve" if rendu["found"] else "dit « pas trouvé »")

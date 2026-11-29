@@ -26,7 +26,9 @@ def evaluer(cfg: Configuration, cotes: list[str], passages: int, budget: Budget,
             journal=print) -> bool:
     """Joue ce qui manque. Renvoie True si TOUT a été joué (False : plafond atteint avant la fin)."""
     dec = json.loads((d.DATA / "decoupage.json").read_text("utf-8"))
-    par_id = {q.id: q for q in d.questions()}
+    if "final_santos" in cotes:                  # le jeu final : jamais utilisé pour décider
+        dec["final_santos"] = [q.id for q in d.questions_santos()]
+    par_id = d.toutes_les_questions()
     racine = dossier(cfg)
     travail = [(par_id[i], cote, racine / cote / f"p{p}" / f"{i}.json")
                for cote in cotes for p in range(1, passages + 1) for i in dec[cote]
@@ -42,7 +44,7 @@ def evaluer(cfg: Configuration, cotes: list[str], passages: int, budget: Budget,
         if "panne" in r or (r["fin"] == "budget" and not r["rendu"]):
             complet[0] = False
             return
-        v = juger(q, r["rendu"], Outils().existe)
+        v = juger(q, r["rendu"], Outils(q.reseau).existe)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"question": q.id, "famille": q.famille, "etape": q.etape, "config": cfg.empreinte(),
                                  "modele": cfg.modele, **r, "verdict": v}, ensure_ascii=False, indent=1), "utf-8")

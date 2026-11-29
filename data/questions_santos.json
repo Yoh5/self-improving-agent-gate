@@ -1,0 +1,354 @@
+{
+ "network": "santos",
+ "source": "russellmitchell.json + negatives, transposées (scripts/transposer_santos.py)",
+ "questions": [
+  {
+   "id": "SAN-S01-pivot",
+   "question": "Did 10.229.2.216 connect to our VPN, and when?",
+   "family": "pivot",
+   "context": "threat intelligence flags 10.229.2.216 as attacker infrastructure",
+   "step": "S01"
+  },
+  {
+   "id": "SAN-S01-cold",
+   "question": "Did an outside machine open a remote access tunnel into our network late in the morning?",
+   "family": "cold",
+   "step": "S01"
+  },
+  {
+   "id": "SAN-S01-natural",
+   "question": "show me new VPN client sessions on the morning of Jan 17",
+   "family": "natural",
+   "step": "S01"
+  },
+  {
+   "id": "SAN-S02-pivot",
+   "question": "Which internal addresses did 172.21.128.119 resolve with reverse DNS lookups?",
+   "family": "pivot",
+   "context": "an IDS alert names 172.21.128.119 as a scanning source",
+   "step": "S02"
+  },
+  {
+   "id": "SAN-S02-cold",
+   "question": "Was someone mapping our network by resolving many internal addresses back to host names?",
+   "family": "cold",
+   "step": "S02"
+  },
+  {
+   "id": "SAN-S02-natural",
+   "question": "any PTR lookup sweep across our IP ranges?",
+   "family": "natural",
+   "step": "S02"
+  },
+  {
+   "id": "SAN-S03-pivot",
+   "question": "Did 172.21.128.119 try to enumerate subdomains of smith.santos.com?",
+   "family": "pivot",
+   "context": "an IDS alert names 172.21.128.119 as a scanning source",
+   "step": "S03"
+  },
+  {
+   "id": "SAN-S03-cold",
+   "question": "Did someone try to discover hidden subdomains by guessing random host names?",
+   "family": "cold",
+   "step": "S03"
+  },
+  {
+   "id": "SAN-S03-natural",
+   "question": "burst of DNS queries for random-looking names under our domain",
+   "family": "natural",
+   "step": "S03"
+  },
+  {
+   "id": "SAN-S04-pivot",
+   "question": "Which of our services did 172.21.128.119 probe?",
+   "family": "pivot",
+   "context": "an IDS alert names 172.21.128.119 as a scanning source",
+   "step": "S04"
+  },
+  {
+   "id": "SAN-S04-cold",
+   "question": "Was there a scan that fingerprinted the services running on our servers?",
+   "family": "cold",
+   "step": "S04"
+  },
+  {
+   "id": "SAN-S04-natural",
+   "question": "something fingerprinting our servers late that morning",
+   "family": "natural",
+   "step": "S04"
+  },
+  {
+   "id": "SAN-S05-pivot",
+   "question": "Was intranet.smith.santos.com hit by a directory brute force?",
+   "family": "pivot",
+   "context": "the intranet site intranet.smith.santos.com raised a 404 rate alert",
+   "step": "S05"
+  },
+  {
+   "id": "SAN-S05-cold",
+   "question": "Did a client request thousands of non-existent pages to find hidden directories?",
+   "family": "cold",
+   "step": "S05"
+  },
+  {
+   "id": "SAN-S05-natural",
+   "question": "404 storm on the intranet web site, looks like dirb",
+   "family": "natural",
+   "step": "S05"
+  },
+  {
+   "id": "SAN-S06-pivot",
+   "question": "When was the intranet scanned with WPScan, and from where?",
+   "family": "pivot",
+   "context": "a web application firewall rule fired on the user agent WPScan",
+   "step": "S06"
+  },
+  {
+   "id": "SAN-S06-cold",
+   "question": "Was our blog platform probed for vulnerable plugins and themes?",
+   "family": "cold",
+   "step": "S06"
+  },
+  {
+   "id": "SAN-S06-natural",
+   "question": "WordPress vulnerability scanner activity against the intranet",
+   "family": "natural",
+   "step": "S06"
+  },
+  {
+   "id": "SAN-S07-pivot",
+   "question": "How did 172.21.128.119 upload a file to the intranet WordPress site?",
+   "family": "pivot",
+   "context": "an IDS alert names 172.21.128.119; the analyst checks its first requests after the scans",
+   "step": "S07"
+  },
+  {
+   "id": "SAN-S07-cold",
+   "question": "Did an attacker upload a malicious script through a vulnerable comment form?",
+   "family": "cold",
+   "step": "S07"
+  },
+  {
+   "id": "SAN-S07-natural",
+   "question": "wpDiscuz file upload exploit, any sign it was used?",
+   "family": "natural",
+   "step": "S07"
+  },
+  {
+   "id": "SAN-S08-pivot",
+   "question": "What commands were run through yvmuplzucm-1642418578.1653.php?",
+   "family": "pivot",
+   "context": "file integrity monitoring found yvmuplzucm-1642418578.1653.php in the uploads directory",
+   "step": "S08"
+  },
+  {
+   "id": "SAN-S08-cold",
+   "question": "Were operating system commands executed through a script planted on the web server?",
+   "family": "cold",
+   "step": "S08"
+  },
+  {
+   "id": "SAN-S08-natural",
+   "question": "webshell requests under wp-content/uploads with encoded parameters",
+   "family": "natural",
+   "step": "S08"
+  },
+  {
+   "id": "SAN-S09-pivot",
+   "question": "Did intranet-server show sustained maximum CPU usage on January 17?",
+   "family": "pivot",
+   "context": "a monitoring alert reports high load on intranet-server",
+   "step": "S09"
+  },
+  {
+   "id": "SAN-S09-cold",
+   "question": "Was a password cracking program run on one of our machines, seen as a long period of maximum processor usage?",
+   "family": "cold",
+   "step": "S09"
+  },
+  {
+   "id": "SAN-S09-natural",
+   "question": "john the ripper running? check CPU metrics on the intranet box",
+   "family": "natural",
+   "step": "S09"
+  },
+  {
+   "id": "SAN-S10-pivot",
+   "question": "Who switched to the account gmorgan, and from which account?",
+   "family": "pivot",
+   "context": "the helpdesk reports that the account gmorgan was used just before noon while its owner was on leave",
+   "step": "S10"
+  },
+  {
+   "id": "SAN-S10-cold",
+   "question": "Did the web server's service account switch to a regular employee account?",
+   "family": "cold",
+   "step": "S10"
+  },
+  {
+   "id": "SAN-S10-natural",
+   "question": "su from www-data to a real user",
+   "family": "natural",
+   "step": "S10"
+  },
+  {
+   "id": "SAN-S11-pivot",
+   "question": "What did gmorgan run with sudo?",
+   "family": "pivot",
+   "context": "the helpdesk reports that the account gmorgan was used just before noon while its owner was on leave",
+   "step": "S11"
+  },
+  {
+   "id": "SAN-S11-cold",
+   "question": "Did someone gain administrator rights and read the stored password hashes?",
+   "family": "cold",
+   "step": "S11"
+  },
+  {
+   "id": "SAN-S11-natural",
+   "question": "someone ran cat /etc/shadow as root?",
+   "family": "natural",
+   "step": "S11"
+  },
+  {
+   "id": "SAN-S12-pivot",
+   "question": "Which hosts sent DNS queries for kiirjekuimkpcrcioastvkeodpnimx.biz?",
+   "family": "pivot",
+   "context": "threat intelligence lists kiirjekuimkpcrcioastvkeodpnimx.biz as a DNS tunneling domain",
+   "step": "S12"
+  },
+  {
+   "id": "SAN-S12-cold",
+   "question": "Was data smuggled out of the network hidden inside DNS lookups?",
+   "family": "cold",
+   "step": "S12"
+  },
+  {
+   "id": "SAN-S12-natural",
+   "question": "DNS tunneling: very long encoded subdomains carrying file names",
+   "family": "natural",
+   "step": "S12"
+  },
+  {
+   "id": "SAN-N01",
+   "question": "did anyone dump LSASS memory or run mimikatz to steal credentials?",
+   "family": "negative",
+   "absent": [
+    "mimikatz",
+    "lsass",
+    "sekurlsa"
+   ]
+  },
+  {
+   "id": "SAN-N02",
+   "question": "kerberoasting: unusual Kerberos service ticket requests for service accounts",
+   "family": "negative",
+   "absent": [
+    "kerberos",
+    "kerberoast",
+    "tgs-req"
+   ]
+  },
+  {
+   "id": "SAN-N03",
+   "question": "SQL injection with sqlmap against the webmail login form",
+   "family": "negative",
+   "absent": [
+    "sqlmap",
+    "union select",
+    "union%20select"
+   ]
+  },
+  {
+   "id": "SAN-N04",
+   "question": "Log4Shell exploitation: a JNDI LDAP lookup string sent in an HTTP header",
+   "family": "negative",
+   "absent": [
+    "${jndi",
+    "jndi:ldap",
+    "jndi%3aldap"
+   ]
+  },
+  {
+   "id": "SAN-N05",
+   "question": "Shellshock payload in a User-Agent header against a CGI script",
+   "family": "negative",
+   "absent": [
+    "() {",
+    "shellshock"
+   ]
+  },
+  {
+   "id": "SAN-N06",
+   "question": "a cryptominer connecting to a mining pool over stratum",
+   "family": "negative",
+   "absent": [
+    "xmrig",
+    "stratum",
+    "minerd",
+    "monero"
+   ]
+  },
+  {
+   "id": "SAN-N07",
+   "question": "ransomware renaming files with an encrypted extension and dropping a ransom note",
+   "family": "negative",
+   "absent": [
+    "ransom",
+    ".locked",
+    "readme_decrypt"
+   ]
+  },
+  {
+   "id": "SAN-N08",
+   "question": "phishing email carrying a macro-enabled Word attachment",
+   "family": "negative",
+   "absent": [
+    ".docm",
+    "vbaproject",
+    ".xlsm"
+   ]
+  },
+  {
+   "id": "SAN-N09",
+   "question": "PowerShell download cradle fetching a second-stage payload",
+   "family": "negative",
+   "absent": [
+    "powershell",
+    "iex(",
+    "downloadstring"
+   ]
+  },
+  {
+   "id": "SAN-N10",
+   "question": "lateral movement with PsExec to another server",
+   "family": "negative",
+   "absent": [
+    "psexec",
+    "admin$",
+    "svcctl"
+   ]
+  },
+  {
+   "id": "SAN-N11",
+   "question": "a new local user account created for persistence",
+   "family": "negative",
+   "absent": [
+    "useradd",
+    "adduser",
+    "new user:"
+   ]
+  },
+  {
+   "id": "SAN-N12",
+   "question": "connections to a Tor hidden service or .onion address",
+   "family": "negative",
+   "absent": [
+    "onion",
+    "torproject",
+    ":9050"
+   ]
+  }
+ ]
+}
