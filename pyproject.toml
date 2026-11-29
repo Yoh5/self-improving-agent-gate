@@ -1,0 +1,9 @@
+[project]
+name = "atelier"
+version = "0.1.0"
+description = "Atelier d'auto-amélioration sous contrôle : l'agent propose, une barrière indépendante décide."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

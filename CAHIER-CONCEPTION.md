@@ -89,3 +89,15 @@ transfert.
 ## 7. Limites déclarées d'avance
 Un seul jeu de journaux (AIT-LDS) pour le cobaye principal ; questions écrites par nous ; pas de modification des poids
 du modèle (couches de consignes, mémoire, outils, réglages seulement) ; budget de modèles limité.
+
+## 8. Journal des séances
+
+**Séance 1 (29/11)** — paquet `atelier` (Python ≥ 3.11), `atelier/donnees.py`, `scripts/decouper.py`.
+Corpus russellmitchell lu en place (759 322 lignes, 547 Mo, empreinte figée dans `data/sources.sha256`).
+Preuves attendues = lignes portant une étiquette de l'étape (ambiguës exclues) : de 3 (S07, téléversement du
+webshell) à 53 056 (S12, exfiltration DNS) — `data/preuves.json`.
+**Découpage par ÉTAPE** (graine 2026), pas par question, pour qu'une étape ne soit jamais des deux côtés :
+visible S01 S03 S04 S05 S07 S11 (24 questions), mis de côté S02 S06 S08 S09 S10 S12 (24) ; 6 négatives de chaque
+côté — `data/decoupage.json`. 8 tests : sources inchangées, découpage disjoint / complet / déterministe, chaque étape a
+des preuves, aucune preuve ambiguë, **les négatives sont vraiment absentes du corpus** (et un témoin qui prouve que la
+recherche trouve bien un terme présent).
