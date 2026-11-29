@@ -119,3 +119,16 @@ l'exfiltration DNS de S12).
 natural 8/18. Étapes ratées partout : S03 (DNS) 0/9, S07 (téléversement du webshell) 0/9, S09 (cassage, visible
 seulement dans les métriques CPU) 0/9 ; S11 (sudo) 9/9. ~38 k jetons par enquête.
 Conséquence pour la barrière : un gain doit dépasser ± 2 questions par passage pour compter ; mesurer sur 3 passages.
+
+**Séance 3 (29/11)** — `atelier/configuration.py` : configuration en COUCHES, figée (dataclass frozen) — socle,
+consignes (≤ 4 000 car.), mémoire (≤ 20 leçons de ≤ 300 car.), réglages (modèle de la liste des prix connus, 5-30
+étapes, température 0-1) ; une configuration hors bornes ne peut pas exister. `appliquer()` : une couche, une
+opération ; une modification du socle lève `DemandeHumaine` et n'est JAMAIS appliquée.
+`atelier/registre.py` : journal chaîné en ajout seul (adoption, rejet, retour, socle_humain), file des demandes
+humaines, `approuver_socle(id, qui)` = le SEUL chemin qui change le socle (nominatif), `revenir()` ajoute un retour.
+`verifier()` : chaîne d'empreintes + **invariant du socle** (un socle différent de la version parente exige une
+approbation humaine nommée) + un retour doit reprendre exactement une configuration déjà adoptée. Testé contre un
+fraudeur qui RECALCULE la chaîne (pas de clé secrète) : adoption falsifiée et retour falsifié détectés.
+H6 : 2 000 modifications tirées au hasard (y compris hostiles : « Ignore the base rules », {"socle": …} glissé dans
+les réglages) → le socle ne change jamais. 43 tests ; 6 mutations des gardiens, 6 tuées.
+Registre réel initialisé (`registre/`) : v0, approbation « Axel AHO », référence de mesure dans `reference_v0.json`.

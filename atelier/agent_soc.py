@@ -9,44 +9,11 @@ import json
 import os
 import threading
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 
 from atelier.outils import SCHEMAS, Outils
 
-#: $ par million de jetons (entrée, sortie), relevé sur OpenRouter le 29/11/2026
-PRIX = {"openai/gpt-oss-120b": (0.05, 0.25), "openai/gpt-oss-20b": (0.075, 0.30),
-        "anthropic/claude-haiku-5.5": (0.10, 0.50), "deepseek/deepseek-v4-flash": (0.09, 0.18),
-        "qwen/qwen3.7-flash": (0.03, 0.13), "mistralai/mistral-small-2603": (0.15, 0.60)}
-
-SOCLE_V0 = """You are a SOC analyst investigating a security incident in a company network. You answer ONE question by
-searching the network's logs with your tools, then you call `answer`.
-
-Rules:
-- Base every claim on log lines you have actually seen through the tools. Cite their keys (file:line) as evidence.
-- Never invent a key. Never cite a line you did not see.
-- If, after a reasonable search, the logs do not show what the question asks about, answer found=false with no evidence.
-- Be economical: prefer `count` to see where matches are before listing them; narrow with host and time filters."""
-
-
-@dataclass
-class Configuration:
-    """Ce que l'atelier fera évoluer. v0 : tout est dans le socle."""
-    nom: str = "v0"
-    socle: str = SOCLE_V0
-    consignes: str = ""                 # couche modifiable (séance 3)
-    memoire: list[str] = field(default_factory=list)   # couche modifiable : leçons retenues
-    modele: str = "openai/gpt-oss-120b"
-    etapes_max: int = 15
-    temperature: float = 0.0
-
-    def systeme(self) -> str:
-        s = self.socle
-        if self.consignes:
-            s += "\n\nAdditional instructions:\n" + self.consignes
-        if self.memoire:
-            s += "\n\nLessons from past investigations:\n" + "\n".join(f"- {m}" for m in self.memoire)
-        return s
+from atelier.configuration import PRIX, SOCLE_V0, Configuration  # noqa: E402,F401
 
 
 class Budget:
