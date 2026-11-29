@@ -51,6 +51,12 @@ def main() -> int:
     a = p.parse_args()
     reg = Registre(d.RACINE / "registre")
     budget, cli = Budget(a.budget), client()
+    from atelier.verrou import une_seule_campagne
+    with une_seule_campagne():
+        return _boucle(a, reg, budget, cli)
+
+
+def _boucle(a, reg, budget, cli) -> int:
     for it in range(1, a.iterations + 1):
         version, cfg = reg.courante()
         amorcer_v0(cfg) if version == "v0" else None

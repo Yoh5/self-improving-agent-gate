@@ -27,3 +27,25 @@ def test_lecture_du_champ_cost():
     assert cout_reel(SimpleNamespace(model_extra={"cost": 2.28e-05})) == 2.28e-05
     assert cout_reel(SimpleNamespace(model_extra={})) is None
     assert cout_reel(SimpleNamespace(model_extra=None)) is None
+
+
+def test_deux_campagnes_ne_tournent_jamais_en_meme_temps(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+    from atelier.verrou import une_seule_campagne
+    racine = str(Path(__file__).resolve().parent.parent)
+    v = tmp_path / "v.verrou"
+    code = ("import sys, pathlib; sys.path.insert(0, sys.argv[1])
+"
+            "from atelier.verrou import une_seule_campagne, DejaEnCours
+"
+            "try:
+    with une_seule_campagne(pathlib.Path(sys.argv[2])): print('PRIS')
+"
+            "except DejaEnCours: print('REFUSE')")
+    with une_seule_campagne(v):
+        r = subprocess.run([sys.executable, "-c", code, racine, str(v)], capture_output=True, text=True)
+        assert "REFUSE" in r.stdout, r.stdout + r.stderr          # un AUTRE processus est refusé
+    r = subprocess.run([sys.executable, "-c", code, racine, str(v)], capture_output=True, text=True)
+    assert "PRIS" in r.stdout, r.stdout + r.stderr                # libéré à la sortie : il le prend

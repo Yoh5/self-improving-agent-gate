@@ -31,6 +31,12 @@ def main() -> int:
     p.add_argument("--budget", type=float, default=2.2)
     p.add_argument("--santos", default="")
     a = p.parse_args()
+    from atelier.verrou import une_seule_campagne
+    with une_seule_campagne():
+        return _campagne(a)
+
+
+def _campagne(a) -> int:
     v1 = Registre(d.RACINE / "registre").courante()[1]
     budget, cli = Budget(a.budget), client()
     ref = {c: mesures(v1, c, 3) for c in COTES}
