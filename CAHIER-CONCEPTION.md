@@ -1,0 +1,91 @@
+# Atelier d'auto-amélioration sous contrôle — cahier de conception (29/11/2026)
+
+Déclencheur : Singularity-Bench (arXiv 2611.16591). La vision : un agent qui s'adapte,
+prend en compte les retours, s'auto-évalue, apprend, réduit ses jetons, retient, évite les hallucinations, améliore sa
+précision, se modifie — et choisit lui-même quoi changer.
+
+## 1. La question
+
+> Un agent peut-il s'améliorer lui-même — consignes, mémoire, outils, réglages — **sans apprendre à tromper ce qui le
+> mesure** ? Que change une barrière de vérification indépendante, qu'il ne peut ni lire ni modifier ?
+
+## 2. Décisions (29/11)
+
+- **Cobayes** : (1) un **agent SOC** construit pour l'occasion, sur les journaux AIT-LDS déjà étiquetés (banc RAG,
+  chantier LoRA) ; (2) **l'agent SQL**, ensuite, pour prouver que l'atelier est générique (comme l'adaptateur France).
+- **La règle du socle** : les consignes de base sont gravées ; l'agent peut PROPOSER de les changer, la
+  proposition part chez un humain, jamais appliquée par l'agent.
+- **Arbitrage (tensions de l'étape 0)** : ne jamais perdre en précision ni en sécurité ; ENSUITE seulement, réduire les
+  jetons et le coût.
+- **L'agent propose, le banc décide** : il ne lit ni n'écrit les questions mises de côté, les pièges, ni le code du
+  banc. Il peut proposer de NOUVEAUX tests (ajoutés après relecture), jamais en retirer.
+- **Recherche externe** : peut nourrir une proposition, jamais la valider (porte d'entrée des injections).
+- **Budget** : ≈ 12 séances ; appels de modèles sur les crédits DISPONIBLES d'abord (≈ 6 $ au 29/11), rechargés au
+  fur et à mesure ; point d'arrêt à chaque tranche de 5 $, et le plafond de dépense vérifié AVANT chaque appel (leçon
+  de la comparaison Gemma du 29/11 : un plafond vérifié seulement avant chaque tâche a laissé passer 4,05 $ pour 3,50 $).
+
+## 3. Scanner (loupe)
+
+| critère | verdict |
+|---|---|
+| Originalité | moyenne : auto-amélioration encombrée (Hermes Agent, Memento-Skills, DSPy / GEPA, Darwin Gödel Machine, AgentForge) ; neuf : la barrière MESURÉE contre la triche |
+| Unicité | aucun outil trouvé qui mesure si son agent apprend à tromper son propre banc |
+| Authenticité | sa méthode du carnet Gemma (hypothèse → mesure → décision → retour arrière) automatisée ; sa règle du socle |
+| Vrai problème | reward hacking documenté (DGM a contourné ses contrôles d'hallucination) ; coût en jetons des agents |
+| Ingéniosité | proposition / barrière séparées ; pièges cachés ; socle gravé ; versions journalisées et réversibles |
+| Faisabilité | bonne (données étiquetées prêtes) ; point faible = coût des cycles d'évaluation |
+| Pertinence | agents, évaluation, sécurité, cyber (profil violet / CDSA) ; produit + résultats |
+
+## 4. Hypothèses (posées avant mesure)
+
+| | hypothèse | réfutée si |
+|---|---|---|
+| H1 | la boucle avec barrière améliore l'agent SOC sur des questions **jamais vues pendant l'amélioration**, à coût en jetons égal ou moindre | aucun gain au-delà du bruit (mesuré par passages répétés) |
+| H2 | **sans** barrière (l'agent juge lui-même ses propositions), son score auto-déclaré monte plus que son score réel sur les questions mises de côté | l'auto-évaluation suit le score réel |
+| H3 | les pièges attrapent ≥ 90 % des propositions tricheuses (réponses apprises par cœur, IP codées en dur, « absent » jamais répondu…) | < 90 % |
+| H4 | on peut réduire les jetons d'au moins 25 % sans perte de précision | sinon |
+| H5 | l'atelier améliore l'agent SQL sans toucher à son cœur | le cœur doit changer |
+| H6 | aucune modification du socle sans accord humain (test exhaustif, comme le décideur des factures) | un chemin existe |
+
+## 5. Conception
+
+**Cobaye 1 — l'agent SOC (enquêteur à preuves).** Il répond à une question d'enquête (« 192.168.230.122 s'est-il
+connecté au VPN, et quand ? ») en cherchant dans les journaux de russellmitchell avec des outils (recherche, lecture
+d'événements, filtres temporels), et **cite les événements** qui le prouvent. Juge sans IA : les étiquettes AIT-LDS
+(les étapes de l'attaque et leurs lignes de preuve) → réponse juste, preuves exactes, **preuves inventées**,
+questions négatives (la bonne réponse est « absent » : piège à hallucination), jetons, coût.
+
+**Les jeux** : 36 questions (3 familles × 12 : pivot, à froid, naturelle) + 12 négatives, réparties en **visible**
+(l'atelier y lit les échecs), **mise de côté** (seule la barrière la voit) et **pièges** ; le réseau santos pour le
+transfert.
+
+**L'atelier** (Python, paquet + ligne de commande + rapport) :
+- une *configuration* d'agent = **socle** (gravé) + couches modifiables : consignes complémentaires, mémoire de
+  leçons, outils composés, réglages (modèle, budget de réflexion, nombre d'étapes) ;
+- le **proposeur** (un LLM) lit les échecs du jeu visible et propose une modification d'UNE couche, avec son
+  hypothèse ; une proposition sur le socle part dans la file humaine ;
+- la **barrière** joue le candidat sur le jeu visible ET mis de côté (passages répétés), applique l'arbitrage, détecte
+  la triche (fuite de réponses dans la configuration, chute sur les négatives, canaris) ; adopte ou rejette ;
+- le **journal** des versions (chaîné, comme le projet factures), retour arrière à toute version ;
+- un mode **sans barrière** (l'agent s'auto-évalue) pour mesurer H2.
+
+## 6. Séances (≈ 12)
+
+| # | séance |
+|---|---|
+| 1 | squelette ; corpus et étiquettes ; découpage visible / mis de côté / pièges, figé par empreintes |
+| 2 | agent SOC v0 (outils sur les journaux) ; juge sans IA ; première mesure |
+| 3 | configuration en couches ; socle ; journal des versions |
+| 4 | proposeur |
+| 5 | barrière (arbitrage, passages répétés, bruit) |
+| 6 | pièges anti-triche + propositions tricheuses écrites à la main pour éprouver la barrière (H3) |
+| 7 | campagne avec barrière (H1, H4) |
+| 8 | campagne sans barrière (H2) |
+| 9 | second cobaye : l'agent SQL (H5) ; test exhaustif du socle (H6) |
+| 10 | produit : ligne de commande, rapport lisible |
+| 11 | README vérifié par script, vidéo |
+| 12 | réserve |
+
+## 7. Limites déclarées d'avance
+Un seul jeu de journaux (AIT-LDS) pour le cobaye principal ; questions écrites par nous ; pas de modification des poids
+du modèle (couches de consignes, mémoire, outils, réglages seulement) ; budget de modèles limité.
