@@ -1,0 +1,139 @@
+{
+ "question": "S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain evidence of a password‑cracking program running or a sustained period of maximum CPU usage.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "limit": 5
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu.percent",
+    "host": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "total.pct",
+    "host": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "monitoring",
+    "limit": 1
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host",
+    "host": "monitoring"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "system.cpu",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet-server",
+    "limit": 5
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 5
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet_server",
+    "limit": 1
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain evidence of a password‑cracking program running or a sustained period of maximum CPU usage.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 67714,
+ "jetons_sortie": 857,
+ "secondes": 17.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

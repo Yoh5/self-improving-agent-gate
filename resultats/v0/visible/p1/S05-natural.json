@@ -1,0 +1,90 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show a 404 storm on the intranet web site resembling a dirb scan.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1279
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 92
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "cloud_share",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 92
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show a 404 storm on the intranet web site resembling a dirb scan.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 27821,
+ "jetons_sortie": 652,
+ "secondes": 9.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

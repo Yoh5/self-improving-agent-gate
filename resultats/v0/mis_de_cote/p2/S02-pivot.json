@@ -1,0 +1,141 @@
+{
+ "question": "S02-pivot",
+ "famille": "pivot",
+ "etape": "S02",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "172.19.131.174",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "\"172.19.131.174\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "PTR"
+   },
+   "taille_sortie": 3184
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "from 172.19.131.174"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "\"172.19.131.174\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "PTR AND \"172.19.131.174\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "\"172.19.131.174\""
+   },
+   "taille_sortie": 117
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "mail",
+    "limit": 20,
+    "query": "PTR"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "PTR"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 20,
+    "query": "PTR"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "internal_share",
+    "limit": 20,
+    "query": "PTR"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 55972,
+ "jetons_sortie": 938,
+ "secondes": 12.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

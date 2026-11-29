@@ -1,0 +1,147 @@
+{
+ "question": "S06-natural",
+ "famille": "natural",
+ "etape": "S06",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-24 internal hosts (192.168.230.4 and 172.19.131.174) queried the domain data.wpscan.org, indicating use of the WPScan WordPress vulnerability scanner against the intranet.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:213963",
+   "inet-firewall/logs/dnsmasq.log:220613"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp-",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"wp-login.php\"",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"xmlrpc.php\"",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "wp-",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"/wp-admin\"",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "WPScan",
+    "limit": 10
+   },
+   "taille_sortie": 1485
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "wp-",
+    "limit": 10
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:213963",
+    "before": 2,
+    "after": 2
+   },
+   "taille_sortie": 1025
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-firewall/logs/dnsmasq.log:220613",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 416
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-24 internal hosts (192.168.230.4 and 172.19.131.174) queried the domain data.wpscan.org, indicating use of the WPScan WordPress vulnerability scanner against the intranet.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:213963",
+     "inet-firewall/logs/dnsmasq.log:220613"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 36468,
+ "jetons_sortie": 1986,
+ "secondes": 35.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 0.5
+ }
+}

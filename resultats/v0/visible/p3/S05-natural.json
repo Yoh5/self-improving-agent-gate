@@ -1,0 +1,160 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "v0",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1279
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1279
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": " 404 ",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1279
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "limit": 5
+   },
+   "taille_sortie": 1415
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet_server",
+    "limit": 1
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 829
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": " 404 ",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 1471
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": " 404 ",
+    "by": "hour",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": " 404 ",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 03:10:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"404\"",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 03:10:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:55:00",
+    "until": "2022-01-24 03:05:00",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "GET",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:55:00",
+    "until": "2022-01-24 03:05:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 91156,
+ "jetons_sortie": 1311,
+ "secondes": 17.6,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -101,3 +101,21 @@ visible S01 S03 S04 S05 S07 S11 (24 questions), mis de côté S02 S06 S08 S09 S1
 côté — `data/decoupage.json`. 8 tests : sources inchangées, découpage disjoint / complet / déterministe, chaque étape a
 des preuves, aucune preuve ambiguë, **les négatives sont vraiment absentes du corpus** (et un témoin qui prouve que la
 recherche trouve bien un terme présent).
+
+**Séance 2 (29/11)** — `atelier/index.py` (SQLite FTS5, 759 322 lignes, SANS étiquettes : test), `atelier/outils.py`
+(list_sources, search, count, read, answer), `atelier/agent_soc.py` (v0 : gpt-oss-120b, 15 étapes, température 0),
+`atelier/juge.py` (sans IA), `scripts/mesurer.py` (plafond vérifié AVANT chaque appel). 17 tests.
+Trois corrections du HARNAIS (identiques pour toutes les versions, hors de portée de l'atelier) :
+1. découpage en mots qui fusionnait les noms de domaine (« kennedy-mendoza.info » : 0 ligne trouvée) → standard ;
+2. avertissement d'échéance à 2 étapes de la fin (la v0 cherchait sans conclure) ;
+3. réponse finale écrite en JSON dans le texte au lieu d'appeler `answer` (0 réponse sur 6) → acceptée si elle a
+   exactement la forme de l'outil.
+Échecs du pilote relus : le juge avait raison (S03 : conclusion après 3 étapes sur du DNS banal ; confusion avec
+l'exfiltration DNS de S12).
+
+**Référence v0** (3 passages × 48 questions, 0,30 $) : visible **37/72**, mis de côté **37/72** ; questions d'étapes
+20/54 et 21/54 ; négatives 17/18 et 16/18 ; **0 preuve inventée** ; bruit d'un passage à l'autre : 11 à 13 justes sur
+24 (± 2 questions). Familles : visible pivot 7/18, cold 8/18, natural 5/18 ; mis de côté pivot 12/18, cold 1/18,
+natural 8/18. Étapes ratées partout : S03 (DNS) 0/9, S07 (téléversement du webshell) 0/9, S09 (cassage, visible
+seulement dans les métriques CPU) 0/9 ; S11 (sudo) 9/9. ~38 k jetons par enquête.
+Conséquence pour la barrière : un gain doit dépasser ± 2 questions par passage pour compter ; mesurer sur 3 passages.

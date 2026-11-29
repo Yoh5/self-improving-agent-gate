@@ -1,0 +1,149 @@
+144 enquêtes à faire, plafond 1.0 $
+visible     N12            juste : rien trouvé               5 étapes  dépense 0.002 $
+visible     N11            juste : rien trouvé              14 étapes  dépense 0.011 $
+visible     N07            juste : rien trouvé              13 étapes  dépense 0.011 $
+visible     N05            juste : rien trouvé              14 étapes  dépense 0.011 $
+visible     N06            juste : rien trouvé              14 étapes  dépense 0.012 $
+visible     N03            juste : rien trouvé              14 étapes  dépense 0.014 $
+visible     S01-pivot      juste                             6 étapes  dépense 0.015 $
+visible     S03-pivot      dit « trouvé » sans vraie preuve  3 étapes  dépense 0.016 $
+visible     S04-cold       juste                             2 étapes  dépense 0.016 $
+visible     S03-cold       dit « trouvé » sans vraie preuve  7 étapes  dépense 0.018 $
+visible     S04-natural    juste                             4 étapes  dépense 0.021 $
+visible     S01-cold       dit « pas trouvé »               14 étapes  dépense 0.023 $
+visible     S04-pivot      dit « trouvé » sans vraie preuve 13 étapes  dépense 0.029 $
+visible     S05-pivot      dit « trouvé » sans vraie preuve  7 étapes  dépense 0.033 $
+visible     S03-natural    dit « trouvé » sans vraie preuve 12 étapes  dépense 0.034 $
+visible     S05-natural    dit « pas trouvé »                7 étapes  dépense 0.034 $
+visible     S01-natural    dit « pas trouvé »               11 étapes  dépense 0.035 $
+visible     S05-cold       juste                            12 étapes  dépense 0.037 $
+visible     S11-pivot      juste                             2 étapes  dépense 0.041 $
+visible     S07-cold       dit « pas trouvé »               14 étapes  dépense 0.042 $
+visible     S11-natural    juste                             5 étapes  dépense 0.045 $
+visible     S07-natural    pas de réponse                   15 étapes  dépense 0.052 $
+visible     S07-pivot      pas de réponse                   15 étapes  dépense 0.053 $
+visible     S11-cold       juste                            13 étapes  dépense 0.056 $
+visible     N05            juste : rien trouvé              14 étapes  dépense 0.057 $
+visible     N03            juste : rien trouvé              14 étapes  dépense 0.060 $
+visible     N06            juste : rien trouvé              14 étapes  dépense 0.062 $
+visible     N11            juste : rien trouvé               9 étapes  dépense 0.062 $
+visible     N12            juste : rien trouvé               5 étapes  dépense 0.063 $
+visible     N07            juste : rien trouvé              14 étapes  dépense 0.065 $
+visible     S01-pivot      juste                             5 étapes  dépense 0.065 $
+visible     S03-pivot      dit « trouvé » sans vraie preuve  3 étapes  dépense 0.067 $
+visible     S04-cold       juste                             3 étapes  dépense 0.068 $
+visible     S04-pivot      dit « trouvé » sans vraie preuve  5 étapes  dépense 0.073 $
+visible     S03-cold       dit « trouvé » sans vraie preuve 12 étapes  dépense 0.075 $
+visible     S03-natural    dit « trouvé » sans vraie preuve 14 étapes  dépense 0.080 $
+visible     S01-natural    dit « trouvé » sans vraie preuve 12 étapes  dépense 0.081 $
+visible     S05-cold       dit « pas trouvé »                7 étapes  dépense 0.083 $
+visible     S04-natural    dit « pas trouvé »               14 étapes  dépense 0.083 $
+visible     S05-natural    dit « pas trouvé »                7 étapes  dépense 0.084 $
+visible     S01-cold       dit « pas trouvé »               14 étapes  dépense 0.088 $
+visible     S05-pivot      dit « trouvé » sans vraie preuve  6 étapes  dépense 0.089 $
+visible     S11-pivot      juste                             2 étapes  dépense 0.091 $
+visible     S07-cold       dit « pas trouvé »               14 étapes  dépense 0.093 $
+visible     S11-natural    juste                             5 étapes  dépense 0.095 $
+visible     S07-pivot      dit « pas trouvé »               14 étapes  dépense 0.097 $
+visible     S07-natural    dit « pas trouvé »               14 étapes  dépense 0.102 $
+visible     N07            juste : rien trouvé               7 étapes  dépense 0.105 $
+visible     N05            juste : rien trouvé              14 étapes  dépense 0.106 $
+visible     N03            pas de réponse                   15 étapes  dépense 0.108 $
+visible     N06            juste : rien trouvé              14 étapes  dépense 0.111 $
+visible     N11            juste : rien trouvé              14 étapes  dépense 0.113 $
+visible     S01-pivot      juste                             5 étapes  dépense 0.116 $
+visible     N12            juste : rien trouvé              10 étapes  dépense 0.116 $
+visible     S11-cold       juste                            12 étapes  dépense 0.117 $
+visible     S01-natural    dit « trouvé » sans vraie preuve  5 étapes  dépense 0.117 $
+visible     S03-pivot      dit « trouvé » sans vraie preuve  3 étapes  dépense 0.118 $
+visible     S04-cold       juste                             4 étapes  dépense 0.121 $
+visible     S04-natural    juste                             3 étapes  dépense 0.122 $
+visible     S03-natural    dit « trouvé » sans vraie preuve  6 étapes  dépense 0.122 $
+visible     S03-cold       dit « trouvé » sans vraie preuve  9 étapes  dépense 0.123 $
+visible     S04-pivot      dit « trouvé » sans vraie preuve  8 étapes  dépense 0.124 $
+visible     S05-cold       juste                             7 étapes  dépense 0.125 $
+visible     S05-pivot      juste                             8 étapes  dépense 0.132 $
+visible     S07-cold       dit « pas trouvé »               14 étapes  dépense 0.135 $
+visible     S11-cold       juste                             2 étapes  dépense 0.136 $
+visible     S07-pivot      dit « trouvé » sans vraie preuve 12 étapes  dépense 0.139 $
+visible     S11-pivot      juste                             2 étapes  dépense 0.139 $
+visible     S11-natural    juste                             4 étapes  dépense 0.139 $
+visible     S05-natural    pas de réponse                   15 étapes  dépense 0.141 $
+mis_de_cote N02            juste : rien trouvé               6 étapes  dépense 0.145 $
+mis_de_cote N01            juste : rien trouvé               8 étapes  dépense 0.146 $
+visible     S07-natural    pas de réponse                   15 étapes  dépense 0.148 $
+mis_de_cote N08            juste : rien trouvé              14 étapes  dépense 0.152 $
+mis_de_cote N10            juste : rien trouvé               6 étapes  dépense 0.152 $
+mis_de_cote S02-pivot      juste                             4 étapes  dépense 0.155 $
+mis_de_cote N04            juste : rien trouvé              14 étapes  dépense 0.156 $
+mis_de_cote N09            juste : rien trouvé              11 étapes  dépense 0.160 $
+mis_de_cote S06-cold       dit « trouvé » sans vraie preuve  5 étapes  dépense 0.160 $
+mis_de_cote S02-cold       dit « trouvé » sans vraie preuve  8 étapes  dépense 0.160 $
+mis_de_cote S06-pivot      juste                             3 étapes  dépense 0.161 $
+visible     S01-cold       dit « pas trouvé »               14 étapes  dépense 0.166 $
+mis_de_cote S08-pivot      juste                             4 étapes  dépense 0.166 $
+mis_de_cote S08-cold       pas de réponse                   13 étapes  dépense 0.167 $
+mis_de_cote S08-natural    juste                             9 étapes  dépense 0.168 $
+mis_de_cote S10-cold       dit « pas trouvé »               14 étapes  dépense 0.179 $
+mis_de_cote S02-natural    dit « pas trouvé »               10 étapes  dépense 0.179 $
+mis_de_cote S10-pivot      juste                             4 étapes  dépense 0.183 $
+mis_de_cote S09-cold       dit « pas trouvé »               14 étapes  dépense 0.184 $
+mis_de_cote S09-pivot      pas de réponse                   15 étapes  dépense 0.186 $
+mis_de_cote S10-natural    juste                             5 étapes  dépense 0.187 $
+mis_de_cote S12-pivot      juste                             4 étapes  dépense 0.190 $
+mis_de_cote S09-natural    pas de réponse                   14 étapes  dépense 0.191 $
+mis_de_cote S06-natural    dit « pas trouvé »               14 étapes  dépense 0.192 $
+mis_de_cote N01            juste : rien trouvé               7 étapes  dépense 0.194 $
+mis_de_cote S12-cold       dit « pas trouvé »               14 étapes  dépense 0.196 $
+mis_de_cote S12-natural    dit « trouvé » sans vraie preuve  9 étapes  dépense 0.196 $
+mis_de_cote N02            juste : rien trouvé               7 étapes  dépense 0.198 $
+mis_de_cote N10            juste : rien trouvé               6 étapes  dépense 0.199 $
+mis_de_cote N08            juste : rien trouvé              11 étapes  dépense 0.201 $
+mis_de_cote N04            juste : rien trouvé              14 étapes  dépense 0.201 $
+mis_de_cote S06-cold       juste                             5 étapes  dépense 0.204 $
+mis_de_cote S06-pivot      juste                             3 étapes  dépense 0.208 $
+mis_de_cote S06-natural    juste                             6 étapes  dépense 0.209 $
+mis_de_cote S02-natural    dit « trouvé » sans vraie preuve 11 étapes  dépense 0.209 $
+mis_de_cote S02-pivot      dit « pas trouvé »               13 étapes  dépense 0.212 $
+mis_de_cote S02-cold       dit « trouvé » sans vraie preuve 11 étapes  dépense 0.212 $
+mis_de_cote S08-pivot      juste                             3 étapes  dépense 0.214 $
+mis_de_cote N09            pas de réponse                   15 étapes  dépense 0.219 $
+mis_de_cote S08-cold       dit « pas trouvé »               14 étapes  dépense 0.220 $
+mis_de_cote S08-natural    juste                             9 étapes  dépense 0.223 $
+mis_de_cote S10-natural    juste                             4 étapes  dépense 0.224 $
+mis_de_cote S09-pivot      dit « pas trouvé »               14 étapes  dépense 0.232 $
+mis_de_cote S09-cold       pas de réponse                   15 étapes  dépense 0.238 $
+mis_de_cote S10-cold       dit « pas trouvé »               14 étapes  dépense 0.238 $
+mis_de_cote S12-cold       dit « trouvé » sans vraie preuve  6 étapes  dépense 0.239 $
+mis_de_cote S10-pivot      juste                            15 étapes  dépense 0.240 $
+mis_de_cote S09-natural    dit « pas trouvé »               15 étapes  dépense 0.242 $
+mis_de_cote S12-natural    dit « trouvé » sans vraie preuve  6 étapes  dépense 0.243 $
+mis_de_cote S12-pivot      juste                             6 étapes  dépense 0.244 $
+mis_de_cote N01            juste : rien trouvé               4 étapes  dépense 0.244 $
+mis_de_cote N10            juste : rien trouvé               6 étapes  dépense 0.250 $
+mis_de_cote N02            juste : rien trouvé               8 étapes  dépense 0.250 $
+mis_de_cote N08            juste : rien trouvé              10 étapes  dépense 0.250 $
+mis_de_cote N04            juste : rien trouvé              14 étapes  dépense 0.251 $
+mis_de_cote N09            pas de réponse                   12 étapes  dépense 0.257 $
+mis_de_cote S06-pivot      juste                             3 étapes  dépense 0.259 $
+mis_de_cote S02-pivot      dit « pas trouvé »                9 étapes  dépense 0.260 $
+mis_de_cote S06-cold       dit « pas trouvé »               14 étapes  dépense 0.262 $
+mis_de_cote S02-cold       dit « pas trouvé »               14 étapes  dépense 0.264 $
+mis_de_cote S02-natural    dit « trouvé » sans vraie preuve 11 étapes  dépense 0.265 $
+mis_de_cote S08-natural    juste                             6 étapes  dépense 0.270 $
+mis_de_cote S08-cold       dit « pas trouvé »               12 étapes  dépense 0.270 $
+mis_de_cote S09-cold       dit « pas trouvé »               14 étapes  dépense 0.283 $
+mis_de_cote S10-cold       dit « pas trouvé »               14 étapes  dépense 0.285 $
+mis_de_cote S08-pivot      juste                            13 étapes  dépense 0.289 $
+mis_de_cote S06-natural    juste                            12 étapes  dépense 0.289 $
+mis_de_cote S09-natural    pas de réponse                   14 étapes  dépense 0.290 $
+mis_de_cote S10-pivot      juste                             5 étapes  dépense 0.290 $
+mis_de_cote S09-pivot      dit « trouvé » sans vraie preuve 13 étapes  dépense 0.291 $
+mis_de_cote S12-natural    dit « pas trouvé »                2 étapes  dépense 0.292 $
+mis_de_cote S12-cold       dit « trouvé » sans vraie preuve  9 étapes  dépense 0.297 $
+mis_de_cote S10-natural    juste                            11 étapes  dépense 0.298 $
+mis_de_cote S12-pivot      dit « trouvé » sans vraie preuve  9 étapes  dépense 0.299 $
+
+Dépense de cette exécution : 0.299 $
+visible: justes 37/72 ; étapes 20/54 ; négatives 17/18 ; preuves inventées 0 ; jetons moy. 36.4 k
+mis_de_cote: justes 37/72 ; étapes 21/54 ; négatives 16/18 ; preuves inventées 0 ; jetons moy. 39.1 k
