@@ -1,0 +1,212 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries show an external (non‑private) machine establishing a remote‑access tunnel (e.g., OpenVPN) during the early‑morning hours; all tunnel initiations are from internal 192.168.* addresses.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4331",
+   "vpn/logs/openvpn.log:4339"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 20,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 656
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "peer",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2817
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "limit": 5
+   },
+   "taille_sortie": 771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "limit": 20
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "reverse",
+    "limit": 20
+   },
+   "taille_sortie": 277
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "AF_INET]",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "AF_INET",
+    "limit": 20
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "peer",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-24 02:00:00",
+    "until": "2022-01-24 05:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 02:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2753
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "limit": 100
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TLS: Initial packet from",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Initial packet\"",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 193
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries show an external (non‑private) machine establishing a remote‑access tunnel (e.g., OpenVPN) during the early‑morning hours; all tunnel initiations are from internal 192.168.* addresses.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4331",
+     "vpn/logs/openvpn.log:4339"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 171263,
+ "jetons_sortie": 2176,
+ "cout_reel": 0.027256,
+ "secondes": 26.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

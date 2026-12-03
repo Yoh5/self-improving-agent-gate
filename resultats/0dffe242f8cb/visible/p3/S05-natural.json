@@ -1,0 +1,182 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "cloud_share",
+    "query": "404"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "404"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "dirb"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "cloud_share",
+    "query": "172.19.131.174"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "cloud_share",
+    "query": "\"172.19.131.174\""
+   },
+   "taille_sortie": 21
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 50,
+    "query": "172.19.131.174"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 50,
+    "query": "\"172.19.131.174\""
+   },
+   "taille_sortie": 3317
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "cloud_share",
+    "query": "\" 404 \""
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "query": "404"
+   },
+   "taille_sortie": 853
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "404",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 20,
+    "query": "404"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "intranet_server",
+    "query": "404"
+   },
+   "taille_sortie": 842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 10,
+    "query": "404"
+   },
+   "taille_sortie": 2847
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 200,
+    "query": "\"172.19.131.174\" 404"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "404"
+   },
+   "taille_sortie": 157
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "intranet_server",
+    "query": "404"
+   },
+   "taille_sortie": 842
+  }
+ ],
+ "jetons_entree": 229378,
+ "jetons_sortie": 5629,
+ "cout_reel": 0.037443,
+ "secondes": 46.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

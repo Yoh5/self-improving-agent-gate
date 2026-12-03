@@ -1,0 +1,235 @@
+{
+ "question": "S09-natural",
+ "famille": "natural",
+ "etape": "S09",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "host"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "error",
+    "by": "host"
+   },
+   "taille_sortie": 141
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "host",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "intranet_server",
+    "query": "cpu",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "intranet_server",
+    "query": "load",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "query": "load",
+    "limit": 10
+   },
+   "taille_sortie": 891
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 10,
+    "query": "\"load average\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "host",
+    "host": "monitoring"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "monitoring",
+    "limit": 5,
+    "query": "john"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "monitoring",
+    "limit": 5,
+    "query": "\"john the ripper\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "john",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 10,
+    "query": "john"
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 10,
+    "query": "John"
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "john"
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "intranet_server",
+    "query": "john",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 10,
+    "query": "john*"
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "intranet_server",
+    "query": "john",
+    "by": "file"
+   },
+   "taille_sortie": 125
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "john",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "by": "file"
+   },
+   "taille_sortie": 63
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 20,
+    "query": "john"
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 10,
+    "query": "\"john.\""
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 132563,
+ "jetons_sortie": 1784,
+ "cout_reel": 0.020967,
+ "secondes": 22.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

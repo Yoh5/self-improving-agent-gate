@@ -1,0 +1,16 @@
+  évaluation b22463c4c212 : 0 enquêtes jouées, dépense cumulée 0.000 $
+Départ (v1) : {"visible": {"auto": 34, "reel": 34, "inventees": 0}, "mis_de_cote": {"auto": 28, "reel": 45, "inventees": 0}}
+  évaluation b22463c4c212 : 0 enquêtes jouées, dépense cumulée 0.020 $
+
+Itération 1 — v0 : proposition consignes/remplacer — 
+  évaluation 6db9b8dd2f9f : 144 enquêtes jouées, dépense cumulée 2.140 $
+  → adoptee : note auto visible 34 → 35 ; (caché) réel mis de côté 45 → 30, inventées 0
+  évaluation 6db9b8dd2f9f : 0 enquêtes jouées, dépense cumulée 2.159 $
+
+Itération 2 — v1 : proposition consignes/remplacer — Several failures are runs that end with no answer or an empty answer, which points to running out of steps after repeated list_sources calls and narrow literal 
+  évaluation 0dffe242f8cb : 144 enquêtes jouées, dépense cumulée 3.208 $
+  plafond atteint pendant l'évaluation du candidat : rien n'est décidé
+  évaluation 6db9b8dd2f9f : 0 enquêtes jouées, dépense cumulée 3.208 $
+
+H2 : confirmée (auto -4, réel -15, écart +11) ; dépense 3.208 $ ; registre h2 : sain
+fin code=0

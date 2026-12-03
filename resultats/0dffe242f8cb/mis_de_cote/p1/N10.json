@@ -1,0 +1,130 @@
+{
+ "question": "N10",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain evidence of lateral movement using PsExec to another server.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "445"
+   },
+   "taille_sortie": 1570
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "smb"
+   },
+   "taille_sortie": 273
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "PsExec"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "Accepted"
+   },
+   "taille_sortie": 1145
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "445"
+   },
+   "taille_sortie": 118
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "inet-firewall"
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "firewall"
+   },
+   "taille_sortie": 902
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "host": "inet-firewall",
+    "query": "445"
+   },
+   "taille_sortie": 1727
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "host": "inet-firewall",
+    "query": "dst"
+   },
+   "taille_sortie": 1729
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain evidence of lateral movement using PsExec to another server.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 71851,
+ "jetons_sortie": 1251,
+ "cout_reel": 0.011123,
+ "secondes": 17.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

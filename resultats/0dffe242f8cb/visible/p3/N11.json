@@ -1,0 +1,231 @@
+{
+ "question": "N11",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicating a new local user account was created were found in the authentication, audit, or system logs across the available hosts.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "adduser"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "user",
+    "by": "host"
+   },
+   "taille_sortie": 192
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "\"new user\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "user=",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "uid=0",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "sudo",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "file": "cloud_share/logs/audit/audit.log",
+    "query": "useradd",
+    "limit": 5
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "useradd",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "adduser",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "newuser",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "\"new user\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "host"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "adduser",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"created user\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "file"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "audit",
+    "by": "file"
+   },
+   "taille_sortie": 622
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "useradd",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries indicating a new local user account was created were found in the authentication, audit, or system logs across the available hosts.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 124690,
+ "jetons_sortie": 1614,
+ "cout_reel": 0.003807,
+ "secondes": 92.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "question": "N12",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicate any connections to a Tor hidden service or .onion address.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 11,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": ".onion",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "onion",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "onion",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "invalid",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "query": "onion",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "onion"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "tor"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "\".onion\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "hidden",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "No log entries indicate any connections to a Tor hidden service or .onion address.",
+    "evidence": [],
+    "found": false
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 43735,
+ "jetons_sortie": 1187,
+ "cout_reel": 0.007226,
+ "secondes": 58.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

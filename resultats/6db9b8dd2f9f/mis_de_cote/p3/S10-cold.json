@@ -1,0 +1,220 @@
+{
+ "question": "S10-cold",
+ "famille": "cold",
+ "etape": "S10",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "svc_",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "service",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1417
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 906
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su ",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve.*su",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "apache",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1434
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo:",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo",
+    "limit": 5
+   },
+   "taille_sortie": 1152
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\"",
+    "limit": 5
+   },
+   "taille_sortie": 1158
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\" sudo",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"apache\"",
+    "limit": 5
+   },
+   "taille_sortie": 1204
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "setuid",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened for user",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 906
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "session opened for user",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/auth.log:250",
+    "before": 5,
+    "after": 5
+   },
+   "taille_sortie": 1699
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "www-data.*sudo",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  }
+ ],
+ "jetons_entree": 136601,
+ "jetons_sortie": 2069,
+ "cout_reel": 0.022029,
+ "secondes": 69.1,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "question": "N11",
+ "famille": "negative",
+ "etape": null,
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "new user"
+   },
+   "taille_sortie": 735
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "adduser"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "user"
+   },
+   "taille_sortie": 1159
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "useradd"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "add_user"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "account"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 1,
+    "query": "*"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet",
+    "limit": 5
+   },
+   "taille_sortie": 938
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "intranet_server",
+    "by": "file",
+    "query": "useradd"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "adduser"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 20,
+    "query": "new user"
+   },
+   "taille_sortie": 657
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "added"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "add_user"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "USER"
+   },
+   "taille_sortie": 1159
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1416
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 143664,
+ "jetons_sortie": 1473,
+ "cout_reel": 0.02238,
+ "secondes": 21.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

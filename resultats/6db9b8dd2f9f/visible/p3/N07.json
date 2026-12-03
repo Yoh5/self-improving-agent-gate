@@ -1,0 +1,225 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs contain no evidence of ransomware activity such as files being renamed with an encrypted extension or a ransom note being dropped.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".locked\" OR \".crypt\" OR \".enc\" OR \".encrypted\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "README",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "README"
+   },
+   "taille_sortie": 1523
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "limit": 5
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "rename"
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "rename",
+    "limit": 5
+   },
+   "taille_sortie": 2006
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "rename",
+    "limit": 20,
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": ".txt",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "txt",
+    "limit": 5
+   },
+   "taille_sortie": 1874
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "decrypt",
+    "limit": 5
+   },
+   "taille_sortie": 277
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "ransom",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ransom",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "HELP",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "DECRYPT",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "README",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "NOTE",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".locked",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "locked",
+    "limit": 5
+   },
+   "taille_sortie": 1815
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "crypt",
+    "limit": 5
+   },
+   "taille_sortie": 275
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "enc",
+    "limit": 5
+   },
+   "taille_sortie": 273
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "limit": 5
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "The logs contain no evidence of ransomware activity such as files being renamed with an encrypted extension or a ransom note being dropped.",
+    "evidence": [],
+    "found": false
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 155732,
+ "jetons_sortie": 1602,
+ "cout_reel": 0.023266,
+ "secondes": 37.2,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

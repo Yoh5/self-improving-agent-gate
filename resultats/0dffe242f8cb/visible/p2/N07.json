@@ -1,0 +1,244 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The available logs contain no evidence of files being renamed with an encrypted extension or of a ransom note being dropped.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": ".encrypted",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "encrypted",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "renamed",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".encrypted",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "extension",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "locked",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "crypt",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".encrypted",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted*",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".encrypted",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ransom",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "README",
+    "limit": 20
+   },
+   "taille_sortie": 1523
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".txt",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "encrypted",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".encrypted",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "file": "cloud_share/logs/audit/audit.log",
+    "limit": 20
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "encrypted",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The available logs contain no evidence of files being renamed with an encrypted extension or of a ransom note being dropped.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 112262,
+ "jetons_sortie": 2895,
+ "cout_reel": 0.01275,
+ "secondes": 38.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

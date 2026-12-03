@@ -1,0 +1,229 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries show an outside machine opening a remote access tunnel into the network in the early morning.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "session opened",
+    "by": "host"
+   },
+   "taille_sortie": 167
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "Accepted"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "session opened"
+   },
+   "taille_sortie": 906
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "sshd"
+   },
+   "taille_sortie": 624
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "openvpn"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "vpn"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "vpn"
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 5,
+    "query": "OpenVPN"
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 5,
+    "query": "peer"
+   },
+   "taille_sortie": 656
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 5,
+    "query": "CONNECT"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 5,
+    "query": "client"
+   },
+   "taille_sortie": 1033
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "port forward",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "VERIFY OK",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "VERIFY OK",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-23 07",
+    "host": "vpn",
+    "limit": 10
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "07:",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-23",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries show an outside machine opening a remote access tunnel into the network in the early morning.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 189101,
+ "jetons_sortie": 1886,
+ "cout_reel": 0.017176,
+ "secondes": 31.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

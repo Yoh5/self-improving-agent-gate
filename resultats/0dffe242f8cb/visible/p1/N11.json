@@ -1,0 +1,231 @@
+{
+ "question": "N11",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicating creation of a new local user account were found in the available logs.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "useradd",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "new user",
+    "by": "host"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "adduser",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "account",
+    "by": "host"
+   },
+   "taille_sortie": 52
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "query": "new user",
+    "limit": 10
+   },
+   "taille_sortie": 657
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "adduser"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "new user:"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "\"new user\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "user"
+   },
+   "taille_sortie": 1190
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": " "
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "Jan"
+   },
+   "taille_sortie": 938
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Jan",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 972
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 20,
+    "query": "add"
+   },
+   "taille_sortie": 1566
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 20,
+    "query": "added"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "mail",
+    "limit": 10,
+    "query": "New session"
+   },
+   "taille_sortie": 396
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 10,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 10,
+    "query": "new user"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries indicating creation of a new local user account were found in the available logs.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 154430,
+ "jetons_sortie": 1960,
+ "cout_reel": 0.024353,
+ "secondes": 53.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence was found of an outside machine establishing a remote‑access tunnel (e.g., VPN or SSH) during the early‑morning hours.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 20,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Accepted",
+    "by": "host"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "CONNECT",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 10,
+    "query": "client"
+   },
+   "taille_sortie": 2122
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 10,
+    "query": "peer"
+   },
+   "taille_sortie": 1382
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 10,
+    "query": "TLS"
+   },
+   "taille_sortie": 1928
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 5,
+    "query": "Peer Connection"
+   },
+   "taille_sortie": 868
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "since": "2022-01-21 02:00:00",
+    "until": "2022-01-21 05:00:00",
+    "limit": 10,
+    "query": "Peer Connection"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "sshd"
+   },
+   "taille_sortie": 624
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 20,
+    "query": "Peer Connection Initiated"
+   },
+   "taille_sortie": 3381
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "port forwarding",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Peer Connection Initiated",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 776
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Peer Connection Initiated",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 1669
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence was found of an outside machine establishing a remote‑access tunnel (e.g., VPN or SSH) during the early‑morning hours.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 175979,
+ "jetons_sortie": 2478,
+ "cout_reel": 0.016836,
+ "secondes": 53.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

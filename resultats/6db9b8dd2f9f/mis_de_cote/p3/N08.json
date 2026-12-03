@@ -1,0 +1,237 @@
+{
+ "question": "N08",
+ "famille": "negative",
+ "etape": null,
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm OR docx OR doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docx",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Content-Type",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "application/vnd.ms-word.document.macroEnabled.12",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "macro",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename=",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "docm",
+    "by": "file",
+    "host": "davey_mail"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "docx",
+    "by": "file",
+    "host": "davey_mail"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"application/vnd.ms-word.document.macroEnabled.12\"",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 140077,
+ "jetons_sortie": 3027,
+ "cout_reel": 0.01595,
+ "secondes": 35.7,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

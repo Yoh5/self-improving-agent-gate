@@ -1,0 +1,92 @@
+{
+ "question": "N02",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any Kerberos service ticket request entries, so there is no evidence of unusual Kerberoasting activity.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "KRB5"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "kdc"
+   },
+   "taille_sortie": 1696
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "krb5kdc"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "samba"
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "krb5"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any Kerberos service ticket request entries, so there is no evidence of unusual Kerberoasting activity.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 29372,
+ "jetons_sortie": 641,
+ "cout_reel": 0.004799,
+ "secondes": 8.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

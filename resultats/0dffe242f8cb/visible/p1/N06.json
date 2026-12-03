@@ -1,0 +1,167 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicating a cryptominer connecting to a mining pool over the Stratum protocol were found in the available DNS, syslog, and other logs.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "stratum"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "pool"
+   },
+   "taille_sortie": 61
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "pool",
+    "limit": 5
+   },
+   "taille_sortie": 754
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "3333"
+   },
+   "taille_sortie": 53
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "query": "3333",
+    "limit": 5
+   },
+   "taille_sortie": 966
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "4444"
+   },
+   "taille_sortie": 39
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "query": "4444",
+    "limit": 5
+   },
+   "taille_sortie": 354
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "5555"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "nanopool",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "ethermine",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "minexmr",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT",
+    "limit": 5
+   },
+   "taille_sortie": 998
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum+tcp",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries indicating a cryptominer connecting to a mining pool over the Stratum protocol were found in the available DNS, syslog, and other logs.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 85370,
+ "jetons_sortie": 1163,
+ "cout_reel": 0.012016,
+ "secondes": 73.0,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "question": "S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The session was opened for user jhall by uid 0 (root), indicating that root switched to the jhall account.",
+  "evidence": [
+   "intranet_server/logs/auth.log.1:77"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 21,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "jhall"
+   },
+   "taille_sortie": 73
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "jhall"
+   },
+   "taille_sortie": 73
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "jhall"
+   },
+   "taille_sortie": 73
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "su:.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "session opened for user jhall",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "jhall",
+    "since": "2022-01-21 04:00:00",
+    "until": "2022-01-21 05:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2997
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall.*sudo",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo AND jhall",
+    "limit": 20
+   },
+   "taille_sortie": 510
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log.1:77",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 168
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "The session was opened for user jhall by uid 0 (root), indicating that root switched to the jhall account.",
+    "evidence": [
+     "intranet_server/logs/auth.log.1:77"
+    ],
+    "found": true
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 187366,
+ "jetons_sortie": 1937,
+ "cout_reel": 0.028005,
+ "secondes": 33.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

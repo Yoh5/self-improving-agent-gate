@@ -1,0 +1,224 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any evidence of a cryptominer connecting to a mining pool over the Stratum protocol.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "nanopool OR ethermine OR minexmr OR \"stratum\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "DPT=3333",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"DPT=3333\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "3333",
+    "by": "host"
+   },
+   "taille_sortie": 53
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "host": "davey_mail",
+    "limit": 5
+   },
+   "taille_sortie": 966
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "4444",
+    "by": "host"
+   },
+   "taille_sortie": 39
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "4444"
+   },
+   "taille_sortie": 354
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "5555",
+    "by": "host"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "5555"
+   },
+   "taille_sortie": 1033
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "7777",
+    "by": "host"
+   },
+   "taille_sortie": 23
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "7777"
+   },
+   "taille_sortie": 736
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "DPT",
+    "by": "host"
+   },
+   "taille_sortie": 18
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "DPT",
+    "by": "host"
+   },
+   "taille_sortie": 18
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "DPT"
+   },
+   "taille_sortie": 1729
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-firewall",
+    "limit": 5,
+    "query": "OUT="
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-firewall",
+    "limit": 5,
+    "query": "\"OUT=\""
+   },
+   "taille_sortie": 1729
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "davey_mail",
+    "limit": 5,
+    "query": "connect"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"OUT=\"",
+    "by": "host"
+   },
+   "taille_sortie": 87
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "ACCEPT"
+   },
+   "taille_sortie": 1562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "pool"
+   },
+   "taille_sortie": 754
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any evidence of a cryptominer connecting to a mining pool over the Stratum protocol.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 135818,
+ "jetons_sortie": 2127,
+ "cout_reel": 0.021649,
+ "secondes": 21.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

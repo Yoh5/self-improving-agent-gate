@@ -1,0 +1,188 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were recorded on the morning of Jan 24, with connections from jhall, twhite and ahayes between 06:54 and 11:27 UTC.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4466",
+   "vpn/logs/openvpn.log:4487",
+   "vpn/logs/openvpn.log:4564",
+   "vpn/logs/openvpn.log:4585",
+   "vpn/logs/openvpn.log:4636",
+   "vpn/logs/openvpn.log:4657",
+   "vpn/logs/openvpn.log:4678",
+   "vpn/logs/openvpn.log:4727",
+   "vpn/logs/openvpn.log:4810",
+   "vpn/logs/openvpn.log:4831"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "query": "connected",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20,
+    "query": "session"
+   },
+   "taille_sortie": 3834
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "vpn",
+    "query": "2022-01-24"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "vpn",
+    "by": "hour",
+    "query": "\"2022-01-24\""
+   },
+   "taille_sortie": 532
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20,
+    "query": "Peer"
+   },
+   "taille_sortie": 2771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "query": "Authenticated"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 20,
+    "until": "2022-01-24 12:00:00",
+    "since": "2022-01-24 00:00:00",
+    "query": "client"
+   },
+   "taille_sortie": 3982
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 20,
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "query": "TLS"
+   },
+   "taille_sortie": 3917
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 50,
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "query": "TLS: soft reset"
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "vpn",
+    "limit": 50,
+    "until": "2022-01-24 12:00:00",
+    "since": "2022-01-24 06:00:00",
+    "query": "\"TLS: soft reset\""
+   },
+   "taille_sortie": 1636
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were recorded on the morning of Jan 24, with connections from jhall, twhite and ahayes between 06:54 and 11:27 UTC.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4466",
+     "vpn/logs/openvpn.log:4487",
+     "vpn/logs/openvpn.log:4564",
+     "vpn/logs/openvpn.log:4585",
+     "vpn/logs/openvpn.log:4636",
+     "vpn/logs/openvpn.log:4657",
+     "vpn/logs/openvpn.log:4678",
+     "vpn/logs/openvpn.log:4727",
+     "vpn/logs/openvpn.log:4810",
+     "vpn/logs/openvpn.log:4831"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 78690,
+ "jetons_sortie": 1625,
+ "cout_reel": 0.012778,
+ "secondes": 49.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 10,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

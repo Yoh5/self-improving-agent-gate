@@ -1,0 +1,66 @@
+{
+ "question": "S01-pivot",
+ "famille": "pivot",
+ "etape": "S01",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The host 192.168.230.122 established a VPN connection on 2022-01-24 at 03:01:00 UTC.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4331",
+   "vpn/logs/openvpn.log:4349"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 4,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "limit": 5
+   },
+   "taille_sortie": 936
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"192.168.230.122\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2887
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The host 192.168.230.122 established a VPN connection on 2022-01-24 at 03:01:00 UTC.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4331",
+     "vpn/logs/openvpn.log:4349"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 11952,
+ "jetons_sortie": 453,
+ "cout_reel": 0.001422,
+ "secondes": 10.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

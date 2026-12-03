@@ -1,0 +1,166 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "query"
+   },
+   "taille_sortie": 1686
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "inet-dns",
+    "query": "kennedy-mendoza.info"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\""
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:32753",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 318
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:32765",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 318
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "query[A] .*kennedy-mendoza.info",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:32770",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 315
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "file"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "kennedy-mendoza.info",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\"",
+    "limit": 5
+   },
+   "taille_sortie": 1685
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\"",
+    "limit": 1000
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\" \"from 192.168.230.4\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "file"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "hour"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "\"kennedy-mendoza.info\"",
+    "since": "2022-01-24 23:00:00",
+    "limit": 1
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 199568,
+ "jetons_sortie": 6757,
+ "cout_reel": 0.006147,
+ "secondes": 131.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

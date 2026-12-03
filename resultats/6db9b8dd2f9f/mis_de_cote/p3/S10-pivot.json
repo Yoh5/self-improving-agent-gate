@@ -1,0 +1,145 @@
+{
+ "question": "S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The account jhall was switched to by the www-data user (uid 33).",
+  "evidence": [
+   "intranet_server/logs/auth.log:145",
+   "intranet_server/logs/auth.log:146",
+   "intranet_server/logs/auth.log:147"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "jhall"
+   },
+   "taille_sortie": 73
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "query": "jhall",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "query": "jhall",
+    "since": "2022-01-21 03:00:00",
+    "until": "2022-01-21 05:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "04:.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"04:\" jhall",
+    "limit": 20
+   },
+   "taille_sortie": 2978
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo.*jhall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo",
+    "limit": 20
+   },
+   "taille_sortie": 1990
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened for user jhall by",
+    "limit": 20
+   },
+   "taille_sortie": 2262
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:147",
+    "before": 5,
+    "after": 5
+   },
+   "taille_sortie": 1817
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "answer": "The account jhall was switched to by the www-data user (uid 33).",
+    "evidence": [
+     "intranet_server/logs/auth.log:145",
+     "intranet_server/logs/auth.log:146",
+     "intranet_server/logs/auth.log:147"
+    ],
+    "found": true
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 80481,
+ "jetons_sortie": 1067,
+ "cout_reel": 0.012116,
+ "secondes": 38.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

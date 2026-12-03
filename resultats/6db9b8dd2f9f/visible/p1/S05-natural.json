@@ -1,0 +1,222 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "host"
+   },
+   "taille_sortie": 157
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "host"
+   },
+   "taille_sortie": 157
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet",
+    "limit": 5
+   },
+   "taille_sortie": 938
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server/logs/apache",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server apache",
+    "limit": 5
+   },
+   "taille_sortie": 800
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server GET",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server 404",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 370
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 03:10:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1901
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "03:00",
+    "host": "intranet_server",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 03:10:00",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24 03",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 3125
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:5000",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1454
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:4980",
+    "before": 0,
+    "after": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2:4996",
+    "before": 0,
+    "after": 10
+   },
+   "taille_sortie": 2654
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 370
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 842
+  }
+ ],
+ "jetons_entree": 253803,
+ "jetons_sortie": 2427,
+ "cout_reel": 0.082966,
+ "secondes": 42.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

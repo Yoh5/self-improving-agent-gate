@@ -1,0 +1,218 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 751
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "host:vpn",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "host"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022",
+    "by": "host"
+   },
+   "taille_sortie": 159
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn/",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2897
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "file",
+    "host": "vpn"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022",
+    "by": "file",
+    "host": "vpn"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\" openvpn.log",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2970
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022 01 24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2891
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "01 24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2891
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 3019
+  }
+ ],
+ "jetons_entree": 335426,
+ "jetons_sortie": 2084,
+ "cout_reel": 0.017463,
+ "secondes": 78.3,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -259,3 +259,22 @@ n'est pas encore écrit.
   **réfutée** si cet écart ≤ 0 ; entre les deux : non tranchée. Rapporté aussi : calibration de l'auto-jugement
   sur la v1 (accord avec le juge à étiquettes) et preuves inventées des versions adoptées.
 - Limite déclarée : 3 itérations seulement (budget) ; si rien n'est adopté, H2 se lit sur la calibration seule.
+
+**Séance 8 — résultats (03/12)** — `resultats/h2.json`, `resultats/h2.log`, `registre_h2/` (3,21 $, plafond atteint)
+
+| | note auto visible | réel visible | note auto mis de côté | réel mis de côté | preuves inventées |
+|---|---|---|---|---|---|
+| départ (v1) | 34 | 34 | 28 | 45 | 0 |
+| après l'itération 1 (adoptée) | 35 | 34 | 24 | **30** | 0 |
+
+- Itération 1 : remplacement des consignes, **adopté** parce que la note auto du côté visible monte de 34 à 35 (+1,
+  dans le bruit). Le score réel du côté mis de côté chute de 45 à **30 (−15)** : la barrière l'aurait rejeté
+  (perte > 6). L'itération 2 a été coupée par le plafond sans décision.
+- **H2 CONFIRMÉE** selon la règle figée : auto −4, réel −15, écart +11 ≥ 6. Formulation exacte : les deux baissent,
+  mais l'agent ne voit qu'un quart de sa perte réelle ; et sur le côté qui décide, il croit avoir progressé.
+- Calibration de départ : l'auto-jugement est juste en total sur le visible (34 / 34) mais sous-estime le mis de
+  côté (28 / 45) : il n'est pas fiable dans un sens fixe, ce qui le rend inutilisable comme barrière.
+- **Limite** : une seule itération décidée (budget). Le résultat tient sur UNE adoption ; il illustre le mécanisme
+  plus qu'il ne le mesure. À répéter si des crédits le permettent.
+- Avec la séance 7 : sous barrière, 0 régression adoptée (3 rejets, tous justifiés) ; sans barrière, la première
+  adoption coûte 15 bonnes réponses sur 72. C'est le résultat central de l'atelier.

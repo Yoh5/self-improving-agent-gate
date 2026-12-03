@@ -1,0 +1,230 @@
+{
+ "question": "S08-cold",
+ "famille": "cold",
+ "etape": "S08",
+ "config": "0dffe242f8cb216d408311b04a43c5629194667989a78cb620a15fa3fa97b131",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "exec",
+    "by": "host"
+   },
+   "taille_sortie": 19
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exec",
+    "limit": 5
+   },
+   "taille_sortie": 274
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "system(",
+    "by": "host"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "system\\",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "system",
+    "by": "host"
+   },
+   "taille_sortie": 179
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "system",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 127
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "command",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 556
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "execve",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cmd=",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cmd",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 887
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": ".php",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 911
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "shell",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 602
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "php",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 482
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "shell.php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "shell",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 602
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".sh",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cgi-bin",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cgi-bin\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 911
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exec",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".php",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  }
+ ],
+ "jetons_entree": 121233,
+ "jetons_sortie": 1853,
+ "cout_reel": 0.01949,
+ "secondes": 33.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

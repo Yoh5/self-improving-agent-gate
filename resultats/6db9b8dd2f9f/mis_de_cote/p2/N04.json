@@ -1,0 +1,156 @@
+{
+ "question": "N04",
+ "famille": "negative",
+ "etape": null,
+ "config": "6db9b8dd2f9fdab4565a563b007a5c5c4dbdd5783e69bd1f207f475688078692",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jndi OR ldap",
+    "by": "host",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "query": "\"${jndi\"",
+    "by": "file"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jndi:ldap",
+    "by": "host"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"jndi:ldap\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "%7Bjndi",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jndi",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "ldap://",
+    "by": "host"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"ldap://\"",
+    "by": "host"
+   },
+   "taille_sortie": 37
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "inet-firewall",
+    "query": "\"ldap://\"",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "intranet_server",
+    "query": "\"ldap://\"",
+    "by": "file"
+   },
+   "taille_sortie": 80
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap://\"",
+    "host": "inet-firewall",
+    "limit": 5
+   },
+   "taille_sortie": 506
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 5,
+    "query": "\"ldap://\""
+   },
+   "taille_sortie": 274
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"${jndi\"",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jndi:",
+    "by": "host"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "jndi",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 114158,
+ "jetons_sortie": 5380,
+ "cout_reel": 0.020229,
+ "secondes": 32.9,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}
