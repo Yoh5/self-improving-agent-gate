@@ -1,0 +1,247 @@
+{
+ "question": "SAN-S09-natural",
+ "famille": "natural",
+ "etape": "S09",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet",
+    "limit": 5
+   },
+   "taille_sortie": 935
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 20
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 100
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 200
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 50
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "limit": 200
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "limit": 20
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"john the ripper\"",
+    "host": "intranet_server",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "file": "syslog",
+    "limit": 20
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 100
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 200
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 200,
+    "by": "file"
+   },
+   "taille_sortie": 63
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ripper",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john:",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john",
+    "host": "intranet_server",
+    "since": "2022-01-14",
+    "until": "2022-01-18",
+    "limit": 200
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "john the ripper",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load average",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 136194,
+ "jetons_sortie": 3248,
+ "cout_reel": 0.015283,
+ "secondes": 52.8,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "question": "SAN-S07-cold",
+ "famille": "cold",
+ "etape": "S07",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show any upload of a script via the comment form.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST .php",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST comment",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".php",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "upload",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 10
+   },
+   "taille_sortie": 3757
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST /comment",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "php",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 3464
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "POST php",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 221
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "comment",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "script",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "upload .php",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "filename=\"",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST /index.php",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 50
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "comments",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST /apps/comments",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST comment",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST php",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "apps/comments AND POST",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "apps/comments",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 50
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "multipart",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".php\"",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 3464
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "POST AND comments",
+    "host": "cloud_share",
+    "since": "2022-01-14",
+    "until": "2022-01-17",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show any upload of a script via the comment form.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 181769,
+ "jetons_sortie": 3327,
+ "cout_reel": 0.019796,
+ "secondes": 105.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

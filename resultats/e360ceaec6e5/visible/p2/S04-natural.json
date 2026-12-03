@@ -1,0 +1,103 @@
+{
+ "question": "S04-natural",
+ "famille": "natural",
+ "etape": "S04",
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "DNS logs show a burst of random, long‑named sub‑domain queries (e.g., \"3x6‑…payroll_2019.xlsx.email‑19.kennedy‑mendoza.info\") from the internal host 192.168.230.4 at 05:00 – 05:01 UTC on the morning of 2022‑01‑24, indicating fingerprinting of the servers.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:215237",
+   "inet-dns/logs/dnsmasq.log:215240",
+   "inet-dns/logs/dnsmasq.log:215241"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OPTIONS",
+    "since": "2022-01-24 05:00:00",
+    "until": "2022-01-24 09:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1118
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "nmap",
+    "since": "2022-01-24 05:00:00",
+    "until": "2022-01-24 09:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "scan",
+    "since": "2022-01-24 05:00:00",
+    "until": "2022-01-24 09:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 589
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A]",
+    "since": "2022-01-24 05:00:00",
+    "until": "2022-01-24 09:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "A ",
+    "host": "inet-dns",
+    "since": "2022-01-24 05:00:00",
+    "until": "2022-01-24 09:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1678
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "DNS logs show a burst of random, long‑named sub‑domain queries (e.g., \"3x6‑…payroll_2019.xlsx.email‑19.kennedy‑mendoza.info\") from the internal host 192.168.230.4 at 05:00 – 05:01 UTC on the morning of 2022‑01‑24, indicating fingerprinting of the servers.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:215237",
+     "inet-dns/logs/dnsmasq.log:215240",
+     "inet-dns/logs/dnsmasq.log:215241"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 27046,
+ "jetons_sortie": 1313,
+ "cout_reel": 0.001193,
+ "secondes": 16.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

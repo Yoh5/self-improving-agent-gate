@@ -1,0 +1,97 @@
+{
+ "question": "SAN-S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions on the morning of Jan 17 included apierce (10.229.1.138) at 06:01, gmorgan (10.229.3.112) at 06:50, apierce again at 07:00, gmorgan at 07:46, apierce at 07:58, apierce at 08:15, sfitzgerald (10.229.3.237) at 08:17, gmorgan at 08:43, apierce at 09:11, sfitzgerald at 09:12, and gmorgan at 09:39.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4374",
+   "vpn/logs/openvpn.log:4395",
+   "vpn/logs/openvpn.log:4416",
+   "vpn/logs/openvpn.log:4437",
+   "vpn/logs/openvpn.log:4458",
+   "vpn/logs/openvpn.log:4479",
+   "vpn/logs/openvpn.log:4507",
+   "vpn/logs/openvpn.log:4537",
+   "vpn/logs/openvpn.log:4558",
+   "vpn/logs/openvpn.log:4579",
+   "vpn/logs/openvpn.log:4600"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 5,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn OR openvpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3453
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "VERIFY OK",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 879
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK\"",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions on the morning of Jan 17 included apierce (10.229.1.138) at 06:01, gmorgan (10.229.3.112) at 06:50, apierce again at 07:00, gmorgan at 07:46, apierce at 07:58, apierce at 08:15, sfitzgerald (10.229.3.237) at 08:17, gmorgan at 08:43, apierce at 09:11, sfitzgerald at 09:12, and gmorgan at 09:39.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4374",
+     "vpn/logs/openvpn.log:4395",
+     "vpn/logs/openvpn.log:4416",
+     "vpn/logs/openvpn.log:4437",
+     "vpn/logs/openvpn.log:4458",
+     "vpn/logs/openvpn.log:4479",
+     "vpn/logs/openvpn.log:4507",
+     "vpn/logs/openvpn.log:4537",
+     "vpn/logs/openvpn.log:4558",
+     "vpn/logs/openvpn.log:4579",
+     "vpn/logs/openvpn.log:4600"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 17963,
+ "jetons_sortie": 1086,
+ "cout_reel": 0.002376,
+ "secondes": 16.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 11,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

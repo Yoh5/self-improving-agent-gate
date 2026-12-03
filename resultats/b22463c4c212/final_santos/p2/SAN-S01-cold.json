@@ -1,0 +1,220 @@
+{
+ "question": "SAN-S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show any outside machine establishing a remote access tunnel (e.g., SSH remote port forwarding) in the late morning.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd Accepted",
+    "limit": 20
+   },
+   "taille_sortie": 434
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "port forwarding",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh.*forward",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tcpip-forward",
+    "limit": 20
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "limit": 20
+   },
+   "taille_sortie": 2882
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened for user",
+    "limit": 20
+   },
+   "taille_sortie": 3502
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd.*from",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "forwarded",
+    "limit": 20
+   },
+   "taille_sortie": 3429
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey",
+    "limit": 20
+   },
+   "taille_sortie": 434
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh.*port forward",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"remote port forwarding\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "port forwarding request",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "remote forward",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tcpip-forward",
+    "limit": 20
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh.*remote",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "limit": 5,
+    "since": "2022-01-16 08:00:00",
+    "until": "2022-01-16 12:00:00"
+   },
+   "taille_sortie": 1233
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "limit": 20,
+    "since": "2022-01-16 08:00:00",
+    "until": "2022-01-16 12:00:00"
+   },
+   "taille_sortie": 3218
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "requesting forward",
+    "limit": 20,
+    "since": "2022-01-16 08:00:00",
+    "until": "2022-01-16 12:00:00"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tcpip-forward",
+    "limit": 20
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "channel",
+    "limit": 20,
+    "since": "2022-01-16 08:00:00",
+    "until": "2022-01-16 12:00:00"
+   },
+   "taille_sortie": 3794
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh: client",
+    "limit": 20
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show any outside machine establishing a remote access tunnel (e.g., SSH remote port forwarding) in the late morning.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 155638,
+ "jetons_sortie": 3609,
+ "cout_reel": 0.017368,
+ "secondes": 33.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

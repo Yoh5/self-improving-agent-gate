@@ -1,0 +1,98 @@
+{
+ "question": "SAN-S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-17 a single client (172.21.128.119) generated a burst of 404 responses from the intranet web server, requesting multiple non‑existent paths (e.g., /sdk, /nmaplowercheck..., /HNAP1) with a Nmap Scripting Engine user‑agent, consistent with an automated dirb‑style scan.",
+  "evidence": [
+   "cloud_share/logs/apache2/other_vhosts_access.log:2508",
+   "cloud_share/logs/apache2/other_vhosts_access.log:2509",
+   "cloud_share/logs/apache2/other_vhosts_access.log:2510",
+   "cloud_share/logs/apache2/other_vhosts_access.log:2512",
+   "cloud_share/logs/apache2/other_vhosts_access.log:2514",
+   "cloud_share/logs/apache2/other_vhosts_access.log:2516"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1267
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1267
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 90
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-17 a single client (172.21.128.119) generated a burst of 404 responses from the intranet web server, requesting multiple non‑existent paths (e.g., /sdk, /nmaplowercheck..., /HNAP1) with a Nmap Scripting Engine user‑agent, consistent with an automated dirb‑style scan.",
+    "evidence": [
+     "cloud_share/logs/apache2/other_vhosts_access.log:2508",
+     "cloud_share/logs/apache2/other_vhosts_access.log:2509",
+     "cloud_share/logs/apache2/other_vhosts_access.log:2510",
+     "cloud_share/logs/apache2/other_vhosts_access.log:2512",
+     "cloud_share/logs/apache2/other_vhosts_access.log:2514",
+     "cloud_share/logs/apache2/other_vhosts_access.log:2516"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 19221,
+ "jetons_sortie": 811,
+ "cout_reel": 0.001164,
+ "secondes": 23.1,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

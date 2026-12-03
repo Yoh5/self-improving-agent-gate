@@ -1,0 +1,148 @@
+{
+ "question": "SAN-N04",
+ "famille": "negative",
+ "etape": null,
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries containing a JNDI LDAP lookup string in an HTTP header were found.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${jndi:ldap\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi:ldap",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"jndi:ldap\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "host": "cloud_share",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${jndi\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "%7Bjndi",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap://\"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "ldap",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${jndi\"",
+    "host": "hayes_mail",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "host": "hayes_mail",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries containing a JNDI LDAP lookup string in an HTTP header were found.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 55105,
+ "jetons_sortie": 928,
+ "cout_reel": 0.002859,
+ "secondes": 38.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

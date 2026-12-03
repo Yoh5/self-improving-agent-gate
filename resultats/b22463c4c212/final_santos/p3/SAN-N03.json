@@ -1,0 +1,155 @@
+{
+ "question": "SAN-N03",
+ "famille": "negative",
+ "etape": null,
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sqlmap",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "UNION SELECT",
+    "host": "hayes_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"sqlmap\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "sqlmap",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "webmail",
+    "limit": 20
+   },
+   "taille_sortie": 266
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "UNION+SELECT",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "SQLMAP",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "login",
+    "host": "hayes_mail",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sqlmap/",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "SELECT",
+    "limit": 20
+   },
+   "taille_sortie": 265
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"OR 1=1\"",
+    "host": "hayes_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sqlmap",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "UNION ALL SELECT",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "id=1",
+    "host": "hayes_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sqlmap",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  }
+ ],
+ "jetons_entree": 99295,
+ "jetons_sortie": 3881,
+ "cout_reel": 0.01187,
+ "secondes": 47.7,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence of a cryptominer connecting to a mining pool over stratum was found in the logs.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum+tcp",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "limit": 20
+   },
+   "taille_sortie": 3244
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 20
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmr",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 290
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "host": "cloud_share",
+    "since": "2022-01-21",
+    "until": "2022-01-24",
+    "limit": 20
+   },
+   "taille_sortie": 290
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "connect 3333",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "monero",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "connect pool",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "minergate",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "limit": 20
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence of a cryptominer connecting to a mining pool over stratum was found in the logs.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 164524,
+ "jetons_sortie": 3163,
+ "cout_reel": 0.016851,
+ "secondes": 33.2,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

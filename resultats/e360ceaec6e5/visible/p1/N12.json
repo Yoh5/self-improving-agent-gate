@@ -1,0 +1,136 @@
+{
+ "question": "N12",
+ "famille": "negative",
+ "etape": null,
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".onion\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "onion"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "tor"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "GET"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "\".onion\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "onion"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "CONNECT"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "GET"
+   },
+   "taille_sortie": 1660
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "GET"
+   },
+   "taille_sortie": 141
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": ".onion"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "onion"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 32831,
+ "jetons_sortie": 1104,
+ "cout_reel": 0.005587,
+ "secondes": 13.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

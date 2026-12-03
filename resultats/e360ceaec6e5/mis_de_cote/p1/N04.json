@@ -1,0 +1,157 @@
+{
+ "question": "N04",
+ "famille": "negative",
+ "etape": null,
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi:ldap",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"jndi:ldap\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "jndi"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"${jndi\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "%7Bjndi"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "ldap://"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"ldap://\""
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "User-Agent AND jndi"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "User AND jndi"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"ldap%3A\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "jndi"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "ldap"
+   },
+   "taille_sortie": 37
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-firewall",
+    "limit": 20,
+    "query": "ldap"
+   },
+   "taille_sortie": 506
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "intranet_server",
+    "limit": 20,
+    "query": "ldap"
+   },
+   "taille_sortie": 274
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 46294,
+ "jetons_sortie": 1113,
+ "cout_reel": 0.00757,
+ "secondes": 14.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "question": "N08",
+ "famille": "negative",
+ "etape": null,
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "macro Word attachment",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".docm",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docm",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "docx",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "macro",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "limit": 50
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "attachment",
+    "host": "davey_mail",
+    "since": "2022-01-21",
+    "until": "2022-01-25",
+    "limit": 20
+   },
+   "taille_sortie": 2842
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "doc",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "application",
+    "host": "davey_mail",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 48713,
+ "jetons_sortie": 1035,
+ "cout_reel": 0.002758,
+ "secondes": 17.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

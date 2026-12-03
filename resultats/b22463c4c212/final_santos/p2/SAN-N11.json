@@ -1,0 +1,107 @@
+{
+ "question": "SAN-N11",
+ "famille": "negative",
+ "etape": null,
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicating the creation of a new local user account were found.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "User Account Created",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "4720"
+   },
+   "taille_sortie": 3759
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "account was created"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "new user"
+   },
+   "taille_sortie": 1998
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "adduser"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "useradd:"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"useradd:\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries indicating the creation of a new local user account were found.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 39970,
+ "jetons_sortie": 984,
+ "cout_reel": 0.006548,
+ "secondes": 14.7,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

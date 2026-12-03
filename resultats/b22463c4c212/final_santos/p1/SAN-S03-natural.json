@@ -1,0 +1,233 @@
+{
+ "question": "SAN-S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The DNS logs do not contain a burst of queries for random‑looking names under the company’s domain.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*.example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 42
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"example.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 418
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[A]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"query[A]\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 920
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] *.cloud",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] \"cloud\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1028
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".biz",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "biz",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1876
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "biz",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".cloud",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"example.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 418
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloud",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 866
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".local",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "local",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 742
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The DNS logs do not contain a burst of queries for random‑looking names under the company’s domain.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 132117,
+ "jetons_sortie": 3049,
+ "cout_reel": 0.009378,
+ "secondes": 85.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

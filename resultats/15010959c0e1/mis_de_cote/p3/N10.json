@@ -1,0 +1,191 @@
+{
+ "question": "N10",
+ "famille": "negative",
+ "etape": null,
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries indicating the use of PsExec for lateral movement were found in the available logs.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"PsExec.exe\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "psexec",
+    "by": "file"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "exec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "psexec",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PsExec",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "limit": 20,
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "psexec",
+    "host": "cloud_share",
+    "limit": 20,
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries indicating the use of PsExec for lateral movement were found in the available logs.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 51540,
+ "jetons_sortie": 3002,
+ "cout_reel": 0.006591,
+ "secondes": 71.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "question": "N02",
+ "famille": "negative",
+ "etape": null,
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any evidence of unusual Kerberos service ticket requests for service accounts.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4769",
+    "limit": 5
+   },
+   "taille_sortie": 1009
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Kerberos",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TGS-REQ",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TGS",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1416
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "krb5kdc",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "KRB",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kerberos",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TGT",
+    "limit": 5
+   },
+   "taille_sortie": 1695
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any evidence of unusual Kerberos service ticket requests for service accounts.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 41531,
+ "jetons_sortie": 866,
+ "cout_reel": 0.002768,
+ "secondes": 16.2,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

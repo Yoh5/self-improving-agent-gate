@@ -1,0 +1,167 @@
+{
+ "question": "SAN-S02-cold",
+ "famille": "cold",
+ "etape": "S02",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. DNS logs show many reverse‑DNS (PTR) queries for internal IP addresses (e.g., 4.0.229.10.in‑addr.arpa and 182.1.229.10.in‑addr.arpa) originating from internal hosts, indicating network mapping activity.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:38225",
+   "inet-dns/logs/dnsmasq.log:38345",
+   "inet-dns/logs/dnsmasq.log:38347"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "limit": 10
+   },
+   "taille_sortie": 1587
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR] 10.",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR 10.",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "host"
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] from 10.",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR from 10.",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "10.229",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "10 229",
+    "limit": 20
+   },
+   "taille_sortie": 3721
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR in-addr.arpa",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR in-addr",
+    "by": "file"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR in addr",
+    "by": "file"
+   },
+   "taille_sortie": 70
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4 0 229 10",
+    "limit": 5
+   },
+   "taille_sortie": 1028
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "addr arpa",
+    "limit": 10
+   },
+   "taille_sortie": 1566
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "10.0.0",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. DNS logs show many reverse‑DNS (PTR) queries for internal IP addresses (e.g., 4.0.229.10.in‑addr.arpa and 182.1.229.10.in‑addr.arpa) originating from internal hosts, indicating network mapping activity.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:38225",
+     "inet-dns/logs/dnsmasq.log:38345",
+     "inet-dns/logs/dnsmasq.log:38347"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 51015,
+ "jetons_sortie": 1366,
+ "cout_reel": 0.001898,
+ "secondes": 41.8,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

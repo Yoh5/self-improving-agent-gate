@@ -1,0 +1,194 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "b4badf5834dacc3a975e264277aa143f305ee5b3a4c3b3944748255143278e9d",
+ "modele": "anthropic/claude-haiku-5.5",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence of a cryptominer connecting to a mining pool over stratum. Searches for stratum protocol methods (mining.subscribe/authorize/submit), stratum+tcp URIs, common mining pool domains (minexmr, nanopool, nicehash, etc.), miner binaries (xmrig, minerd, cpuminer), and mining terms (hashrate, difficulty, monero) returned no matching lines. The only \"pool\" hits were DNS lookups for CDN/ad-style names (iponweb.net, gscontxt.net) and unrelated log lines, which do not indicate mining.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 21,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum+tcp OR \"stratum\" OR xmrig OR minerd OR \"mining pool\" OR pool.minexmr",
+    "limit": 50
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmrig OR minerd OR miner OR \"mining pool\" OR cryptonight OR monero OR coinhive",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "mining OR nicehash OR xmr OR minexmr OR nanopool OR supportxmr OR \"login\" AND \"pass\" AND \"agent\"",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333 OR 4444 OR 5555 OR 14444 OR 45560",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "minexmr OR xmrpool OR herominers OR 2miners OR f2pool OR ethermine OR moneroocean OR supportxmr OR nanopool OR hashvault OR nicehash OR dwarfpool OR moneropool",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"mining.subscribe\" OR \"mining.authorize\" OR \"mining.submit\" OR \"mining.notify\" OR \"stratum+tcp\" OR \"stratum+ssl\"",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool*",
+    "host": "inet-dns",
+    "limit": 80
+   },
+   "taille_sortie": 3575
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "pool*",
+    "by": "host"
+   },
+   "taille_sortie": 61
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gscontxt",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool*",
+    "host": "inet-firewall",
+    "limit": 40
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "difficulty OR hashrate OR \"job_id\" OR accepted OR cpuminer OR kworkerds OR ddgs OR xmr",
+    "limit": 50
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"3333\" AND (connect OR outbound OR DST OR dst OR SRC)",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DPT OR SRC OR UFW OR iptables OR \"ALLOW\" OR \"DROP\"",
+    "limit": 10
+   },
+   "taille_sortie": 3536
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "miner OR mining OR crypto OR bitcoin OR ethereum OR hash",
+    "limit": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmr* OR monero* OR minergate* OR unmineable* OR miningpool* OR minerpool* OR hashrate* OR stratum*",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"pool\" AND (\"tcp\" OR \"connect\" OR \"port\")",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence of a cryptominer connecting to a mining pool over stratum. Searches for stratum protocol methods (mining.subscribe/authorize/submit), stratum+tcp URIs, common mining pool domains (minexmr, nanopool, nicehash, etc.), miner binaries (xmrig, minerd, cpuminer), and mining terms (hashrate, difficulty, monero) returned no matching lines. The only \"pool\" hits were DNS lookups for CDN/ad-style names (iponweb.net, gscontxt.net) and unrelated log lines, which do not indicate mining.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 152666,
+ "jetons_sortie": 3336,
+ "cout_reel": 0.016935,
+ "secondes": 90.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

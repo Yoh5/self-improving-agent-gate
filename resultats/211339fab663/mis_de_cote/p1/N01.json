@@ -1,0 +1,76 @@
+{
+ "question": "N01",
+ "famille": "negative",
+ "etape": null,
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence in the available logs shows that LSASS memory was dumped or that mimikatz was run.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "mimikatz",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "lsass",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "procdump",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "audit",
+    "limit": 5
+   },
+   "taille_sortie": 1281
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence in the available logs shows that LSASS memory was dumped or that mimikatz was run.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 15210,
+ "jetons_sortie": 378,
+ "cout_reel": 0.000643,
+ "secondes": 8.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any evidence of a cryptominer connecting to a mining pool using the Stratum protocol.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 19,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "stratum",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "mining",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmr",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 3244
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum+tcp",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "minexmr",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "nanopool",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Stratum",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 3018
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "4444",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 1854
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "visualiq",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 3656
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "dac-yieldone",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 31
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "connect 3333",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any evidence of a cryptominer connecting to a mining pool using the Stratum protocol.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 148758,
+ "jetons_sortie": 3396,
+ "cout_reel": 0.016619,
+ "secondes": 40.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

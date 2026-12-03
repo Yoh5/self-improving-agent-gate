@@ -1,0 +1,212 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No logs show an external machine establishing a remote access tunnel into the network in the early morning.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 813
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 624
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "sshd",
+    "by": "host"
+   },
+   "taille_sortie": 149
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 522
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 906
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Accepted password\"",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Did not receive identification string",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1753
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OpenVPN",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 813
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "host": "vpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 762
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "forward",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1873
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Connection from",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 1979
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1145
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No logs show an external machine establishing a remote access tunnel into the network in the early morning.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 90702,
+ "jetons_sortie": 1866,
+ "cout_reel": 0.003156,
+ "secondes": 47.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "question": "N11",
+ "famille": "negative",
+ "etape": null,
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any record of a new local user account being created.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "created user account",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "4720"
+   },
+   "taille_sortie": 2363
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "useradd"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "adduser"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "new user"
+   },
+   "taille_sortie": 1037
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "account"
+   },
+   "taille_sortie": 3299
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "added user"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "useradd",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"add user\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "useradd",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "cloud_share",
+    "query": "add_user"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "new user",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "user=",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "acct=\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any record of a new local user account being created.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 61329,
+ "jetons_sortie": 910,
+ "cout_reel": 0.006602,
+ "secondes": 12.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

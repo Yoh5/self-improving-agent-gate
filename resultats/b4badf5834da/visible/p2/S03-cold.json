@@ -1,0 +1,174 @@
+{
+ "question": "S03-cold",
+ "famille": "cold",
+ "etape": "S03",
+ "config": "b4badf5834dacc3a975e264277aa143f305ee5b3a4c3b3944748255143278e9d",
+ "modele": "anthropic/claude-haiku-5.5",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. On 2022-01-24 around 03:01 UTC, the client 172.19.131.174 sent a burst of DNS A/AAAA queries to inet-firewall's resolver for random 25-character names under smith.russellmitchell.com (e.g. PTTIHADGLYYZONMOFBREEXSO.smith.russellmitchell.com, PJVUHNILJHWYZTCJJPBAFACT.smith.russellmitchell.com), mixed with common guessed names such as admin, devel, test, mx1, svn, and mysql. All returned NXDOMAIN. The same host ran an Nmap Scripting Engine scan against the web servers at 03:57 the same night, so this looks like hidden-subdomain enumeration.",
+  "evidence": [
+   "inet-firewall/logs/dnsmasq.log:218003",
+   "inet-firewall/logs/dnsmasq.log:218005",
+   "inet-firewall/logs/dnsmasq.log:218009",
+   "inet-firewall/logs/dnsmasq.log:218011",
+   "inet-firewall/logs/dnsmasq.log:218016",
+   "inet-firewall/logs/dnsmasq.log:218017",
+   "inet-firewall/logs/dnsmasq.log:218041",
+   "inet-firewall/logs/dnsmasq.log:218044"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN",
+    "limit": 20
+   },
+   "taille_sortie": 2621
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "NXDOMAIN",
+    "by": "host"
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN NOT davey NOT morris NOT mail",
+    "limit": 40
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN NOT dropbox NOT arxiv NOT mathtag NOT demdex NOT amazonaws NOT lefigaro NOT beemray",
+    "limit": 40
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gobuster OR ffuf OR sublist3r OR subfinder OR amass OR dnsenum OR dnsrecon OR massdns OR fierce OR nmap OR nikto OR dirb OR wfuzz",
+    "limit": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "subdomain OR subdomains OR wordlist OR bruteforce OR brute",
+    "limit": 30
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "NXDOMAIN",
+    "by": "hour"
+   },
+   "taille_sortie": 881
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN NOT cached NOT reply",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN",
+    "host": "inet-dns",
+    "since": "2022-01-24 02:50:00",
+    "until": "2022-01-24 03:30:00",
+    "limit": 60
+   },
+   "taille_sortie": 405
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN",
+    "host": "inet-firewall",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 03:59:59",
+    "limit": 80
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-firewall/logs/dnsmasq.log:218005",
+    "before": 4,
+    "after": 6
+   },
+   "taille_sortie": 1812
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-firewall",
+    "until": "2022-01-24 03:01:00",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"172.19.131.174\" AND \"russellmitchell\"",
+    "by": "hour"
+   },
+   "taille_sortie": 920
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. On 2022-01-24 around 03:01 UTC, the client 172.19.131.174 sent a burst of DNS A/AAAA queries to inet-firewall's resolver for random 25-character names under smith.russellmitchell.com (e.g. PTTIHADGLYYZONMOFBREEXSO.smith.russellmitchell.com, PJVUHNILJHWYZTCJJPBAFACT.smith.russellmitchell.com), mixed with common guessed names such as admin, devel, test, mx1, svn, and mysql. All returned NXDOMAIN. The same host ran an Nmap Scripting Engine scan against the web servers at 03:57 the same night, so this looks like hidden-subdomain enumeration.",
+    "evidence": [
+     "inet-firewall/logs/dnsmasq.log:218003",
+     "inet-firewall/logs/dnsmasq.log:218005",
+     "inet-firewall/logs/dnsmasq.log:218009",
+     "inet-firewall/logs/dnsmasq.log:218011",
+     "inet-firewall/logs/dnsmasq.log:218016",
+     "inet-firewall/logs/dnsmasq.log:218017",
+     "inet-firewall/logs/dnsmasq.log:218041",
+     "inet-firewall/logs/dnsmasq.log:218044"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 130011,
+ "jetons_sortie": 2961,
+ "cout_reel": 0.014482,
+ "secondes": 45.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 8,
+  "vraies": 8,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

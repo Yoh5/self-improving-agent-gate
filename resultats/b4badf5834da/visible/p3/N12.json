@@ -1,0 +1,91 @@
+{
+ "question": "N12",
+ "famille": "negative",
+ "etape": null,
+ "config": "b4badf5834dacc3a975e264277aa143f305ee5b3a4c3b3944748255143278e9d",
+ "modele": "anthropic/claude-haiku-5.5",
+ "rendu": {
+  "found": false,
+  "answer": "No log lines reference a .onion address, Tor hidden service, or Tor software. Searches for \"onion\", \"*.onion\", \"tor\", \"torproject\", Tor ports (9001/9050/9150), and Tor-related client names returned no relevant matches across the sources. The only hits for the number-based terms were unrelated HTTP lines (for example, byte counts of 9001 and 9050).",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "onion",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tor",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"*.onion\"",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "torproject OR \"9050\" OR \"9001\" OR \"9150\"",
+    "limit": 50
+   },
+   "taille_sortie": 1043
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"tor-browser\" OR \"obfs4\" OR \"tor2web\" OR \"onion.to\" OR \"onion.ly\" OR \"torbrowser\" OR \"tails\"",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Tor\" OR \"TorBrowser\" OR \"tor-relay\" OR \"Tor-exit\"",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log lines reference a .onion address, Tor hidden service, or Tor software. Searches for \"onion\", \"*.onion\", \"tor\", \"torproject\", Tor ports (9001/9050/9150), and Tor-related client names returned no relevant matches across the sources. The only hits for the number-based terms were unrelated HTTP lines (for example, byte counts of 9001 and 9050).",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 12773,
+ "jetons_sortie": 1066,
+ "cout_reel": 0.00181,
+ "secondes": 11.5,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

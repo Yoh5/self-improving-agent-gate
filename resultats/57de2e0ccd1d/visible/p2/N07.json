@@ -1,0 +1,130 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename .encrypted",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "rename AND encrypted*"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "rename AND encrypted*"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "rename AND locked*"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "ransom"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "README"
+   },
+   "taille_sortie": 1523
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "file",
+    "query": "PATH",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 223
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "type=PATH"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "\"type=PATH\""
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "\".txt\""
+   },
+   "taille_sortie": 1874
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 36928,
+ "jetons_sortie": 914,
+ "cout_reel": 0.005571,
+ "secondes": 14.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

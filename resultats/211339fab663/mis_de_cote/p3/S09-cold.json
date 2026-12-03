@@ -1,0 +1,220 @@
+{
+ "question": "S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "cpu"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "cpu"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {
+    "host": "monitoring"
+   },
+   "taille_sortie": 71
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "monitoring",
+    "limit": 5
+   },
+   "taille_sortie": 808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "load"
+   },
+   "taille_sortie": 2076
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "top"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "Failed password"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "Failed password"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "john"
+   },
+   "taille_sortie": 562
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "hashcat"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "CPU"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "monitoring",
+    "limit": 5,
+    "query": "CPU"
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "monitoring",
+    "limit": 5,
+    "query": "cpu"
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "host",
+    "query": "usage"
+   },
+   "taille_sortie": 60
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "execve"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "cmd"
+   },
+   "taille_sortie": 3528
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "monitoring"
+   },
+   "taille_sortie": 808
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "monitoring/logs"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "monitoring",
+    "limit": 5,
+    "query": "error"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 132505,
+ "jetons_sortie": 1793,
+ "cout_reel": 0.020952,
+ "secondes": 41.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

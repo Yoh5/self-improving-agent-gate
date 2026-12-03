@@ -1,0 +1,279 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs show only internal 192.168.* addresses establishing OpenVPN connections; there is no evidence of an external machine opening a remote access tunnel in the early morning.",
+  "evidence": [
+   "vpn/logs/openvpn.log:2",
+   "vpn/logs/openvpn.log:23",
+   "vpn/logs/openvpn.log:44",
+   "vpn/logs/openvpn.log:65",
+   "vpn/logs/openvpn.log:86",
+   "vpn/logs/openvpn.log:107",
+   "vpn/logs/openvpn.log:128",
+   "vpn/logs/openvpn.log:149"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 25,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2866
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Accepted",
+    "by": "hour"
+   },
+   "taille_sortie": 83
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Accepted\" \"from\"",
+    "limit": 200
+   },
+   "taille_sortie": 1370
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted.*from",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "port forwarding",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey for",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd.*from",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted NOT 172.19",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey for .* from",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted publickey for .* from",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 06:00:00",
+    "limit": 200
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh.*session opened",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted password",
+    "limit": 200
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs show only internal 192.168.* addresses establishing OpenVPN connections; there is no evidence of an external machine opening a remote access tunnel in the early morning.",
+    "evidence": [
+     "vpn/logs/openvpn.log:2",
+     "vpn/logs/openvpn.log:23",
+     "vpn/logs/openvpn.log:44",
+     "vpn/logs/openvpn.log:65",
+     "vpn/logs/openvpn.log:86",
+     "vpn/logs/openvpn.log:107",
+     "vpn/logs/openvpn.log:128",
+     "vpn/logs/openvpn.log:149"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 182927,
+ "jetons_sortie": 4923,
+ "cout_reel": 0.020667,
+ "secondes": 126.8,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 8,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

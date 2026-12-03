@@ -1,0 +1,193 @@
+{
+ "question": "N04",
+ "famille": "negative",
+ "etape": null,
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries show a JNDI LDAP lookup string (e.g., \"${jndi:ldap://…}\") sent in an HTTP header.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 20,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${jndi:ldap\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi:ldap",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap",
+    "limit": 20
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"ldap://\"",
+    "limit": 20
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap",
+    "limit": 100
+   },
+   "taille_sortie": 764
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${jndi\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jndi:",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "JNDI",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 274
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"User-Agent\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Mozilla",
+    "limit": 20
+   },
+   "taille_sortie": 3116
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ldap",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"${\"",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries show a JNDI LDAP lookup string (e.g., \"${jndi:ldap://…}\") sent in an HTTP header.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 66710,
+ "jetons_sortie": 1226,
+ "cout_reel": 0.003642,
+ "secondes": 50.0,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were recorded on the morning of Jan 24, 2022 from several users (jhall, twhite, ahayes) connecting from internal IPs, with the first session at 00:33 and additional sessions throughout the morning up to 11:27.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4268",
+   "vpn/logs/openvpn.log:4585",
+   "vpn/logs/openvpn.log:4678",
+   "vpn/logs/openvpn.log:4810",
+   "vpn/logs/openvpn.log:4831"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "VPN",
+    "by": "host",
+    "since": "2024-01-24 00:00:00",
+    "until": "2024-01-24 12:00:00"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2024-01-24",
+    "limit": 5
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2024-01-24\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "Jan 24"
+   },
+   "taille_sortie": 1701
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "limit": 5
+   },
+   "taille_sortie": 1354
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "OpenVPN",
+    "limit": 5
+   },
+   "taille_sortie": 1213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022-01-24",
+    "by": "file"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Jan 24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "2022-01-24",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"2022-01-24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 3019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"peer info\" \"2022-01-24\"",
+    "host": "vpn",
+    "limit": 5
+   },
+   "taille_sortie": 667
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"TLS: soft reset\" \"2022-01-24\"",
+    "host": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 3263
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were recorded on the morning of Jan 24, 2022 from several users (jhall, twhite, ahayes) connecting from internal IPs, with the first session at 00:33 and additional sessions throughout the morning up to 11:27.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4268",
+     "vpn/logs/openvpn.log:4585",
+     "vpn/logs/openvpn.log:4678",
+     "vpn/logs/openvpn.log:4810",
+     "vpn/logs/openvpn.log:4831"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 59355,
+ "jetons_sortie": 1581,
+ "cout_reel": 0.003776,
+ "secondes": 14.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

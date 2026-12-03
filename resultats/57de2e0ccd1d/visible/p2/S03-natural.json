@@ -1,0 +1,203 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-21 around 00:00 UTC the DNS server logged a rapid series of queries for random, long sub‑domains under the domain kennedy-mendoza.info, indicating a burst of such DNS requests.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32756",
+   "inet-dns/logs/dnsmasq.log:32759",
+   "inet-dns/logs/dnsmasq.log:32762",
+   "inet-dns/logs/dnsmasq.log:32765"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query",
+    "by": "file"
+   },
+   "taille_sortie": 153
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 778
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 814
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"russellmitchell.com\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NODATA",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 778
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] \"russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\" query",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3246
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 49
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3132
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[A] 0",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[A]\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1686
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"customers_2017.xlsx.email-19.kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 3330
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-21 around 00:00 UTC the DNS server logged a rapid series of queries for random, long sub‑domains under the domain kennedy-mendoza.info, indicating a burst of such DNS requests.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32756",
+     "inet-dns/logs/dnsmasq.log:32759",
+     "inet-dns/logs/dnsmasq.log:32762",
+     "inet-dns/logs/dnsmasq.log:32765"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 104584,
+ "jetons_sortie": 2138,
+ "cout_reel": 0.004026,
+ "secondes": 67.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

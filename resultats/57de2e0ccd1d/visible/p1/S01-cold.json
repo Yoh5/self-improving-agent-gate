@@ -1,0 +1,142 @@
+{
+ "question": "S01-cold",
+ "famille": "cold",
+ "etape": "S01",
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show any connection from an outside machine establishing a remote access tunnel during the early‑morning hours.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 15,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Accepted",
+    "host": "cloud_share",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "Accepted",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00"
+   },
+   "taille_sortie": 1145
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd",
+    "limit": 5
+   },
+   "taille_sortie": 771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn"
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "session opened"
+   },
+   "taille_sortie": 3450
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Connection from"
+   },
+   "taille_sortie": 3921
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "from 203."
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "from 203"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "tunnel"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT"
+   },
+   "taille_sortie": 3927
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ssh"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sshd from"
+   },
+   "taille_sortie": 3724
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TLS"
+   },
+   "taille_sortie": 3995
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show any connection from an outside machine establishing a remote access tunnel during the early‑morning hours.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 120758,
+ "jetons_sortie": 1462,
+ "cout_reel": 0.018873,
+ "secondes": 31.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

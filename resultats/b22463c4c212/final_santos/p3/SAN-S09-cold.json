@@ -1,0 +1,161 @@
+{
+ "question": "SAN-S09-cold",
+ "famille": "cold",
+ "etape": "S09",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No log entries show a password‑cracking program or sustained maximum CPU usage on any machine.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"CPU\" OR \"load\" OR \"high\"",
+    "limit": 5
+   },
+   "taille_sortie": 759
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "john OR hashcat"
+   },
+   "taille_sortie": 547
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "100%"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "\"100%\""
+   },
+   "taille_sortie": 1184
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "cpu"
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "CPU0"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "\"high load\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "crack"
+   },
+   "taille_sortie": 264
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "cpu"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "hayes_mail",
+    "limit": 5,
+    "query": "cpu"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "cpu"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "\"load average\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "john"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "execve"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No log entries show a password‑cracking program or sustained maximum CPU usage on any machine.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 52482,
+ "jetons_sortie": 1114,
+ "cout_reel": 0.008541,
+ "secondes": 22.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

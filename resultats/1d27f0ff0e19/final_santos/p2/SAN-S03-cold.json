@@ -1,0 +1,127 @@
+{
+ "question": "SAN-S03-cold",
+ "famille": "cold",
+ "etape": "S03",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show any attempts to discover hidden subdomains by guessing random host names.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "example.com",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"example.com\"",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN",
+    "limit": 5
+   },
+   "taille_sortie": 700
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"mail\"",
+    "by": "host"
+   },
+   "taille_sortie": 136
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "NXDOMAIN",
+    "by": "host"
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "NXDOMAIN",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 2706
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"company.com\"",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "test",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 839
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "is NXDOMAIN",
+    "host": "inet-dns",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show any attempts to discover hidden subdomains by guessing random host names.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 44874,
+ "jetons_sortie": 998,
+ "cout_reel": 0.001533,
+ "secondes": 40.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

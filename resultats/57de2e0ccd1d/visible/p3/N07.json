@@ -1,0 +1,127 @@
+{
+ "question": "N07",
+ "famille": "negative",
+ "etape": null,
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "rename",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 2006
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "encrypted"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "file",
+    "query": "rename"
+   },
+   "taille_sortie": 509
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "ransom"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "README"
+   },
+   "taille_sortie": 1523
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "PATH"
+   },
+   "taille_sortie": 1972
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".encrypted",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".encrypted\"",
+    "limit": 5
+   },
+   "taille_sortie": 280
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "locked"
+   },
+   "taille_sortie": 1815
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "crypt"
+   },
+   "taille_sortie": 275
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 42572,
+ "jetons_sortie": 860,
+ "cout_reel": 0.006136,
+ "secondes": 10.2,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

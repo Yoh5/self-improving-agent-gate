@@ -1,0 +1,235 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The DNS logs do not contain evidence of a burst of queries for random‑looking names under the company’s domain.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"example.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "davey",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 715
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "davey-mail",
+    "by": "file",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"davey-mail\"",
+    "by": "file",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 32
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare*",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".local",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "local",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 743
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"davey-mail\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 2726
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".davey-mail",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:33221",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 565
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "davey-mail",
+    "since": "2022-01-23 00:00:00"
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"davey-mail\"",
+    "host": "inet-dns",
+    "since": "2022-01-23 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 718
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare.local\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "davey-mail.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"davey-mail.\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 714
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The DNS logs do not contain evidence of a burst of queries for random‑looking names under the company’s domain.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 111523,
+ "jetons_sortie": 2831,
+ "cout_reel": 0.008377,
+ "secondes": 30.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

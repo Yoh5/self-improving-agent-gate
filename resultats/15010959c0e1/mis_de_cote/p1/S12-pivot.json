@@ -1,0 +1,112 @@
+{
+ "question": "S12-pivot",
+ "famille": "pivot",
+ "etape": "S12",
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "All DNS queries for kennedy-mendoza.info were sent from the host with IP 192.168.230.4.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32756",
+   "inet-dns/logs/dnsmasq.log:32759",
+   "inet-dns/logs/dnsmasq.log:32762",
+   "inet-dns/logs/dnsmasq.log:208912"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kennedy-mendoza.info",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "since": "2022-01-22 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from 192.168\"",
+    "host": "inet-dns",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" \"from 192.168.230.5\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "since": "2022-01-24 00:00:00",
+    "limit": 10
+   },
+   "taille_sortie": 3320
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "All DNS queries for kennedy-mendoza.info were sent from the host with IP 192.168.230.4.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32756",
+     "inet-dns/logs/dnsmasq.log:32759",
+     "inet-dns/logs/dnsmasq.log:32762",
+     "inet-dns/logs/dnsmasq.log:208912"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 49811,
+ "jetons_sortie": 1023,
+ "cout_reel": 0.002789,
+ "secondes": 21.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

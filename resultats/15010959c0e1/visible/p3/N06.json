@@ -1,0 +1,200 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 21,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "3333"
+   },
+   "taille_sortie": 2438
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "4444"
+   },
+   "taille_sortie": 1854
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "7777"
+   },
+   "taille_sortie": 1697
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "xmrig"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "miner"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "query": "iptables"
+   },
+   "taille_sortie": 636
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "pool"
+   },
+   "taille_sortie": 849
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "pool",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 754
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "query": "nanopool",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "ethermine"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "minexmr"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "outgoing"
+   },
+   "taille_sortie": 925
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "connect"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "connect"
+   },
+   "taille_sortie": 998
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "mail",
+    "limit": 10,
+    "query": "3333"
+   },
+   "taille_sortie": 628
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "mail",
+    "limit": 5,
+    "query": "pool"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "xmrig"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 96520,
+ "jetons_sortie": 1404,
+ "cout_reel": 0.015219,
+ "secondes": 105.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

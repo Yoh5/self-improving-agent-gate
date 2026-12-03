@@ -1,0 +1,144 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022-01-21 the DNS server logged a large number of queries for random-looking subdomains (e.g., 3x6-.596-.IunWTzebVlyAhhHj*...customers_2017.xlsx.email-19.kennedy-mendoza.info) under the domain kennedy-mendoza.info, indicating a burst of such DNS activity.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32756"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 12,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "example.com",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".com",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-24 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "davey",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 715
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cloudshare",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "davey.com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"davey.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:33221",
+    "before": 0,
+    "after": 2
+   },
+   "taille_sortie": 565
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "kennedy-mendoza.info",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 1685
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022-01-21 the DNS server logged a large number of queries for random-looking subdomains (e.g., 3x6-.596-.IunWTzebVlyAhhHj*...customers_2017.xlsx.email-19.kennedy-mendoza.info) under the domain kennedy-mendoza.info, indicating a burst of such DNS activity.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32756"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 40188,
+ "jetons_sortie": 1280,
+ "cout_reel": 0.002481,
+ "secondes": 21.8,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

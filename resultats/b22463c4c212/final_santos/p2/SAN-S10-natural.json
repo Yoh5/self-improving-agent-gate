@@ -1,0 +1,52 @@
+{
+ "question": "SAN-S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "A successful su command was executed by www-data to become user gmorgan on Jan 17 2022 at 11:58:17.",
+  "evidence": [
+   "intranet_server/logs/auth.log:185",
+   "intranet_server/logs/auth.log:186"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 2,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"su\" \"www-data\"",
+    "limit": 20
+   },
+   "taille_sortie": 322
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "A successful su command was executed by www-data to become user gmorgan on Jan 17 2022 at 11:58:17.",
+    "evidence": [
+     "intranet_server/logs/auth.log:185",
+     "intranet_server/logs/auth.log:186"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 1398,
+ "jetons_sortie": 230,
+ "cout_reel": 0.000197,
+ "secondes": 2.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

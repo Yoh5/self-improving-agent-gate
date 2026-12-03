@@ -1,0 +1,116 @@
+{
+ "question": "S06-pivot",
+ "famille": "pivot",
+ "etape": "S06",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "WPScan",
+    "limit": 20
+   },
+   "taille_sortie": 3653
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"WPScan\""
+   },
+   "taille_sortie": 3653
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "wpscan"
+   },
+   "taille_sortie": 3653
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "WPScan"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "WPScan",
+    "since": "2022-01-21",
+    "until": "2022-01-24"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "wpscan",
+    "since": "2022-01-21",
+    "until": "2022-01-24"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "\"WPScan/\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 100,
+    "query": "WPScan"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 27020,
+ "jetons_sortie": 981,
+ "cout_reel": 0.004642,
+ "secondes": 28.1,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

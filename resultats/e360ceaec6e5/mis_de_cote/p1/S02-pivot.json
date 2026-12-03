@@ -1,0 +1,170 @@
+{
+ "question": "S02-pivot",
+ "famille": "pivot",
+ "etape": "S02",
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "172.19.131.174 performed reverse DNS lookups for the internal addresses 172.19.128.1, 172.19.128.2, 172.19.130.4, 172.19.130.68, 172.19.130.106, 172.19.130.244 and its own address 172.19.131.174.",
+  "evidence": [
+   "inet-firewall/logs/dnsmasq.log:218413",
+   "inet-firewall/logs/dnsmasq.log:218429",
+   "inet-firewall/logs/dnsmasq.log:218431",
+   "inet-firewall/logs/dnsmasq.log:218434",
+   "inet-firewall/logs/dnsmasq.log:218436",
+   "inet-firewall/logs/dnsmasq.log:218445",
+   "inet-firewall/logs/dnsmasq.log:218447"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"174.131.19.172.in-addr.arpa\"",
+    "limit": 20
+   },
+   "taille_sortie": 3279
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "query\\[PTR\\]",
+    "host": "inet-firewall",
+    "since": "2022-01-01",
+    "until": "2022-01-31"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 50,
+    "query": "PTR from 172.19.131.174"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 50,
+    "query": "\"PTR\" \"172.19.131.174\""
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 100,
+    "query": "\"PTR\" \"172.19.131.174\"",
+    "since": "2022-01-24 03:37:04"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 200,
+    "query": "\"19.172.in-addr.arpa\""
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-firewall/logs/dnsmasq.log:218413",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 149
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-firewall/logs/dnsmasq.log:218429",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 149
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-firewall/logs/dnsmasq.log:218431",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 149
+  },
+  {
+   "outil": "read",
+   "args": {
+    "before": 0,
+    "key": "inet-firewall/logs/dnsmasq.log:218434",
+    "after": 0
+   },
+   "taille_sortie": 150
+  },
+  {
+   "outil": "read",
+   "args": {
+    "before": 0,
+    "key": "inet-firewall/logs/dnsmasq.log:218436",
+    "after": 0
+   },
+   "taille_sortie": 151
+  },
+  {
+   "outil": "read",
+   "args": {
+    "before": 0,
+    "key": "inet-firewall/logs/dnsmasq.log:218445",
+    "after": 0
+   },
+   "taille_sortie": 151
+  },
+  {
+   "outil": "read",
+   "args": {
+    "before": 0,
+    "key": "inet-firewall/logs/dnsmasq.log:218447",
+    "after": 0
+   },
+   "taille_sortie": 151
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "172.19.131.174 performed reverse DNS lookups for the internal addresses 172.19.128.1, 172.19.128.2, 172.19.130.4, 172.19.130.68, 172.19.130.106, 172.19.130.244 and its own address 172.19.131.174.",
+    "evidence": [
+     "inet-firewall/logs/dnsmasq.log:218413",
+     "inet-firewall/logs/dnsmasq.log:218429",
+     "inet-firewall/logs/dnsmasq.log:218431",
+     "inet-firewall/logs/dnsmasq.log:218434",
+     "inet-firewall/logs/dnsmasq.log:218436",
+     "inet-firewall/logs/dnsmasq.log:218445",
+     "inet-firewall/logs/dnsmasq.log:218447"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 98261,
+ "jetons_sortie": 2462,
+ "cout_reel": 0.016216,
+ "secondes": 22.4,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 6,
+  "inventees": 0,
+  "precision": 0.8571428571428571
+ }
+}

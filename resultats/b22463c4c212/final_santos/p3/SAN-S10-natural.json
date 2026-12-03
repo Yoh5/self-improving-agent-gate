@@ -1,0 +1,101 @@
+{
+ "question": "SAN-S10-natural",
+ "famille": "natural",
+ "etape": "S10",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On Jan 17 at 11:58:17, user www-data successfully used su to become user gmorgan.",
+  "evidence": [
+   "intranet_server/logs/auth.log:185",
+   "intranet_server/logs/auth.log:186",
+   "intranet_server/logs/auth.log:187"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "su www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su AND www-data",
+    "limit": 20
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "su",
+    "by": "file"
+   },
+   "taille_sortie": 278
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:1",
+    "before": 0,
+    "after": 20
+   },
+   "taille_sortie": 3355
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 1638
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On Jan 17 at 11:58:17, user www-data successfully used su to become user gmorgan.",
+    "evidence": [
+     "intranet_server/logs/auth.log:185",
+     "intranet_server/logs/auth.log:186",
+     "intranet_server/logs/auth.log:187"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 20896,
+ "jetons_sortie": 523,
+ "cout_reel": 0.000742,
+ "secondes": 15.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 3,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

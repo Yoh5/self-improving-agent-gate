@@ -1,0 +1,120 @@
+{
+ "question": "SAN-S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show a large number of 404 responses indicative of a Dirb‑style scan on the intranet web site.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1267
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1267
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 1267
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" 404",
+    "host": "cloud_share",
+    "limit": 5
+   },
+   "taille_sortie": 1206
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" 404",
+    "host": "cloud_share",
+    "since": "2022-01-17 11:20:00",
+    "until": "2022-01-17 11:25:00",
+    "limit": 20
+   },
+   "taille_sortie": 1206
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": " 404 ",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 146
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" 404",
+    "host": "hayes_mail",
+    "limit": 5
+   },
+   "taille_sortie": 1944
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\" 404 \"",
+    "host": "hayes_mail",
+    "limit": 5
+   },
+   "taille_sortie": 1944
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show a large number of 404 responses indicative of a Dirb‑style scan on the intranet web site.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 43859,
+ "jetons_sortie": 952,
+ "cout_reel": 0.002431,
+ "secondes": 38.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

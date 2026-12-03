@@ -1,0 +1,228 @@
+{
+ "question": "S09-pivot",
+ "famille": "pivot",
+ "etape": "S09",
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not contain any entries indicating sustained maximum CPU usage on intranet-server on January 24.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "file",
+    "host": "intranet-server"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "load",
+    "by": "file",
+    "host": "intranet-server"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\"",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "CPU",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "cpu",
+    "by": "file",
+    "host": "intranet_server"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "*",
+    "by": "host"
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "Jan",
+    "by": "host"
+   },
+   "taille_sortie": 185
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"load average\"",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "load:",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 27
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "top",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 273
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "metrics",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "%cpu",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "cpu:",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\"",
+    "limit": 5
+   },
+   "taille_sortie": 937
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "usage",
+    "host": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 541
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "monitor",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 277
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CPU0",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server/logs/",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 3646
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not contain any entries indicating sustained maximum CPU usage on intranet-server on January 24.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 160625,
+ "jetons_sortie": 1576,
+ "cout_reel": 0.005187,
+ "secondes": 45.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

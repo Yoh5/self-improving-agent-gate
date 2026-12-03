@@ -1,0 +1,299 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "b4badf5834dacc3a975e264277aa143f305ee5b3a4c3b3944748255143278e9d",
+ "modele": "anthropic/claude-haiku-5.5",
+ "rendu": {
+  "found": true,
+  "answer": "The DNS log shows a sustained stream of random-looking, very long labelled queries (e.g. \"3x6-.596-.….customers_2017.xlsx.email-19.kennedy-mendoza.info\") from internal host 192.168.230.4 (smith.russellmitchell.com), starting 2022-01-21 00:00:09 and running steadily through 2022-01-24 (about 1,250 per hour, not a short burst). Caveat: the suffix is kennedy-mendoza.info, not russellmitchell.com, so this is not a random-name flood under our own domain. It looks like DNS tunnelling/exfiltration out of 192.168.230.4 and should be investigated as such. I did not find random-looking names under russellmitchell.com.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32755",
+   "inet-dns/logs/dnsmasq.log:32756",
+   "inet-dns/logs/dnsmasq.log:44669"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 30,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query",
+    "by": "host"
+   },
+   "taille_sortie": 58
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 943
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query",
+    "host": "inet-dns",
+    "limit": 15
+   },
+   "taille_sortie": 3915
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "hour"
+   },
+   "taille_sortie": 959
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query NOT clamav NOT kennedy-mendoza",
+    "host": "inet-dns",
+    "limit": 25
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query NOT clamav NOT \"kennedy-mendoza.info\"",
+    "host": "inet-dns",
+    "limit": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "domain",
+    "limit": 10
+   },
+   "taille_sortie": 276
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"customers_2017.xlsx.email-19.kennedy-mendoza.info\"",
+    "by": "host"
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"russellmitchell.com\"",
+    "by": "host"
+   },
+   "taille_sortie": 149
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"kennedy-mendoza.info\"",
+    "by": "host"
+   },
+   "taille_sortie": 38
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query AND \"russellmitchell.com\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 906
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query AND \"russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3246
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query AND \"russellmitchell.com\" AND NOT smtp",
+    "host": "inet-dns",
+    "since": "2022-01-24 08:00:00",
+    "until": "2022-01-24 10:00:00",
+    "limit": 40
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query AND \"russellmitchell.com\"",
+    "host": "inet-dns",
+    "since": "2022-01-24 08:00:00",
+    "until": "2022-01-24 10:00:00",
+    "limit": 40
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\" NOT smtp",
+    "host": "inet-dns",
+    "limit": 40
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"russellmitchell.com\" AND NXDOMAIN",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"russellmitchell.com\" AND (TXT OR NULL OR NXDOMAIN)",
+    "by": "host"
+   },
+   "taille_sortie": 66
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\" AND (TXT OR NULL)",
+    "limit": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query NOT smtp NOT clamav NOT \"kennedy-mendoza.info\" NOT akamaiedge",
+    "by": "file",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\" NOT smtp NOT morris NOT davey NOT smith",
+    "host": "inet-dns",
+    "limit": 30
+   },
+   "taille_sortie": 164
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"russellmitchell.com\" NOT smtp NOT morris NOT davey NOT smith NOT dns",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"russellmitchell.com\"",
+    "by": "file",
+    "host": "inet-firewall"
+   },
+   "taille_sortie": 38
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query AND \"russellmitchell.com\"",
+    "by": "hour",
+    "host": "inet-firewall"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query NOT smtp NOT akamaiedge NOT clamav NOT ubuntu NOT \"kennedy-mendoza.info\"",
+    "host": "inet-firewall",
+    "limit": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query NOT \"192.168.230.4\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3015
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"kennedy-mendoza.info\" AND query",
+    "by": "host"
+   },
+   "taille_sortie": 38
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xlsx OR docx OR pdf OR zip",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 3331
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query AND kennedy AND NOT mendoza",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The DNS log shows a sustained stream of random-looking, very long labelled queries (e.g. \"3x6-.596-.….customers_2017.xlsx.email-19.kennedy-mendoza.info\") from internal host 192.168.230.4 (smith.russellmitchell.com), starting 2022-01-21 00:00:09 and running steadily through 2022-01-24 (about 1,250 per hour, not a short burst). Caveat: the suffix is kennedy-mendoza.info, not russellmitchell.com, so this is not a random-name flood under our own domain. It looks like DNS tunnelling/exfiltration out of 192.168.230.4 and should be investigated as such. I did not find random-looking names under russellmitchell.com.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32755",
+     "inet-dns/logs/dnsmasq.log:32756",
+     "inet-dns/logs/dnsmasq.log:44669"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 312821,
+ "jetons_sortie": 7171,
+ "cout_reel": 0.034868,
+ "secondes": 143.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

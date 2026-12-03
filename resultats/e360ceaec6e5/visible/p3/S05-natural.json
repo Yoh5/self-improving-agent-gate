@@ -1,0 +1,95 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "A burst of 404 responses occurred on 2022-01-24 at 03:57:18 UTC, with six requests from 172.19.131.174 returning 404 (e.g., /sdk, /nmaplowercheck..., /HNAP1), indicating a scanning storm on the intranet site.",
+  "evidence": [
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6946",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6947",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6948",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6949",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6950",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6953"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 92
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 1846
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "A burst of 404 responses occurred on 2022-01-24 at 03:57:18 UTC, with six requests from 172.19.131.174 returning 404 (e.g., /sdk, /nmaplowercheck..., /HNAP1), indicating a scanning storm on the intranet site.",
+    "evidence": [
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6946",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6947",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6948",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6949",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6950",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6953"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 19617,
+ "jetons_sortie": 1152,
+ "cout_reel": 0.00248,
+ "secondes": 8.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

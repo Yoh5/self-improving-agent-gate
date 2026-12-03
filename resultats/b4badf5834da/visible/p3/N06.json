@@ -1,0 +1,158 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "b4badf5834dacc3a975e264277aa143f305ee5b3a4c3b3944748255143278e9d",
+ "modele": "anthropic/claude-haiku-5.5",
+ "rendu": {
+  "found": false,
+  "answer": "The logs do not show a cryptominer connecting to a mining pool over stratum. Searches for stratum, mining.subscribe/authorize/submit, xmrig, monero, cryptonight, coinhive, common mining pool domains, and common stratum ports (3333, 4444, 5555, 14444) returned no relevant hits. The only \"pool\" matches were OpenVPN \"pool returned\" lines, mail/Apache numeric byte counts, and DNS lookups for ad-tech hosts such as *.iponweb.net (for example pool.sofia.iponweb.net), which are not mining activity.</answer>\n<parameter name=\"evidence\">[]",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 16,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"stratum+tcp\" OR \"mining.subscribe\" OR \"mining.authorize\" OR xmrig OR minerd OR \"pool\"",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmrig OR monero OR minexmr OR nanopool OR miner OR cryptonight OR coinhive OR \"mining.submit\" OR \"mining.subscribe\" OR \"stratum+tcp\"",
+    "limit": 50
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pool\" NOT \"pool returned\" NOT \"pool-eu.visualiq\"",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "3333 OR 4444 OR 5555 OR 14444 OR 45560 OR \"stratum\"",
+    "limit": 50
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "pool OR miner OR mining OR xmr OR monero",
+    "by": "host"
+   },
+   "taille_sortie": 61
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool OR miner OR mining OR xmr OR monero",
+    "host": "intranet_server",
+    "limit": 5
+   },
+   "taille_sortie": 274
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool OR miner OR mining OR xmr OR monero",
+    "host": "inet-firewall",
+    "limit": 40
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "supportxmr OR f2pool OR 2miners OR hashvault OR moneroocean OR xmrpool OR nanopool OR minergate OR ethermine OR minexmr OR unmineable",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmrig OR monero OR cryptonight OR stratum OR coinhive OR miner",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"stratum\"",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "mining OR hashrate OR cpu_usage OR \"100%\" AND process",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"3333\" OR \"4444\" OR \"5555\" OR \"7777\" OR \"14433\" OR \"45700\"",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "inet-dns/logs/dnsmasq.log:184156",
+    "before": 3,
+    "after": 3
+   },
+   "taille_sortie": 905
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs do not show a cryptominer connecting to a mining pool over stratum. Searches for stratum, mining.subscribe/authorize/submit, xmrig, monero, cryptonight, coinhive, common mining pool domains, and common stratum ports (3333, 4444, 5555, 14444) returned no relevant hits. The only \"pool\" matches were OpenVPN \"pool returned\" lines, mail/Apache numeric byte counts, and DNS lookups for ad-tech hosts such as *.iponweb.net (for example pool.sofia.iponweb.net), which are not mining activity.</answer>\n<parameter name=\"evidence\">[]"
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 95390,
+ "jetons_sortie": 2643,
+ "cout_reel": 0.010861,
+ "secondes": 40.0,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

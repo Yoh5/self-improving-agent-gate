@@ -1,0 +1,195 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On 2022‑01‑21 the DNS server logged a massive burst of queries for random‑looking subdomains under the internal domain kennedy-mendoza.info, with roughly 1,200–1,300 queries per hour over many consecutive hours.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:32753",
+   "inet-dns/logs/dnsmasq.log:32754",
+   "inet-dns/logs/dnsmasq.log:32755",
+   "inet-dns/logs/dnsmasq.log:32756"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 18,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": ".com",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "cloud"
+   },
+   "taille_sortie": 873
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "cloudshare"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "example"
+   },
+   "taille_sortie": 708
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "local"
+   },
+   "taille_sortie": 743
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "example.com"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "\"example.com\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "\"cloudshare.org\""
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "query": "query["
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "query": "query"
+   },
+   "taille_sortie": 959
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "\".cloud\""
+   },
+   "taille_sortie": 873
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "query[A]"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "query"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "kennedy-mendoza.info"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 5,
+    "query": "\"kennedy-mendoza.info\""
+   },
+   "taille_sortie": 1685
+  },
+  {
+   "outil": "count",
+   "args": {
+    "by": "hour",
+    "query": "\"kennedy-mendoza.info\""
+   },
+   "taille_sortie": 959
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On 2022‑01‑21 the DNS server logged a massive burst of queries for random‑looking subdomains under the internal domain kennedy-mendoza.info, with roughly 1,200–1,300 queries per hour over many consecutive hours.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:32753",
+     "inet-dns/logs/dnsmasq.log:32754",
+     "inet-dns/logs/dnsmasq.log:32755",
+     "inet-dns/logs/dnsmasq.log:32756"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 100804,
+ "jetons_sortie": 2078,
+ "cout_reel": 0.016327,
+ "secondes": 18.3,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

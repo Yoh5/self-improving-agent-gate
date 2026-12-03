@@ -1,0 +1,230 @@
+{
+ "question": "S06-pivot",
+ "famille": "pivot",
+ "etape": "S06",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 24,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "WPScan",
+    "limit": 20
+   },
+   "taille_sortie": 3653
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "WPScan",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"WPScan\"",
+    "limit": 20
+   },
+   "taille_sortie": 3653
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "WPSCAN"
+   },
+   "taille_sortie": 3653
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "waf"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "WPScan"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "WPScan"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "modsec"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/audit/audit.log:1",
+    "before": 0,
+    "after": 5
+   },
+   "taille_sortie": 1416
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "rule"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "ModSecurity"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/apache2/other_vhosts_access.log.1:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 308
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "cloud_share/logs/apache2/other_vhosts_access.log.1:100",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 373
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 5,
+    "query": "GET"
+   },
+   "taille_sortie": 1660
+  },
+  {
+   "outil": "count",
+   "args": {
+    "host": "cloud_share",
+    "by": "file",
+    "query": "GET"
+   },
+   "taille_sortie": 231
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "since": "2022-01-22 00:00:00",
+    "limit": 5,
+    "query": "GET"
+   },
+   "taille_sortie": 1976
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 100,
+    "query": "WPScan"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "User-Agent"
+   },
+   "taille_sortie": 28
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "User"
+   },
+   "taille_sortie": 1160
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "limit": 20,
+    "query": "WPScan"
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "inet-dns",
+    "limit": 20,
+    "query": "WPScan"
+   },
+   "taille_sortie": 1154
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 120901,
+ "jetons_sortie": 2013,
+ "cout_reel": 0.019343,
+ "secondes": 22.0,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

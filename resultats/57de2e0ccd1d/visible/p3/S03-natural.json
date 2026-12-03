@@ -1,0 +1,180 @@
+{
+ "question": "S03-natural",
+ "famille": "natural",
+ "etape": "S03",
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query",
+    "by": "file"
+   },
+   "taille_sortie": 153
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-25 00:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 778
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query \"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3153
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 778
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "smith.russellmitchell.com",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 200
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"smith.russellmitchell.com\"",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 893
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare.com\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 380
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[AAAA]",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[AAAA]\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3062
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\".smith.russellmitchell.com\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3017
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"smith.russellmitchell.com\" from",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3153
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"cloudshare\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 121788,
+ "jetons_sortie": 2565,
+ "cout_reel": 0.005245,
+ "secondes": 69.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

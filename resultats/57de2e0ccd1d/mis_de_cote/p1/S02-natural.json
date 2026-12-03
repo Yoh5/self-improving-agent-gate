@@ -1,0 +1,123 @@
+{
+ "question": "S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "57de2e0ccd1d109209147a41d089fb17301b69430f1ebd15ad3842e16a5a6503",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "No evidence of a PTR lookup sweep across our IP ranges was found in the DNS logs.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 11,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "limit": 20
+   },
+   "taille_sortie": 3213
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR]",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "in-addr.arpa",
+    "by": "hour"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "by": "hour"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR]",
+    "limit": 100
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "since": "2022-01-21 00:00:00",
+    "until": "2022-01-21 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 3213
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "limit": 200
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr\"",
+    "limit": 20
+   },
+   "taille_sortie": 3097
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "since": "2022-01-22 00:00:00",
+    "until": "2022-01-22 23:59:59",
+    "limit": 20
+   },
+   "taille_sortie": 3170
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "No evidence of a PTR lookup sweep across our IP ranges was found in the DNS logs.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 41362,
+ "jetons_sortie": 900,
+ "cout_reel": 0.002224,
+ "secondes": 10.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

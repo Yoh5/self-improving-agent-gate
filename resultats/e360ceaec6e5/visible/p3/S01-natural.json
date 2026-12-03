@@ -1,0 +1,187 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were logged on the morning of Jan 24, with connections from jhall (192.168.230.165) starting at 00:33 and additional sessions (e.g., 192.168.230.122) through early morning.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4268",
+   "vpn/logs/openvpn.log:4269",
+   "vpn/logs/openvpn.log:4289",
+   "vpn/logs/openvpn.log:4290",
+   "vpn/logs/openvpn.log:4332",
+   "vpn/logs/openvpn.log:4337"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 17,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "limit": 20
+   },
+   "taille_sortie": 2897
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "openvpn"
+   },
+   "taille_sortie": 3806
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "2022-01-24",
+    "host": "vpn"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "\"Jan 24\""
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "list_sources",
+   "args": {
+    "host": "vpn"
+   },
+   "taille_sortie": 71
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "query": "openvpn.log"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "TLS"
+   },
+   "taille_sortie": 3871
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 5,
+    "host": "vpn",
+    "query": "openvpn.log.1"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "\"Jan 24\""
+   },
+   "taille_sortie": 2808
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "openvpn"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "openvpn"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "host": "vpn",
+    "query": "client"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "host": "vpn",
+    "query": "\"VERIFY OK\"",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00"
+   },
+   "taille_sortie": 1877
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 10,
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "query": "\"TLS: soft reset\""
+   },
+   "taille_sortie": 1640
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were logged on the morning of Jan 24, with connections from jhall (192.168.230.165) starting at 00:33 and additional sessions (e.g., 192.168.230.122) through early morning.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4268",
+     "vpn/logs/openvpn.log:4269",
+     "vpn/logs/openvpn.log:4289",
+     "vpn/logs/openvpn.log:4290",
+     "vpn/logs/openvpn.log:4332",
+     "vpn/logs/openvpn.log:4337"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 166454,
+ "jetons_sortie": 1781,
+ "cout_reel": 0.025592,
+ "secondes": 20.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 0.3333333333333333
+ }
+}

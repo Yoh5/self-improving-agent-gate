@@ -1,0 +1,105 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "At 2022-01-24 03:57:18 the Apache access log recorded multiple 404 responses (POST /sdk, GET /nmaplowercheck..., GET /HNAP1) from the same internal IP (172.19.131.174) with the Nmap Scripting Engine user‑agent, indicating a rapid 404 storm likely from an automated scanner.",
+  "evidence": [
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6946",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6947",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6948",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6949",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6950",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6953"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404 \"GET\" \"cloud.dmz\"",
+    "host": "cloud_share",
+    "limit": 50
+   },
+   "taille_sortie": 1250
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share",
+    "filter": "apache2"
+   },
+   "taille_sortie": 66
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 100
+   },
+   "taille_sortie": 1846
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "At 2022-01-24 03:57:18 the Apache access log recorded multiple 404 responses (POST /sdk, GET /nmaplowercheck..., GET /HNAP1) from the same internal IP (172.19.131.174) with the Nmap Scripting Engine user‑agent, indicating a rapid 404 storm likely from an automated scanner.",
+    "evidence": [
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6946",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6947",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6948",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6949",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6950",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6953"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 25546,
+ "jetons_sortie": 1362,
+ "cout_reel": 0.003236,
+ "secondes": 10.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

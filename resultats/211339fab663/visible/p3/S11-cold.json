@@ -1,0 +1,50 @@
+{
+ "question": "S11-cold",
+ "famille": "cold",
+ "etape": "S11",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "User jhall escalated to administrator (root) via sudo and read the /etc/shadow file containing password hashes.",
+  "evidence": [
+   "intranet_server/logs/auth.log:150"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 2,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "shadow",
+    "limit": 5
+   },
+   "taille_sortie": 1224
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "User jhall escalated to administrator (root) via sudo and read the /etc/shadow file containing password hashes.",
+    "evidence": [
+     "intranet_server/logs/auth.log:150"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 1869,
+ "jetons_sortie": 286,
+ "cout_reel": 0.000221,
+ "secondes": 2.6,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 1,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "question": "SAN-S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "On the morning of Jan 17 the VPN server logged new client sessions: 08:15:21 (user apierce from 10.229.1.138), 08:17:02 (user sfitzgerald from 10.229.3.237), 10:08:26 (user sfitzgerald from 10.229.3.237), 10:10:54 (user sfitzgerald from 10.229.3.237), and 11:15:00 (user gmorgan from 10.229.2.216).",
+  "evidence": [
+   "vpn/logs/openvpn.log:4496",
+   "vpn/logs/openvpn.log:4524",
+   "vpn/logs/openvpn.log:4659",
+   "vpn/logs/openvpn.log:4708",
+   "vpn/logs/openvpn.log:4803"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn OR openvpn OR \"client\"",
+    "since": "2022-01-17 00:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3296
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"OpenVPN\" \"client\" \"connected\" OR \"peer\"",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2751
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"OpenVPN\" \"client\" \"connected\"",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"peer connection\"",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 848
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "On the morning of Jan 17 the VPN server logged new client sessions: 08:15:21 (user apierce from 10.229.1.138), 08:17:02 (user sfitzgerald from 10.229.3.237), 10:08:26 (user sfitzgerald from 10.229.3.237), 10:10:54 (user sfitzgerald from 10.229.3.237), and 11:15:00 (user gmorgan from 10.229.2.216).",
+    "evidence": [
+     "vpn/logs/openvpn.log:4496",
+     "vpn/logs/openvpn.log:4524",
+     "vpn/logs/openvpn.log:4659",
+     "vpn/logs/openvpn.log:4708",
+     "vpn/logs/openvpn.log:4803"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 23354,
+ "jetons_sortie": 964,
+ "cout_reel": 0.002775,
+ "secondes": 20.1,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 0.2
+ }
+}

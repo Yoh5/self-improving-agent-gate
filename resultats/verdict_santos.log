@@ -1,0 +1,31 @@
+  évaluation 1d27f0ff0e19 : 144 enquêtes jouées, dépense cumulée 0.453 $
+  évaluation b22463c4c212 : 144 enquêtes jouées, dépense cumulée 1.389 $
+{
+ "v0": {
+  "n": 144,
+  "justes": 70,
+  "justes_etapes": 37,
+  "fausses_alertes": 0,
+  "inventees": 0,
+  "jetons_moyens": 38448
+ },
+ "v1": {
+  "n": 144,
+  "justes": 72,
+  "justes_etapes": 38,
+  "fausses_alertes": 0,
+  "inventees": 1,
+  "jetons_moyens": 66281
+ },
+ "version_finale": "v1",
+ "ecart": 2,
+ "ic95": [
+  -7,
+  11
+ ],
+ "ratio_jetons": 1.724,
+ "h1": "réfutée",
+ "h4": "réfutée",
+ "depense": 1.389
+}
+fin code=0

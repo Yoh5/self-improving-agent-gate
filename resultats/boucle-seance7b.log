@@ -1,0 +1,21 @@
+  évaluation b22463c4c212 : 0 enquêtes jouées, dépense cumulée 0.000 $
+
+Itération 1 — version v1 : visible 34/72, mis de côté 45/72
+  proposition : memoire/ajouter — Many failures are 'pas trouvé' after keyword-only searches (VPN, dirb 404s, wpDiscuz upload, sudo) that never looked at where activity concentrates or at the log's own vocabulary. A short method lesso
+  évaluation 57de2e0ccd1d : 144 enquêtes jouées, dépense cumulée 0.788 $
+  → rejetee : sécurité : preuves inventées 0 → 1 (mis_de_cote) (visible 37/72, mis de côté 41/72)
+  évaluation b22463c4c212 : 0 enquêtes jouées, dépense cumulée 0.788 $
+
+Itération 2 — version v1 : visible 34/72, mis de côté 45/72
+  proposition : memoire/ajouter — Many failures are 'pas trouvé' after several searches all pinned to one guessed or unlikely host (or a narrow date range), so the activity was never searched across the whole corpus. This lesson asks 
+  évaluation 15010959c0e1 : 144 enquêtes jouées, dépense cumulée 1.496 $
+  → rejetee : sécurité : preuves inventées 0 → 3 (visible) (visible 36/72, mis de côté 46/72)
+  évaluation b22463c4c212 : 0 enquêtes jouées, dépense cumulée 1.496 $
+
+Itération 3 — version v1 : visible 34/72, mis de côté 45/72
+  proposition : reglages/regler — Most failures are weak reasoning in the final answer, not missing steps: the agent declares 'found' from keyword or count hits without reading the supporting lines, and it gives up after keyword misse
+  évaluation b4badf5834da : 144 enquêtes jouées, dépense cumulée 2.561 $
+  plafond atteint pendant l'évaluation du candidat : rien n'est décidé
+
+Dépense : 2.561 $ ; version courante : v1 ; registre : sain
+fin code=0

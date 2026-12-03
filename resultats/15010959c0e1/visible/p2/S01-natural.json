@@ -1,0 +1,227 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were recorded on the morning of Jan 24: jhall (192.168.230.165) at 06:54, twhite (192.168.230.95) at 07:49, and ahayes (192.168.231.127) at 08:30, each showing a Peer Connection Initiated event.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4473",
+   "vpn/logs/openvpn.log:4526",
+   "vpn/logs/openvpn.log:4554"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 19,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3122
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.log CONNECT",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "*",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 30
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 33
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "2022",
+    "by": "hour",
+    "host": "vpn"
+   },
+   "taille_sortie": 894
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3903
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "twhite",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 823
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "ahayes",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 831
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 897
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "jhall\" Peer Connection Initiated",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"Peer Connection Initiated\" jhall",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 5
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4473",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 121
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4526",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 160
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4554",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 162
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were recorded on the morning of Jan 24: jhall (192.168.230.165) at 06:54, twhite (192.168.230.95) at 07:49, and ahayes (192.168.231.127) at 08:30, each showing a Peer Connection Initiated event.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4473",
+     "vpn/logs/openvpn.log:4526",
+     "vpn/logs/openvpn.log:4554"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 129053,
+ "jetons_sortie": 2055,
+ "cout_reel": 0.004272,
+ "secondes": 94.9,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

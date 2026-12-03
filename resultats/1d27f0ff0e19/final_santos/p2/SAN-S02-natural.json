@@ -1,0 +1,117 @@
+{
+ "question": "SAN-S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. The DNS logs show a large number of PTR queries (9697 matches) originating from 10.229.2.25, querying many reverse‑lookup names such as 4.0.229.10.in-addr.arpa, 182.1.229.10.in-addr.arpa and 23.0.229.10.in-addr.arpa, indicating a sweep of the internal IP range.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:38225",
+   "inet-dns/logs/dnsmasq.log:38345",
+   "inet-dns/logs/dnsmasq.log:108159"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 9,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "file",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 32
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 798
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "host": "inet-dns",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "since": "2022-01-15 00:00:00",
+    "until": "2022-01-15 23:59:59",
+    "limit": 5
+   },
+   "taille_sortie": 800
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query\\[PTR\\] 1.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] 1.",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 798
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. The DNS logs show a large number of PTR queries (9697 matches) originating from 10.229.2.25, querying many reverse‑lookup names such as 4.0.229.10.in-addr.arpa, 182.1.229.10.in-addr.arpa and 23.0.229.10.in-addr.arpa, indicating a sweep of the internal IP range.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:38225",
+     "inet-dns/logs/dnsmasq.log:38345",
+     "inet-dns/logs/dnsmasq.log:108159"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 28227,
+ "jetons_sortie": 1048,
+ "cout_reel": 0.001755,
+ "secondes": 20.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 3,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

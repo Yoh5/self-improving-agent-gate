@@ -1,0 +1,140 @@
+{
+ "question": "SAN-S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The account gmorgan was accessed via a successful su performed by the www-data account.",
+  "evidence": [
+   "intranet_server/logs/auth.log:185",
+   "intranet_server/logs/auth.log:186"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 13,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "limit": 20
+   },
+   "taille_sortie": 2952
+  },
+  {
+   "outil": "search",
+   "args": {
+    "host": "cloud_share",
+    "query": "gmorgan sudo",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan.*sudo",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "gmorgan AND sudo"
+   },
+   "taille_sortie": 1061
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "su:.*gmorgan"
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "session opened for user gmorgan"
+   },
+   "taille_sortie": 1166
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "uid=33"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "\"uid=33\""
+   },
+   "taille_sortie": 1332
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "uid=33"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "uid 33"
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "intranet_server/logs/auth.log:187",
+    "before": 3,
+    "after": 3
+   },
+   "taille_sortie": 1121
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The account gmorgan was accessed via a successful su performed by the www-data account.",
+    "evidence": [
+     "intranet_server/logs/auth.log:185",
+     "intranet_server/logs/auth.log:186"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 58235,
+ "jetons_sortie": 1094,
+ "cout_reel": 0.009392,
+ "secondes": 19.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

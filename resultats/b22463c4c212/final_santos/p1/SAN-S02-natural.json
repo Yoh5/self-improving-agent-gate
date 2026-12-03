@@ -1,0 +1,102 @@
+{
+ "question": "SAN-S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 8,
+ "trace": [
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "file"
+   },
+   "taille_sortie": 70
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3089
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "hour"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "host": "inet-dns",
+    "limit": 20,
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-15 00:00:00"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3089
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3023
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 26230,
+ "jetons_sortie": 960,
+ "cout_reel": 0.001952,
+ "secondes": 24.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "question": "SAN-S10-pivot",
+ "famille": "pivot",
+ "etape": "S10",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "The user www-data switched to the account gmorgan (su) on the intranet_server host.",
+  "evidence": [
+   "intranet_server/logs/auth.log:185",
+   "intranet_server/logs/auth.log:186"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "limit": 20
+   },
+   "taille_sortie": 2952
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:.*gmorgan",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "limit": 20,
+    "query": "gmorgan sudo"
+   },
+   "taille_sortie": 1061
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "su:.*gmorgan",
+    "limit": 20
+   },
+   "taille_sortie": 25
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"session opened for user gmorgan\"",
+    "limit": 20
+   },
+   "taille_sortie": 1015
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "uid=33",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"uid=33\"",
+    "limit": 20
+   },
+   "taille_sortie": 1332
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "uid=33 exe",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"uid=33\" exe",
+    "limit": 20
+   },
+   "taille_sortie": 1147
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\"",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"uid=33\" intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 201
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"www-data\" intranet_server",
+    "limit": 20
+   },
+   "taille_sortie": 322
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "The user www-data switched to the account gmorgan (su) on the intranet_server host.",
+    "evidence": [
+     "intranet_server/logs/auth.log:185",
+     "intranet_server/logs/auth.log:186"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 72106,
+ "jetons_sortie": 1080,
+ "cout_reel": 0.003962,
+ "secondes": 32.8,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 2,
+  "vraies": 2,
+  "inventees": 0,
+  "precision": 1.0
+ }
+}

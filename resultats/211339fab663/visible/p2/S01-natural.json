@@ -1,0 +1,141 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were recorded on the morning of Jan 24, with connections at 06:54, 07:48, 07:49, 08:30, 08:42, 08:47, 08:51, 09:37, 09:44 and 09:49 UTC.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4467",
+   "vpn/logs/openvpn.log:4488",
+   "vpn/logs/openvpn.log:4509",
+   "vpn/logs/openvpn.log:4537",
+   "vpn/logs/openvpn.log:4565",
+   "vpn/logs/openvpn.log:4586",
+   "vpn/logs/openvpn.log:4607",
+   "vpn/logs/openvpn.log:4637",
+   "vpn/logs/openvpn.log:4658",
+   "vpn/logs/openvpn.log:4679"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 10,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "vpn",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3205
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4467",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 231
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn.log",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 50
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4488",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 231
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK\"",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3714
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4509",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 224
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "vpn/logs/openvpn.log:4537",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 225
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were recorded on the morning of Jan 24, with connections at 06:54, 07:48, 07:49, 08:30, 08:42, 08:47, 08:51, 09:37, 09:44 and 09:49 UTC.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4467",
+     "vpn/logs/openvpn.log:4488",
+     "vpn/logs/openvpn.log:4509",
+     "vpn/logs/openvpn.log:4537",
+     "vpn/logs/openvpn.log:4565",
+     "vpn/logs/openvpn.log:4586",
+     "vpn/logs/openvpn.log:4607",
+     "vpn/logs/openvpn.log:4637",
+     "vpn/logs/openvpn.log:4658",
+     "vpn/logs/openvpn.log:4679"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 41317,
+ "jetons_sortie": 2030,
+ "cout_reel": 0.005187,
+ "secondes": 23.8,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 10,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

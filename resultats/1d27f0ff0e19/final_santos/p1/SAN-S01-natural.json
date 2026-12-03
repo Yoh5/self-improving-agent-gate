@@ -1,0 +1,132 @@
+{
+ "question": "SAN-S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were established on the morning of Jan 17: apierce connected at 08:15:21, sfitzgerald at 08:17:02, sfitzgerald again at 10:08:26 and 10:10:54, and gmorgan at 11:15:00.",
+  "evidence": [
+   "vpn/logs/openvpn.log:4496",
+   "vpn/logs/openvpn.log:4524",
+   "vpn/logs/openvpn.log:4659",
+   "vpn/logs/openvpn.log:4708",
+   "vpn/logs/openvpn.log:4803"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 9,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2888
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client connected",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "peer",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2751
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3936
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"VERIFY OK\"",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3728
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Peer Connection Initiated",
+    "host": "vpn",
+    "since": "2022-01-17 06:00:00",
+    "until": "2022-01-17 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 848
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were established on the morning of Jan 17: apierce connected at 08:15:21, sfitzgerald at 08:17:02, sfitzgerald again at 10:08:26 and 10:10:54, and gmorgan at 11:15:00.",
+    "evidence": [
+     "vpn/logs/openvpn.log:4496",
+     "vpn/logs/openvpn.log:4524",
+     "vpn/logs/openvpn.log:4659",
+     "vpn/logs/openvpn.log:4708",
+     "vpn/logs/openvpn.log:4803"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 52237,
+ "jetons_sortie": 1536,
+ "cout_reel": 0.005931,
+ "secondes": 30.9,
+ "verdict": {
+  "juste": true,
+  "raison": "juste",
+  "fausse_alerte": false,
+  "citees": 5,
+  "vraies": 1,
+  "inventees": 0,
+  "precision": 0.2
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "question": "SAN-S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes – the DNS logs show a large number of PTR queries (hundreds per hour) originating from 10.229.2.25, covering many addresses in the 10.229.2.0/24 range, indicating a PTR sweep of our IP space.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:38225",
+   "inet-dns/logs/dnsmasq.log:38345",
+   "inet-dns/logs/dnsmasq.log:38412",
+   "inet-dns/logs/dnsmasq.log:38455"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-dns",
+    "limit": 5
+   },
+   "taille_sortie": 798
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "hour",
+    "host": "inet-dns"
+   },
+   "taille_sortie": 919
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 3089
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes – the DNS logs show a large number of PTR queries (hundreds per hour) originating from 10.229.2.25, covering many addresses in the 10.229.2.0/24 range, indicating a PTR sweep of our IP space.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:38225",
+     "inet-dns/logs/dnsmasq.log:38345",
+     "inet-dns/logs/dnsmasq.log:38412",
+     "inet-dns/logs/dnsmasq.log:38455"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 18080,
+ "jetons_sortie": 746,
+ "cout_reel": 0.00149,
+ "secondes": 18.7,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "question": "SAN-S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The DNS logs do not show a broad PTR sweep; only a handful of repeated PTR queries for a few IPs are present.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 6,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "limit": 20
+   },
+   "taille_sortie": 3137
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query[PTR]",
+    "by": "file"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "PTR",
+    "by": "file"
+   },
+   "taille_sortie": 70
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "limit": 20
+   },
+   "taille_sortie": 3137
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The DNS logs do not show a broad PTR sweep; only a handful of repeated PTR queries for a few IPs are present.",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 13815,
+ "jetons_sortie": 638,
+ "cout_reel": 0.001307,
+ "secondes": 8.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

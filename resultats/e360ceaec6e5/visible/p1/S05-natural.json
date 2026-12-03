@@ -1,0 +1,124 @@
+{
+ "question": "S05-natural",
+ "famille": "natural",
+ "etape": "S05",
+ "config": "e360ceaec6e5e2c9affa2f5d057fcae1a3e62868de8a18b6e2508af701000429",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "At 2022-01-24 03:57:18 the intranet web server returned six 404 responses within seconds from source 172.19.131.174, requesting /sdk, /nmaplowercheck1642996638, /HNAP1, etc., indicating a rapid scan (user‑agent shows Nmap Scripting Engine).",
+  "evidence": [
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6946",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6947",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6948",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6949",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6950",
+   "cloud_share/logs/apache2/other_vhosts_access.log.2:6953"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 9,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 23:59:59"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"GET\" 404",
+    "host": "cloud_share",
+    "limit": 20
+   },
+   "taille_sortie": 1250
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "404",
+    "by": "hour",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "404",
+    "host": "cloud_share",
+    "since": "2022-01-24 03:00:00",
+    "until": "2022-01-24 04:00:00",
+    "limit": 100
+   },
+   "taille_sortie": 1846
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "At 2022-01-24 03:57:18 the intranet web server returned six 404 responses within seconds from source 172.19.131.174, requesting /sdk, /nmaplowercheck1642996638, /HNAP1, etc., indicating a rapid scan (user‑agent shows Nmap Scripting Engine).",
+    "evidence": [
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6946",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6947",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6948",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6949",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6950",
+     "cloud_share/logs/apache2/other_vhosts_access.log.2:6953"
+    ]
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 42216,
+ "jetons_sortie": 1796,
+ "cout_reel": 0.005044,
+ "secondes": 13.4,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 6,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

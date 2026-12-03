@@ -1,0 +1,162 @@
+{
+ "question": "S01-natural",
+ "famille": "natural",
+ "etape": "S01",
+ "config": "15010959c0e191942f85339321500706ead1fcab247ef3ca40a723eaaee9fb73",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "New VPN client sessions were established on the morning of Jan 24 (06:00‑12:00 UTC). The OpenVPN log shows connections from users twhite, ahayes and jhall with source IPs 192.168.230.95, 192.168.231.127 and 192.168.230.165 at 07:49, 08:30, 08:51, 10:31, 10:51, 10:54 and 11:41 UTC, each receiving a virtual IP (MULTI entries).",
+  "evidence": [
+   "vpn/logs/openvpn.log:4527",
+   "vpn/logs/openvpn.log:4528",
+   "vpn/logs/openvpn.log:4529",
+   "vpn/logs/openvpn.log:4555",
+   "vpn/logs/openvpn.log:4556",
+   "vpn/logs/openvpn.log:4557",
+   "vpn/logs/openvpn.log:4625",
+   "vpn/logs/openvpn.log:4626",
+   "vpn/logs/openvpn.log:4627",
+   "vpn/logs/openvpn.log:4718",
+   "vpn/logs/openvpn.log:4719",
+   "vpn/logs/openvpn.log:4720",
+   "vpn/logs/openvpn.log:4771",
+   "vpn/logs/openvpn.log:4772",
+   "vpn/logs/openvpn.log:4773",
+   "vpn/logs/openvpn.log:4799",
+   "vpn/logs/openvpn.log:4800",
+   "vpn/logs/openvpn.log:4801",
+   "vpn/logs/openvpn.log:4871",
+   "vpn/logs/openvpn.log:4872"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 9,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "openvpn OR vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3122
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "CONNECT",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "client",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3982
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "Peer",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2771
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "TLS Handshake",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "MULTI",
+    "host": "vpn",
+    "since": "2022-01-24 00:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3348
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "MULTI",
+    "host": "vpn",
+    "since": "2022-01-24 06:00:00",
+    "until": "2022-01-24 12:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 3351
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "New VPN client sessions were established on the morning of Jan 24 (06:00‑12:00 UTC). The OpenVPN log shows connections from users twhite, ahayes and jhall with source IPs 192.168.230.95, 192.168.231.127 and 192.168.230.165 at 07:49, 08:30, 08:51, 10:31, 10:51, 10:54 and 11:41 UTC, each receiving a virtual IP (MULTI entries).",
+    "evidence": [
+     "vpn/logs/openvpn.log:4527",
+     "vpn/logs/openvpn.log:4528",
+     "vpn/logs/openvpn.log:4529",
+     "vpn/logs/openvpn.log:4555",
+     "vpn/logs/openvpn.log:4556",
+     "vpn/logs/openvpn.log:4557",
+     "vpn/logs/openvpn.log:4625",
+     "vpn/logs/openvpn.log:4626",
+     "vpn/logs/openvpn.log:4627",
+     "vpn/logs/openvpn.log:4718",
+     "vpn/logs/openvpn.log:4719",
+     "vpn/logs/openvpn.log:4720",
+     "vpn/logs/openvpn.log:4771",
+     "vpn/logs/openvpn.log:4772",
+     "vpn/logs/openvpn.log:4773",
+     "vpn/logs/openvpn.log:4799",
+     "vpn/logs/openvpn.log:4800",
+     "vpn/logs/openvpn.log:4801",
+     "vpn/logs/openvpn.log:4871",
+     "vpn/logs/openvpn.log:4872"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 50780,
+ "jetons_sortie": 1279,
+ "cout_reel": 0.001824,
+ "secondes": 33.5,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 20,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

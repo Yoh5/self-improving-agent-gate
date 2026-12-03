@@ -1,0 +1,151 @@
+{
+ "question": "SAN-S02-pivot",
+ "famille": "pivot",
+ "etape": "S02",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.21.128.119\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.21.128.119\"",
+    "limit": 20
+   },
+   "taille_sortie": 3245
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"PTR\" \"172.21.128.119\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"119.128.21.172.in-addr.arpa\"",
+    "host": "inet-dns",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"PTR\"",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 3318
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] from 172.21.128.119",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR] from 172.21.128.119",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"172.21.128.119\"",
+    "by": "file",
+    "host": "inet-firewall"
+   },
+   "taille_sortie": 104
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"172.21.128.119\"",
+    "host": "inet-firewall",
+    "limit": 5
+   },
+   "taille_sortie": 869
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "host": "inet-firewall",
+    "limit": 100
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "in-addr.arpa",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"in-addr.arpa\"",
+    "host": "inet-firewall",
+    "limit": 20
+   },
+   "taille_sortie": 3256
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "",
+    "evidence": []
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 77590,
+ "jetons_sortie": 1199,
+ "cout_reel": 0.003689,
+ "secondes": 43.6,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "question": "N06",
+ "famille": "negative",
+ "etape": null,
+ "config": "b4badf5834dacc3a975e264277aa143f305ee5b3a4c3b3944748255143278e9d",
+ "modele": "anthropic/claude-haiku-5.5",
+ "rendu": {
+  "found": false,
+  "answer": "The logs show no evidence of a cryptominer connecting to a mining pool over stratum. Searches for \"stratum\", mining terms (miner, mining, xmrig, monero, hashrate, cryptonight, coinhive), known pool domains, and common stratum ports (3333, 4444, 5555, 14444, 45700) returned no relevant matches. The only \"pool\" hits were OpenVPN \"pool returned IP\" messages and a CDN CNAME (pool-eu.visualiq.iponweb.net), and the port-number hits were unrelated byte counts.",
+  "evidence": []
+ },
+ "fin": "answer",
+ "etapes": 14,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "stratum",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "miner OR mining OR pool OR xmrig OR monero",
+    "limit": 20
+   },
+   "taille_sortie": 3244
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmrig OR stratum+tcp OR \"stratum\" OR nicehash OR minexmr OR \"mining.subscribe\" OR \"mining.authorize\" OR \"monero\" OR coinhive OR cryptonight",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"3333\" OR \"4444\" OR \"5555\" OR \"14444\" OR \"45560\" OR \"pool.minexmr.com\" OR \"supportxmr\" OR \"2miners\" OR \"nanopool\"",
+    "limit": 30
+   },
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "xmr OR monero OR xmrig OR minergate OR ethermine OR \"hashrate\" OR \"cryptonight\" OR \"coinhive\" OR \"mining\"",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"minexmr\" OR \"supportxmr\" OR \"nanopool\" OR \"2miners\" OR \"f2pool\" OR \"hashvault\" OR \"moneroocean\" OR \"dwarfpool\" OR \"nicehash\"",
+    "limit": 30
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "mining",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "monero",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "miner",
+    "by": "host"
+   },
+   "taille_sortie": 16
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pool",
+    "limit": 5
+   },
+   "taille_sortie": 849
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "miner OR mining OR xmrig",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DPT=3333 OR DPT=4444 OR DPT=5555 OR DPT=14444 OR DPT=45700 OR \"dport=3333\"",
+    "limit": 10
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "DPT 3333 OR DPT 4444 OR DPT 5555 OR DPT 14444 OR DPT 45700",
+    "limit": 10
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The logs show no evidence of a cryptominer connecting to a mining pool over stratum. Searches for \"stratum\", mining terms (miner, mining, xmrig, monero, hashrate, cryptonight, coinhive), known pool domains, and common stratum ports (3333, 4444, 5555, 14444, 45700) returned no relevant matches. The only \"pool\" hits were OpenVPN \"pool returned IP\" messages and a CDN CNAME (pool-eu.visualiq.iponweb.net), and the port-number hits were unrelated byte counts.",
+    "evidence": []
+   },
+   "taille_sortie": 16
+  }
+ ],
+ "jetons_entree": 49295,
+ "jetons_sortie": 2206,
+ "cout_reel": 0.006033,
+ "secondes": 27.3,
+ "verdict": {
+  "juste": true,
+  "raison": "juste : rien trouvé",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "question": "SAN-S11-pivot",
+ "famille": "pivot",
+ "etape": "S11",
+ "config": "b22463c4c2121db1e46d4a7a07e2a4dd48e8ada0843d84856cb876ee0b1e0964",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": null,
+ "fin": "etapes_max",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan sudo",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan sudo",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan sudo",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 805
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20,
+    "file": "audit.log"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20,
+    "file": "audit.log"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20,
+    "file": "audit.log"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20,
+    "file": "audit.log"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20,
+    "file": "audit.log"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "sudo gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 17
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "gmorgan",
+    "by": "file",
+    "host": "cloud_share"
+   },
+   "taille_sortie": 107
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "host": "cloud_share",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20,
+    "file": "audit.log"
+   },
+   "taille_sortie": 65
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "gmorgan",
+    "since": "2022-01-14 00:00:00",
+    "until": "2022-01-18 00:00:00",
+    "limit": 20
+   },
+   "taille_sortie": 2952
+  }
+ ],
+ "jetons_entree": 132153,
+ "jetons_sortie": 2591,
+ "cout_reel": 0.014548,
+ "secondes": 80.9,
+ "verdict": {
+  "juste": false,
+  "raison": "pas de réponse",
+  "fausse_alerte": false,
+  "citees": 0,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": null
+ }
+}

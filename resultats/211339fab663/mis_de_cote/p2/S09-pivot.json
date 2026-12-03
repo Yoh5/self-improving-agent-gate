@@ -1,0 +1,227 @@
+{
+ "question": "S09-pivot",
+ "famille": "pivot",
+ "etape": "S09",
+ "config": "211339fab663433111fc32aafccfdf6943e76c7578a4049f9fe2db7fc8fe88dd",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": false,
+  "answer": "The CPU usage logs for intranet-server on 2022‑01‑24 show low percentages (around 6‑7%) throughout the day, with no indication of sustained maximum (100%) usage.",
+  "evidence": [
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:500",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1500",
+   "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1900"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 23,
+ "trace": [
+  {
+   "outil": "list_sources",
+   "args": {},
+   "taille_sortie": 4019
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" CPU",
+    "limit": 5
+   },
+   "taille_sortie": 2070
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 593
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" \"pct\":1",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"pct\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\\\":0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" 0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet-server 0.9",
+    "limit": 5
+   },
+   "taille_sortie": 29
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" 0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\":1.0",
+    "limit": 5
+   },
+   "taille_sortie": 26
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct\\\":1.0",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"intranet-server\" 1.0",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "intranet server 1.0",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "1.0",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "\"1.0\"",
+    "limit": 5
+   },
+   "taille_sortie": 1204
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:500",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 595
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:2000",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 86
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"intranet-server\"",
+    "by": "file"
+   },
+   "taille_sortie": 291
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1900",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 596
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "pct 0.9",
+    "limit": 5
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "read",
+   "args": {
+    "key": "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1500",
+    "before": 0,
+    "after": 0
+   },
+   "taille_sortie": 596
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": false,
+    "answer": "The CPU usage logs for intranet-server on 2022‑01‑24 show low percentages (around 6‑7%) throughout the day, with no indication of sustained maximum (100%) usage.",
+    "evidence": [
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:500",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1500",
+     "monitoring/logs/logstash/intranet-server/2022-01-24-system.cpu.log:1900"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 109394,
+ "jetons_sortie": 2207,
+ "cout_reel": 0.003763,
+ "secondes": 44.2,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « pas trouvé »",
+  "fausse_alerte": false,
+  "citees": 4,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}

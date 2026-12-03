@@ -1,0 +1,103 @@
+{
+ "question": "SAN-S02-natural",
+ "famille": "natural",
+ "etape": "S02",
+ "config": "1d27f0ff0e19cffb18ae7db0003e39f4cc5c01ffe24b62972cc80ca3edc69d1e",
+ "modele": "openai/gpt-oss-120b",
+ "rendu": {
+  "found": true,
+  "answer": "Yes. The DNS logs show a massive PTR lookup sweep, with thousands of reverse‑lookup queries (e.g., 4.0.229.10.in-addr.arpa, 182.1.229.10.in-addr.arpa, 25.2.229.10.in-addr.arpa) issued from internal hosts such as 10.229.2.25 and 172.21.131.50.",
+  "evidence": [
+   "inet-dns/logs/dnsmasq.log:38225",
+   "inet-dns/logs/dnsmasq.log:38345",
+   "inet-dns/logs/dnsmasq.log:38347",
+   "inet-dns/logs/dnsmasq.log:38349",
+   "inet-dns/logs/dnsmasq.log:38351",
+   "inet-firewall/logs/dnsmasq.log:5199",
+   "inet-firewall/logs/dnsmasq.log:5248"
+  ]
+ },
+ "fin": "answer",
+ "etapes": 7,
+ "trace": [
+  {
+   "outil": "search",
+   "args": {
+    "query": "PTR",
+    "limit": 20
+   },
+   "taille_sortie": 3137
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "query\\[PTR\\]",
+    "by": "host"
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"query[PTR]\"",
+    "by": "host"
+   },
+   "taille_sortie": 36
+  },
+  {
+   "outil": "search",
+   "args": {
+    "query": "query[PTR] from",
+    "limit": 20
+   },
+   "taille_sortie": 34
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"query[PTR]\" AND \"from 10.229.2.25\"",
+    "by": "file"
+   },
+   "taille_sortie": 32
+  },
+  {
+   "outil": "count",
+   "args": {
+    "query": "\"query[PTR]\" AND \"from 10.229.2.25\"",
+    "by": "host"
+   },
+   "taille_sortie": 15
+  },
+  {
+   "outil": "answer",
+   "args": {
+    "found": true,
+    "answer": "Yes. The DNS logs show a massive PTR lookup sweep, with thousands of reverse‑lookup queries (e.g., 4.0.229.10.in-addr.arpa, 182.1.229.10.in-addr.arpa, 25.2.229.10.in-addr.arpa) issued from internal hosts such as 10.229.2.25 and 172.21.131.50.",
+    "evidence": [
+     "inet-dns/logs/dnsmasq.log:38225",
+     "inet-dns/logs/dnsmasq.log:38345",
+     "inet-dns/logs/dnsmasq.log:38347",
+     "inet-dns/logs/dnsmasq.log:38349",
+     "inet-dns/logs/dnsmasq.log:38351",
+     "inet-firewall/logs/dnsmasq.log:5199",
+     "inet-firewall/logs/dnsmasq.log:5248"
+    ]
+   },
+   "taille_sortie": 0,
+   "en_texte": true
+  }
+ ],
+ "jetons_entree": 15328,
+ "jetons_sortie": 1309,
+ "cout_reel": 0.001476,
+ "secondes": 19.1,
+ "verdict": {
+  "juste": false,
+  "raison": "dit « trouvé » sans vraie preuve",
+  "fausse_alerte": false,
+  "citees": 7,
+  "vraies": 0,
+  "inventees": 0,
+  "precision": 0.0
+ }
+}
