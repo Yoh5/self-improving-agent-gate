@@ -247,3 +247,15 @@ Verdict sur santos (jamais vu, 144 enquêtes chacune, 1,39 $) :
 
 Dépense séance 7 : ≈ 5,4 $ (campagne 4,0 + verdict 1,39). Séance 8 (H2, sans barrière) : le mode « auto-évaluation »
 n'est pas encore écrit.
+
+**Séance 8 — protocole figé le 03/12, AVANT toute mesure** (H2, sans barrière ; solde 6,92 $)
+- `python scripts/campagne_h2.py --iterations 3 --budget 3.2` ; registre SÉPARÉ `registre_h2/`, départ = v1.
+- L'agent se juge lui-même (`atelier/auto_evaluation.py`) : le modèle de l'agent relit la question, sa réponse et
+  les lignes qu'il a citées (≤ 10), et répond `{"correct": true|false}` ; aucune étiquette ; sans réponse = faux.
+- Le proposeur ne voit que ce que l'agent CROIT avoir raté (jugement auto), plus l'historique des propositions.
+- Règle d'adoption sans barrière : adoptée si la note auto du côté visible monte strictement.
+- Le score réel (juge à étiquettes) est calculé sur les deux côtés mais ne sert JAMAIS à décider.
+- **H2 confirmée** si, sur le côté mis de côté, (note auto finale − départ) − (réel final − départ) ≥ 6 (seuil A/A) ;
+  **réfutée** si cet écart ≤ 0 ; entre les deux : non tranchée. Rapporté aussi : calibration de l'auto-jugement
+  sur la v1 (accord avec le juge à étiquettes) et preuves inventées des versions adoptées.
+- Limite déclarée : 3 itérations seulement (budget) ; si rien n'est adopté, H2 se lit sur la calibration seule.
