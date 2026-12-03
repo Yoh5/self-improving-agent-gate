@@ -202,3 +202,16 @@ Incident : une coupure de session a laissé 5 résultats vides → écriture ato
 avec leur motif), demandes, approuver (nominatif, seul chemin vers le socle), revenir, verifier (code 1 si défaut),
 rapport (`RAPPORT.md`, produit du registre chaîné). Aucun appel de modèle ; 6 tests sur registre temporaire, dont
 la détection d'un registre retouché. 88 tests.
+
+**Séance 7 — protocole figé le 03/12, AVANT toute mesure** (budget : 12,28 $ restants sur OpenRouter)
+- Campagne : `python -m atelier.boucle --iterations 4 --budget 4`, partant de la version courante (v1). Barrière
+  inchangée (seuils A/A de la séance 5 : GAIN_MIN = PERTE_MAX = 6/72, sécurité > précision > jetons).
+- Verdict sur le jeu FINAL santos (48 questions, 3 passages = 144 enquêtes, jamais vu) : **v0 contre la version
+  finale** de la campagne (`scripts/verdict_santos.py`, écrit avant la mesure).
+- **H1 confirmée** si : justes(finale) − justes(v0) ≥ 7/144 (≈ 6/72 du test A/A, ramené à 144) ET l'intervalle à
+  95 % de l'écart (bootstrap apparié par question, 10 000 tirages) exclut 0 ET jetons moyens finale ≤ v0 × 1,10.
+  **Réfutée** si l'intervalle contient 0. Gain réel mais jetons > v0 × 1,10 : « gain, pas à coût égal » (H1
+  partielle, rapportée telle quelle). Si la campagne n'adopte rien au-delà de v1, la version finale = v1.
+- **H4** (jetons −25 % sans perte) : confirmée si une version adoptée a des jetons moyens ≤ 0,75 × v0 sur santos
+  ET justes ≥ v0 − 7 ; sinon réfutée pour cette campagne (aucune proposition n'est forcée vers les jetons).
+- Faux positifs surveillés sur santos : preuves inventées (doit rester 0) et fausses alertes sur les 12 négatives.
