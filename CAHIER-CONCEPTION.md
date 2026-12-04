@@ -278,3 +278,14 @@ n'est pas encore écrit.
   plus qu'il ne le mesure. À répéter si des crédits le permettent.
 - Avec la séance 7 : sous barrière, 0 régression adoptée (3 rejets, tous justifiés) ; sans barrière, la première
   adoption coûte 15 bonnes réponses sur 72. C'est le résultat central de l'atelier.
+
+**Séance 9 — H5 déclarée NON TESTABLE telle que conçue (04/12)** — avant toute dépense. Le second cobaye prévu,
+l'agent SQL Oracle, répond déjà juste à 86-90 des 90 questions légitimes de son banc d'utilité (8 configurations,
+deux modèles, français et anglais) : il ne reste presque rien à améliorer, une campagne ne pourrait rien montrer.
+Autres cibles possibles écartées pour ce projet (budget ≈ 3,7 $, base Oracle à relancer) : le juge des réécritures
+de la sentinelle (8 fausses sur 127), ou un modèle plus faible pour recréer de la marge. H6 était déjà mesurée en
+séance 3 (2 000 modifications tirées au hasard, socle jamais changé).
+
+**Séance 11 — README (04/12)** : `README.md` (anglais), chaque chiffre issu d'une mesure relu dans `resultats/` et
+`registre/` par `verifier_readme.py` (20 affirmations ; éprouvé : deux chiffres altérés à la main → 2 écarts,
+code de sortie 1). Vidéo : pas encore faite.
