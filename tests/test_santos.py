@@ -2,7 +2,10 @@
 import hashlib
 import re
 
+import pytest
+
 from atelier import donnees as d
+from atelier.index import INDEXES
 
 SAN = d.questions_santos()
 TEXTE = d.QUESTIONS_SANTOS.read_text("utf-8")
@@ -25,6 +28,7 @@ def test_aucun_identifiant_de_russellmitchell_ne_subsiste():
         assert x not in textes, x
 
 
+@pytest.mark.skipif(not INDEXES["santos"].exists(), reason="index santos absent (corpus AIT-LDS non fourni)")
 def test_les_identifiants_santos_sont_bien_dans_le_corpus_santos():
     """Une question pivot qui citerait un identifiant absent des journaux serait insoluble."""
     from atelier.outils import Outils

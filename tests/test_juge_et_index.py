@@ -1,10 +1,18 @@
 """Le juge et l'index, sans modèle."""
 import sqlite3
+from pathlib import Path
 
-from atelier import donnees as d
+import pytest
+
 from atelier.index import INDEX
-from atelier.juge import ambigues, juger, preuves
-from atelier.outils import Outils
+
+if not Path(INDEX).exists():
+    pytest.skip("index des journaux absent (corpus AIT-LDS non fourni) : construire data/index.sqlite",
+                allow_module_level=True)
+
+from atelier import donnees as d  # noqa: E402
+from atelier.juge import ambigues, juger, preuves  # noqa: E402
+from atelier.outils import Outils  # noqa: E402
 
 Q = {q.id: q for q in d.questions()}
 O = Outils()
