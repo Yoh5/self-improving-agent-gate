@@ -133,7 +133,7 @@ python -m atelier.cli statut        # current version
 python -m atelier.cli historique    # every decision, with its reason
 python -m atelier.cli verifier      # check the hash chain (exit code 1 if tampered)
 python -m atelier.cli rapport       # writes RAPPORT.md from the log, no model call
-python -m pytest                    # 101 tests, no model call
+python -m pytest                    # 101 tests, no model call (90 run without the AIT-LDS indexes)
 python verifier_readme.py           # check every figure of this README against resultats/
 ```
 
