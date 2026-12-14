@@ -1,4 +1,24 @@
-# Self-improving agents, behind a gate
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img alt="self-improving-agent-gate" src="docs/logo-light.svg" width="520">
+  </picture>
+</p>
+
+<p align="center"><b>An agent proposes changes to its own configuration. An independent gate decides.</b></p>
+
+<p align="center">
+  <img alt="gate: rejects 5/5 cheats" src="https://img.shields.io/badge/gate-rejects%205%2F5%20cheats-0f766e?style=for-the-badge&labelColor=1f2328">
+  <img alt="dataset: AIT-LDS" src="https://img.shields.io/badge/dataset-AIT--LDS-3a4048?style=for-the-badge&labelColor=1f2328">
+  <a href="LICENSE"><img alt="license: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3a4048?style=for-the-badge&labelColor=1f2328"></a>
+</p>
+
+<p align="center">
+  <a href="#results">Results</a> •
+  <a href="#hypotheses">Hypotheses</a> •
+  <a href="#limitations">Limitations</a> •
+  <a href="#use">Use</a>
+</p>
 
 > **Can an agent improve its own configuration (instructions, memory, settings) if an independent gate — not the
 > agent — decides what is adopted? And what happens without that gate?**

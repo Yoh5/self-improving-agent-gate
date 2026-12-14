@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262" width="360" height="262" role="img" aria-label="self-improving-agent-gate">
+  <title>self-improving-agent-gate</title>
+  <g transform="translate(112.8 4.0) scale(0.84)"><rect x="26" y="40" width="16" height="118" rx="4" fill="#f2f2ee"/><rect x="118" y="40" width="16" height="118" rx="4" fill="#f2f2ee"/>
+  <rect x="20" y="30" width="120" height="16" rx="5" fill="#f2f2ee"/>
+  <path d="M80 140 a34 34 0 1 1 30 -50" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/>
+  <path d="M120 70 l-2 24 l-21 -10 z" fill="#2dd4bf"/></g>
+  <text x="33.6" y="196.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="#f2f2ee" textLength="292.9" lengthAdjust="spacingAndGlyphs">self-improving</text>
+  <text x="59.5" y="242.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#2dd4bf" letter-spacing="12" textLength="241.1" lengthAdjust="spacingAndGlyphs">AGENT GATE</text>
+</svg>
